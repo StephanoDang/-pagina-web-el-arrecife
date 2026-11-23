@@ -2,9 +2,44 @@
 
 Lista consolidada de asuntos que siguen abiertos en la bitácora al **23/11/2026**, preparada como traspaso de trabajo a Claude Code. Incluye pendientes vigentes de días ya transcurridos, tareas técnicas que aún se pueden resolver en el repositorio y decisiones/materiales que dependen de ti o del restaurante. Los objetivos con fecha futura siguen en el [calendario de la bitácora](bitacora-diaria.md).
 
+## Decisión del 23/11: backend propio
+
+Supabase se reemplaza por una API en ASP.NET Core (.NET 10) en Render, con PostgreSQL en Neon y fotos en Cloudinary. Ver [backend/README.md](../backend/README.md). Las tareas de Supabase de abajo quedan sustituidas por las equivalentes del backend; las reglas de `supabase/migrations/` se trasladan a la API.
+
+- [x] Esqueleto de la API: `/api/health`, `/api/menu`, carga inicial de la carta, migración EF Core, Dockerfile, `render.yaml` y 4 pruebas.
+- [ ] **Usuario:** crear cuentas en Neon y Render (idealmente a nombre de la empresa), guardar la cadena de Neon con `dotnet user-secrets` y desplegar con `render.yaml`.
+- [ ] Login del personal en la API (contraseñas cifradas, token con rol administrador) y reemplazo del login de Supabase en la web.
+- [ ] Edición de carta y disponibilidad desde el panel contra la API.
+- [ ] Reservas y pedidos con validación en servidor (precios desde el catálogo, idempotencia, transiciones de estado, fecha de Lima).
+- [ ] Subida de fotos a Cloudinary.
+- [ ] Conectar la web a la API, con estados de carga, error y reintento, y «despertar» la API al abrir la página.
+- [ ] Retirar `@supabase/supabase-js`, la configuración y las migraciones de Supabase cuando la API las reemplace.
+- [ ] Confirmar la aprobación del jefe del plan de costos (dominio, Cloudflare Pages, Zoho) y decidir si se agregan «eventos» al alcance.
+
+### Propiedad de las cuentas (23/11)
+
+Las cuentas de producción deben pertenecer al jefe/empresa; el desarrollador participa como colaborador invitado y se le retira el acceso al terminar. Así la empresa conserva dominio, web y datos sin depender de una cuenta personal.
+
+| Servicio | Dueño | Acceso del desarrollador |
+| --- | --- | --- |
+| Correo `gerencia@elarrecifedemamafe.com` (Zoho) | Jefe | Configuración inicial; el jefe guarda la contraseña |
+| Dominio (Cloudflare) | Jefe | Miembro invitado |
+| Base de datos (Neon) | Jefe | Miembro de la organización |
+| API (Render) | Jefe | Miembro del espacio de trabajo |
+| Fotos (Cloudinary) | Jefe | Usuario invitado |
+| Código (GitHub) | Organización de la empresa (pendiente) | Colaborador |
+| Panel administrativo de la web | Usuario propio del jefe | Usuario propio, separado |
+
+- [ ] Crear primero el correo corporativo del jefe y registrar con él las demás cuentas. Si aún no existe, usar un correo del jefe y cambiarlo después; no usar el correo personal del desarrollador.
+- [ ] Activar la verificación en dos pasos con el celular del jefe.
+- [ ] Revisar en cada plan gratuito si permite invitar miembros; si no, usar la cuenta del jefe con su autorización y credenciales bajo su control.
+- [ ] Crear una organización gratuita de GitHub de la empresa (jefe como dueño) y transferir el repositorio; Render despliega desde él.
+- [ ] Una base Neon **solo de desarrollo**, sin datos reales, puede crearse en la cuenta del desarrollador; la de producción va en la cuenta del jefe.
+- [ ] Al cerrar las prácticas: documento de traspaso con servicios, uso, renovaciones y costos, y retiro de accesos del desarrollador.
+
 ## Acciones que dependen de mí o del restaurante
 
-### Supabase y cuentas administrativas
+### Supabase y cuentas administrativas *(sustituido por el backend propio el 23/11)*
 
 - [ ] Crear o elegir el proyecto Supabase de desarrollo.
 - [ ] Configurar localmente `VITE_SUPABASE_URL` y la clave pública (`VITE_SUPABASE_ANON_KEY`) en `.env.local`. No enviar ni publicar claves `service_role`.

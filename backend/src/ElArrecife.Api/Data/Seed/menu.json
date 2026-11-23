@@ -1,0 +1,3723 @@
+{
+  "source": "src/data/menu.ts",
+  "categories": [
+    {
+      "code": "leches",
+      "name": "Leches",
+      "sortOrder": 0
+    },
+    {
+      "code": "copones",
+      "name": "Copón de Leche",
+      "sortOrder": 1
+    },
+    {
+      "code": "cebiches-tradicionales",
+      "name": "Cebiches Tradicionales",
+      "sortOrder": 2
+    },
+    {
+      "code": "cebiches",
+      "name": "Nuestros Cebiches",
+      "sortOrder": 3
+    },
+    {
+      "code": "conchas-negras",
+      "name": "Conchas Negras",
+      "sortOrder": 4
+    },
+    {
+      "code": "tiraditos",
+      "name": "Tiraditos",
+      "sortOrder": 5
+    },
+    {
+      "code": "duos",
+      "name": "Dúos",
+      "sortOrder": 6
+    },
+    {
+      "code": "causas",
+      "name": "Causas",
+      "sortOrder": 7
+    },
+    {
+      "code": "chicharrones",
+      "name": "Chicharrones",
+      "sortOrder": 8
+    },
+    {
+      "code": "jalea",
+      "name": "Jalea",
+      "sortOrder": 9
+    },
+    {
+      "code": "arroces",
+      "name": "Arroces",
+      "sortOrder": 10
+    },
+    {
+      "code": "parihuelas",
+      "name": "Parihuelas",
+      "sortOrder": 11
+    },
+    {
+      "code": "sudados",
+      "name": "Sudados",
+      "sortOrder": 12
+    },
+    {
+      "code": "chilcanos",
+      "name": "Chilcanos",
+      "sortOrder": 13
+    },
+    {
+      "code": "pescados",
+      "name": "Pescados Enteros y Filete",
+      "sortOrder": 14
+    },
+    {
+      "code": "parrilla",
+      "name": "Con un Toque Parrillero",
+      "sortOrder": 15
+    },
+    {
+      "code": "risottos",
+      "name": "Risottos",
+      "sortOrder": 16
+    },
+    {
+      "code": "cecina",
+      "name": "Cecina",
+      "sortOrder": 17
+    },
+    {
+      "code": "fetuchinis",
+      "name": "Fetuchinis",
+      "sortOrder": 18
+    },
+    {
+      "code": "pollo",
+      "name": "Pollo",
+      "sortOrder": 19
+    },
+    {
+      "code": "norte",
+      "name": "Cocina del Norte",
+      "sortOrder": 20
+    },
+    {
+      "code": "sur",
+      "name": "Cocina del Sur",
+      "sortOrder": 21
+    },
+    {
+      "code": "centro",
+      "name": "Cocina del Centro",
+      "sortOrder": 22
+    },
+    {
+      "code": "criolla",
+      "name": "Cocina Criolla",
+      "sortOrder": 23
+    },
+    {
+      "code": "tacu-tacus",
+      "name": "Tacu Tacus",
+      "sortOrder": 24
+    },
+    {
+      "code": "panceta",
+      "name": "Panceta al Cilindro",
+      "sortOrder": 25
+    },
+    {
+      "code": "piqueos",
+      "name": "Piqueos",
+      "sortOrder": 26
+    },
+    {
+      "code": "piqueos-dos",
+      "name": "Piqueos para 2 Personas",
+      "sortOrder": 27
+    },
+    {
+      "code": "postres",
+      "name": "Postres",
+      "sortOrder": 28
+    },
+    {
+      "code": "bebidas",
+      "name": "Bebidas sin Alcohol",
+      "sortOrder": 29
+    },
+    {
+      "code": "infusiones",
+      "name": "Infusiones",
+      "sortOrder": 30
+    },
+    {
+      "code": "cervezas",
+      "name": "Cervezas",
+      "sortOrder": 31
+    },
+    {
+      "code": "pisco",
+      "name": "Pisco",
+      "sortOrder": 32
+    },
+    {
+      "code": "sangria",
+      "name": "Sangría",
+      "sortOrder": 33
+    },
+    {
+      "code": "vinos",
+      "name": "Vinos",
+      "sortOrder": 34
+    }
+  ],
+  "dishes": [
+    {
+      "code": "leche-tigre",
+      "categoryCode": "leches",
+      "additionalCategoryCodes": [],
+      "name": "Leche de Tigre",
+      "description": "",
+      "available": true,
+      "sortOrder": 0,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 1750,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "leche-pantera",
+      "categoryCode": "leches",
+      "additionalCategoryCodes": [],
+      "name": "Leche de Pantera",
+      "description": "Con conchas negras.",
+      "available": true,
+      "sortOrder": 1,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 1750,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "leche-gringa",
+      "categoryCode": "leches",
+      "additionalCategoryCodes": [],
+      "name": "Leche Gringa",
+      "description": "Pescado y langostinos en ají amarillo.",
+      "available": true,
+      "sortOrder": 2,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 1750,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "leche-diabla",
+      "categoryCode": "leches",
+      "additionalCategoryCodes": [],
+      "name": "Leche Diabla",
+      "description": "Pescado y langostinos en tres ajíes: rocoto, ají amarillo y ají limo.",
+      "available": true,
+      "sortOrder": 3,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 1750,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "leche-power",
+      "categoryCode": "copones",
+      "additionalCategoryCodes": [],
+      "name": "Leche Power",
+      "description": "1/2 litro de leche de tigre con chicharrón de pota.",
+      "available": true,
+      "sortOrder": 4,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 2800,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "leche-orca",
+      "categoryCode": "copones",
+      "additionalCategoryCodes": [],
+      "name": "Leche de Orca",
+      "description": "1/2 litro de leche de tigre con pescado, mariscos y una concha negra. Con chicharrón de pota.",
+      "available": true,
+      "sortOrder": 5,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3100,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "pantera-power",
+      "categoryCode": "copones",
+      "additionalCategoryCodes": [],
+      "name": "Pantera Power",
+      "description": "1/2 litro de leche de pantera con conchas negras y chicharrón de pota.",
+      "available": true,
+      "sortOrder": 6,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3100,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "gringa-power",
+      "categoryCode": "copones",
+      "additionalCategoryCodes": [],
+      "name": "Gringa Power",
+      "description": "1/2 litro de leche gringa con pescado, langostinos y chicharrón de pota.",
+      "available": true,
+      "sortOrder": 7,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3100,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "diabla-power",
+      "categoryCode": "copones",
+      "additionalCategoryCodes": [],
+      "name": "Diabla Power",
+      "description": "1/2 litro de leche en tres ajíes con pescado, langostinos y chicharrón de pota.",
+      "available": true,
+      "sortOrder": 8,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3100,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "cebiche-pescado",
+      "categoryCode": "cebiches-tradicionales",
+      "additionalCategoryCodes": [
+        "piqueos-dos"
+      ],
+      "name": "Cebiche de Pescado",
+      "description": "",
+      "available": true,
+      "sortOrder": 9,
+      "presentations": [
+        {
+          "code": "personal",
+          "name": "Personal",
+          "priceInCents": 3150,
+          "sortOrder": 0
+        },
+        {
+          "code": "extra",
+          "name": "Extra (2 personas)",
+          "priceInCents": 4500,
+          "sortOrder": 1
+        },
+        {
+          "code": "mediano",
+          "name": "Mediano",
+          "priceInCents": 9000,
+          "sortOrder": 2
+        },
+        {
+          "code": "familiar",
+          "name": "Familiar",
+          "priceInCents": 12000,
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "code": "cebiche-mixto",
+      "categoryCode": "cebiches-tradicionales",
+      "additionalCategoryCodes": [
+        "piqueos-dos"
+      ],
+      "name": "Cebiche Mixto",
+      "description": "",
+      "available": true,
+      "sortOrder": 10,
+      "presentations": [
+        {
+          "code": "personal",
+          "name": "Personal",
+          "priceInCents": 3350,
+          "sortOrder": 0
+        },
+        {
+          "code": "extra",
+          "name": "Extra (2 personas)",
+          "priceInCents": 4800,
+          "sortOrder": 1
+        },
+        {
+          "code": "mediano",
+          "name": "Mediano",
+          "priceInCents": 9500,
+          "sortOrder": 2
+        },
+        {
+          "code": "familiar",
+          "name": "Familiar",
+          "priceInCents": 12600,
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "code": "cebiche-arrecife",
+      "categoryCode": "cebiches",
+      "additionalCategoryCodes": [],
+      "name": "Cebiche Arrecife",
+      "description": "Pescado, pulpo, calamar, langostinos, concha de abanico y una concha negra.",
+      "available": true,
+      "sortOrder": 11,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3900,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "cebiche-corvina",
+      "categoryCode": "cebiches",
+      "additionalCategoryCodes": [],
+      "name": "Cebiche de Corvina",
+      "description": "Acompañado de su crocante piel frita al instante.",
+      "available": true,
+      "sortOrder": 12,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3650,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "cebiche-cecina",
+      "categoryCode": "cebiches",
+      "additionalCategoryCodes": [
+        "cecina"
+      ],
+      "name": "Cebiche de Cecina",
+      "description": "Cecina, limón, ají limo, cebolla y culantro; acompañado de patacones agridulces y yucas sancochadas.",
+      "available": true,
+      "sortOrder": 13,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3000,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "velo-novia",
+      "categoryCode": "cebiches",
+      "additionalCategoryCodes": [],
+      "name": "Velo de Novia",
+      "description": "Cebiche de pescado en crema blanca a base de calamar, concha de abanico y langostinos.",
+      "available": true,
+      "sortOrder": 14,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "endiablado",
+      "categoryCode": "cebiches",
+      "additionalCategoryCodes": [],
+      "name": "Endiablado",
+      "description": "Pescado y langostinos en crema de rocoto, ají amarillo y ají limo.",
+      "available": true,
+      "sortOrder": 15,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "cebiche-di",
+      "categoryCode": "cebiches",
+      "additionalCategoryCodes": [
+        "norte"
+      ],
+      "name": "Cebiche Dí",
+      "description": "Cebiche chiclayano acompañado de seis tortitas de choclo.",
+      "available": true,
+      "sortOrder": 16,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "carretillero",
+      "categoryCode": "cebiches",
+      "additionalCategoryCodes": [],
+      "name": "El Carretillero",
+      "description": "Cebiche de pota o pescado, acompañado de chicharrón de pota.",
+      "available": true,
+      "sortOrder": 17,
+      "presentations": [
+        {
+          "code": "pota",
+          "name": "De pota",
+          "priceInCents": 2250,
+          "sortOrder": 0
+        },
+        {
+          "code": "pescado",
+          "name": "De pescado",
+          "priceInCents": 2750,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "cebiche-conchas-negras",
+      "categoryCode": "conchas-negras",
+      "additionalCategoryCodes": [],
+      "name": "Cebiche de Conchas Negras",
+      "description": "",
+      "available": true,
+      "sortOrder": 18,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3250,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "negra-diabla",
+      "categoryCode": "conchas-negras",
+      "additionalCategoryCodes": [
+        "piqueos-dos"
+      ],
+      "name": "Negra Diabla",
+      "description": "Cebiche de pescado y langostinos en crema de tres ajíes junto a cebiche de conchas negras.",
+      "available": true,
+      "sortOrder": 19,
+      "presentations": [
+        {
+          "code": "personal",
+          "name": "Personal",
+          "priceInCents": 3500,
+          "sortOrder": 0
+        },
+        {
+          "code": "extra",
+          "name": "Extra (2 personas)",
+          "priceInCents": 6000,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "arroz-conchas-negras",
+      "categoryCode": "conchas-negras",
+      "additionalCategoryCodes": [],
+      "name": "Arroz con Conchas Negras",
+      "description": "Con calamar, langostinos, palta y una copita de leche de tigre.",
+      "available": true,
+      "sortOrder": 20,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4400,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "cebiche-clasico",
+      "categoryCode": "conchas-negras",
+      "additionalCategoryCodes": [],
+      "name": "Cebiche Clásico",
+      "description": "Cebiche de conchas negras y cebiche de pescado.",
+      "available": true,
+      "sortOrder": 21,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "clasico-caliente",
+      "categoryCode": "conchas-negras",
+      "additionalCategoryCodes": [],
+      "name": "Clásico Caliente",
+      "description": "Cebiche de conchas negras y chicharrón de pescado.",
+      "available": true,
+      "sortOrder": 22,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tiradito-amarillo",
+      "categoryCode": "tiraditos",
+      "additionalCategoryCodes": [],
+      "name": "Tiradito en Ají Amarillo",
+      "description": "",
+      "available": true,
+      "sortOrder": 23,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3200,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tiradito-bicolor",
+      "categoryCode": "tiraditos",
+      "additionalCategoryCodes": [],
+      "name": "Tiradito Bicolor",
+      "description": "Amarillo y rojo.",
+      "available": true,
+      "sortOrder": 24,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3400,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tiradito-banderazo",
+      "categoryCode": "tiraditos",
+      "additionalCategoryCodes": [],
+      "name": "Tiradito Banderazo",
+      "description": "Rojo, blanco y rojo.",
+      "available": true,
+      "sortOrder": 25,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3400,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tiradito-tricolor",
+      "categoryCode": "tiraditos",
+      "additionalCategoryCodes": [],
+      "name": "Tiradito Tricolor",
+      "description": "Amarillo, rojo y blanco.",
+      "available": true,
+      "sortOrder": 26,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3600,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "duo-pota",
+      "categoryCode": "duos",
+      "additionalCategoryCodes": [],
+      "name": "Dúo con Chicharrón de Pota",
+      "description": "Cebiche de pescado con chicharrón de pota.",
+      "available": true,
+      "sortOrder": 27,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3000,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "duo-pescado",
+      "categoryCode": "duos",
+      "additionalCategoryCodes": [],
+      "name": "Dúo con Chicharrón de Pescado",
+      "description": "Cebiche de pescado con chicharrón de pescado.",
+      "available": true,
+      "sortOrder": 28,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3350,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "duo-calamar",
+      "categoryCode": "duos",
+      "additionalCategoryCodes": [],
+      "name": "Dúo con Chicharrón de Calamar",
+      "description": "Cebiche de pescado con chicharrón de calamar.",
+      "available": true,
+      "sortOrder": 29,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3650,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "duo-langostinos",
+      "categoryCode": "duos",
+      "additionalCategoryCodes": [],
+      "name": "Dúo con Chicharrón de Langostinos",
+      "description": "Cebiche de pescado con chicharrón de langostinos.",
+      "available": true,
+      "sortOrder": 30,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3700,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "duo-orgia",
+      "categoryCode": "duos",
+      "additionalCategoryCodes": [],
+      "name": "Dúo con Orgía Marina",
+      "description": "Cebiche de pescado con orgía marina.",
+      "available": true,
+      "sortOrder": 31,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3700,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "duo-arroz",
+      "categoryCode": "duos",
+      "additionalCategoryCodes": [],
+      "name": "Dúo con Arroz con Mariscos",
+      "description": "Cebiche de pescado con arroz con mariscos.",
+      "available": true,
+      "sortOrder": 32,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "duo-chaufa-pescado",
+      "categoryCode": "duos",
+      "additionalCategoryCodes": [],
+      "name": "Dúo con Chaufa de Pescado",
+      "description": "Cebiche de pescado con chaufa de pescado.",
+      "available": true,
+      "sortOrder": 33,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "duo-chaufa-mariscos",
+      "categoryCode": "duos",
+      "additionalCategoryCodes": [],
+      "name": "Dúo con Chaufa de Mariscos",
+      "description": "Cebiche de pescado con chaufa de mariscos.",
+      "available": true,
+      "sortOrder": 34,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "causa-arrecife",
+      "categoryCode": "causas",
+      "additionalCategoryCodes": [],
+      "name": "Causa Arrecife",
+      "description": "Causa rellena de palta y langostinos.",
+      "available": true,
+      "sortOrder": 35,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 2150,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "causa-amigos",
+      "categoryCode": "causas",
+      "additionalCategoryCodes": [
+        "piqueos-dos"
+      ],
+      "name": "Mi Causa y sus Amigos",
+      "description": "Piqueo para dos: Causa Arrecife, pulpo al olivo, crema huancaína y dos shots de leche de tigre.",
+      "available": true,
+      "sortOrder": 36,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4800,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "boli-causas",
+      "categoryCode": "causas",
+      "additionalCategoryCodes": [],
+      "name": "Boli Causas",
+      "description": "Acebichada, langostinos, huancaína, pulpo al olivo y cóctel de langostinos.",
+      "available": true,
+      "sortOrder": 37,
+      "presentations": [
+        {
+          "code": "cinco",
+          "name": "5 causas",
+          "priceInCents": 2300,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "pollo-causa",
+      "categoryCode": "causas",
+      "additionalCategoryCodes": [],
+      "name": "Pollo-Causa",
+      "description": "Rellena de pollo con chicharrones de pollo.",
+      "available": true,
+      "sortOrder": 38,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 2300,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "causa-acebichada",
+      "categoryCode": "causas",
+      "additionalCategoryCodes": [],
+      "name": "Causa Acebichada",
+      "description": "Causa rellena de palta y langostinos acompañada de cebiche de pescado.",
+      "available": true,
+      "sortOrder": 39,
+      "presentations": [
+        {
+          "code": "media",
+          "name": "Media",
+          "priceInCents": 2900,
+          "sortOrder": 0
+        },
+        {
+          "code": "completa",
+          "name": "Completa",
+          "priceInCents": 3700,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "causa-huancaina",
+      "categoryCode": "causas",
+      "additionalCategoryCodes": [
+        "piqueos"
+      ],
+      "name": "Causa a la Huancaína",
+      "description": "Causa Arrecife con langostinos, crema huancaína y dos shots de leche de tigre.",
+      "available": true,
+      "sortOrder": 40,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3000,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "causa-novia",
+      "categoryCode": "causas",
+      "additionalCategoryCodes": [],
+      "name": "Mi Causa la Novia",
+      "description": "Causa de palta y langostinos, con opción de agregar cebiche Velo de Novia.",
+      "available": true,
+      "sortOrder": 41,
+      "presentations": [
+        {
+          "code": "sin-cebiche",
+          "name": "Sin cebiche",
+          "priceInCents": 3300,
+          "sortOrder": 0
+        },
+        {
+          "code": "con-cebiche",
+          "name": "Con cebiche Velo de Novia",
+          "priceInCents": 4000,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "causa-pulpo",
+      "categoryCode": "causas",
+      "additionalCategoryCodes": [],
+      "name": "Causa con Pulpo al Olivo",
+      "description": "Láminas de pulpo en aceite de oliva con palta, galleta soda y causa de langostinos.",
+      "available": true,
+      "sortOrder": 42,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3600,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "pulpo-olivo",
+      "categoryCode": "causas",
+      "additionalCategoryCodes": [],
+      "name": "Pulpo al Olivo",
+      "description": "",
+      "available": true,
+      "sortOrder": 43,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4300,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "causa-mar-tierra",
+      "categoryCode": "causas",
+      "additionalCategoryCodes": [],
+      "name": "Causa Mar y Tierra",
+      "description": "Causa de palta y langostinos, cebiche de pescado en crema de ají amarillo y cebiche mixto.",
+      "available": true,
+      "sortOrder": 44,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3900,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "chicharron-pescado",
+      "categoryCode": "chicharrones",
+      "additionalCategoryCodes": [],
+      "name": "Chicharrón de Pescado",
+      "description": "",
+      "available": true,
+      "sortOrder": 45,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Personal",
+          "priceInCents": 3100,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Mediano",
+          "priceInCents": 5900,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "Familiar",
+          "priceInCents": 9000,
+          "sortOrder": 2
+        }
+      ]
+    },
+    {
+      "code": "chicharron-mixto",
+      "categoryCode": "chicharrones",
+      "additionalCategoryCodes": [],
+      "name": "Chicharrón Mixto",
+      "description": "",
+      "available": true,
+      "sortOrder": 46,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Personal",
+          "priceInCents": 3300,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Mediano",
+          "priceInCents": 6500,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "Familiar",
+          "priceInCents": 9500,
+          "sortOrder": 2
+        }
+      ]
+    },
+    {
+      "code": "chicharron-pota",
+      "categoryCode": "chicharrones",
+      "additionalCategoryCodes": [],
+      "name": "Chicharrón de Pota",
+      "description": "",
+      "available": true,
+      "sortOrder": 47,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 2500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "chicharron-langostinos",
+      "categoryCode": "chicharrones",
+      "additionalCategoryCodes": [],
+      "name": "Chicharrón de Langostinos",
+      "description": "",
+      "available": true,
+      "sortOrder": 48,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3700,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "chicharron-calamar",
+      "categoryCode": "chicharrones",
+      "additionalCategoryCodes": [],
+      "name": "Chicharrón de Calamar",
+      "description": "",
+      "available": true,
+      "sortOrder": 49,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3700,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "po-la-ca",
+      "categoryCode": "chicharrones",
+      "additionalCategoryCodes": [],
+      "name": "Po La Ca",
+      "description": "Pota, langostinos y calamar.",
+      "available": true,
+      "sortOrder": 50,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4600,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "huevera",
+      "categoryCode": "chicharrones",
+      "additionalCategoryCodes": [],
+      "name": "Huevera Frita con Leche de Tigre",
+      "description": "",
+      "available": true,
+      "sortOrder": 51,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3000,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "chicharron-arrecife",
+      "categoryCode": "chicharrones",
+      "additionalCategoryCodes": [
+        "piqueos-dos"
+      ],
+      "name": "Chicharrón Arrecife",
+      "description": "Chicharrón de pescado o mixto acompañado de cebiche de pescado.",
+      "available": true,
+      "sortOrder": 52,
+      "presentations": [
+        {
+          "code": "pescado",
+          "name": "De pescado (2 personas)",
+          "priceInCents": 4750,
+          "sortOrder": 0
+        },
+        {
+          "code": "mixto",
+          "name": "Mixto (2 personas)",
+          "priceInCents": 4750,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "jalea-arrecife",
+      "categoryCode": "jalea",
+      "additionalCategoryCodes": [
+        "piqueos-dos"
+      ],
+      "name": "Jalea Arrecife",
+      "description": "Pescado entero, huevera, calamar, langostinos, pota, yuyo, chifles y yucas fritas. Incluye dos shots de leche de tigre.",
+      "available": true,
+      "sortOrder": 53,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4800,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "arroz-mariscos",
+      "categoryCode": "arroces",
+      "additionalCategoryCodes": [],
+      "name": "Arroz con Mariscos",
+      "description": "",
+      "available": true,
+      "sortOrder": 54,
+      "presentations": [
+        {
+          "code": "sin-leche",
+          "name": "Sin leche de tigre",
+          "priceInCents": 3100,
+          "sortOrder": 0
+        },
+        {
+          "code": "con-leche",
+          "name": "Con copita de leche de tigre",
+          "priceInCents": 3700,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "arroz-langostinos",
+      "categoryCode": "arroces",
+      "additionalCategoryCodes": [],
+      "name": "Arroz con Langostinos",
+      "description": "",
+      "available": true,
+      "sortOrder": 55,
+      "presentations": [
+        {
+          "code": "sin-leche",
+          "name": "Sin leche de tigre",
+          "priceInCents": 3400,
+          "sortOrder": 0
+        },
+        {
+          "code": "con-leche",
+          "name": "Con copita de leche de tigre",
+          "priceInCents": 4000,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "chaufa-pescado",
+      "categoryCode": "arroces",
+      "additionalCategoryCodes": [],
+      "name": "Chaufa de Pescado",
+      "description": "",
+      "available": true,
+      "sortOrder": 56,
+      "presentations": [
+        {
+          "code": "sin-leche",
+          "name": "Sin leche de tigre",
+          "priceInCents": 2900,
+          "sortOrder": 0
+        },
+        {
+          "code": "con-leche",
+          "name": "Con copita de leche de tigre",
+          "priceInCents": 3500,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "chaufa-mariscos",
+      "categoryCode": "arroces",
+      "additionalCategoryCodes": [],
+      "name": "Chaufa de Mariscos",
+      "description": "",
+      "available": true,
+      "sortOrder": 57,
+      "presentations": [
+        {
+          "code": "sin-leche",
+          "name": "Sin leche de tigre",
+          "priceInCents": 3000,
+          "sortOrder": 0
+        },
+        {
+          "code": "con-leche",
+          "name": "Con copita de leche de tigre",
+          "priceInCents": 3600,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "chaufa-tortilla",
+      "categoryCode": "arroces",
+      "additionalCategoryCodes": [],
+      "name": "Chaufa con Tortilla de Langostinos",
+      "description": "",
+      "available": true,
+      "sortOrder": 58,
+      "presentations": [
+        {
+          "code": "sin-leche",
+          "name": "Sin leche de tigre",
+          "priceInCents": 3400,
+          "sortOrder": 0
+        },
+        {
+          "code": "con-leche",
+          "name": "Con copita de leche de tigre",
+          "priceInCents": 4000,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "misti",
+      "categoryCode": "arroces",
+      "additionalCategoryCodes": [],
+      "name": "El Misti",
+      "description": "Arroz con mariscos cubiertos de salsa bechamel.",
+      "available": true,
+      "sortOrder": 59,
+      "presentations": [
+        {
+          "code": "sin-leche",
+          "name": "Sin leche de tigre",
+          "priceInCents": 3400,
+          "sortOrder": 0
+        },
+        {
+          "code": "con-leche",
+          "name": "Con copita de leche de tigre",
+          "priceInCents": 4000,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "parihuela-cabrilla",
+      "categoryCode": "parihuelas",
+      "additionalCategoryCodes": [],
+      "name": "Parihuela de Cabrilla",
+      "description": "De pescado y mariscos.",
+      "available": true,
+      "sortOrder": 60,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3600,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "parihuela-tramboyo",
+      "categoryCode": "parihuelas",
+      "additionalCategoryCodes": [],
+      "name": "Parihuela de Tramboyo",
+      "description": "De pescado y mariscos.",
+      "available": true,
+      "sortOrder": 61,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4000,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "parihuela-corvina",
+      "categoryCode": "parihuelas",
+      "additionalCategoryCodes": [],
+      "name": "Parihuela de Filete de Corvina",
+      "description": "De pescado y mariscos.",
+      "available": true,
+      "sortOrder": 62,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4200,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "parihuela-chita",
+      "categoryCode": "parihuelas",
+      "additionalCategoryCodes": [],
+      "name": "Parihuela de Chita",
+      "description": "De pescado y mariscos.",
+      "available": true,
+      "sortOrder": 63,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 5200,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "parihuela-afrodisiaca",
+      "categoryCode": "parihuelas",
+      "additionalCategoryCodes": [],
+      "name": "Parihuela Afrodisiaca",
+      "description": "Parihuela de cabrilla y mariscos con una copita de leche de tigre, concha negra y maca.",
+      "available": true,
+      "sortOrder": 64,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4000,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "sudado-cabrilla",
+      "categoryCode": "sudados",
+      "additionalCategoryCodes": [],
+      "name": "Sudado de Cabrilla",
+      "description": "",
+      "available": true,
+      "sortOrder": 65,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 2900,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "sudado-tramboyo",
+      "categoryCode": "sudados",
+      "additionalCategoryCodes": [],
+      "name": "Sudado de Tramboyo",
+      "description": "",
+      "available": true,
+      "sortOrder": 66,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3300,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "sudado-corvina",
+      "categoryCode": "sudados",
+      "additionalCategoryCodes": [],
+      "name": "Sudado de Filete de Corvina",
+      "description": "",
+      "available": true,
+      "sortOrder": 67,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "sudado-chita",
+      "categoryCode": "sudados",
+      "additionalCategoryCodes": [],
+      "name": "Sudado de Chita",
+      "description": "",
+      "available": true,
+      "sortOrder": 68,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "chilcano-pescado",
+      "categoryCode": "chilcanos",
+      "additionalCategoryCodes": [],
+      "name": "Chilcano de Pescado",
+      "description": "",
+      "available": true,
+      "sortOrder": 69,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 1800,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "chilcano-criollo",
+      "categoryCode": "chilcanos",
+      "additionalCategoryCodes": [],
+      "name": "Chilcano Criollo",
+      "description": "Con fideos cabello de ángel y papas amarillas.",
+      "available": true,
+      "sortOrder": 70,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 2000,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "chilcano-duo",
+      "categoryCode": "chilcanos",
+      "additionalCategoryCodes": [],
+      "name": "Dúo de Chilcano",
+      "description": "Chilcano de pescado, chicharrón de pescado y shot de leche de tigre.",
+      "available": true,
+      "sortOrder": 71,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3250,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "pescado-chita",
+      "categoryCode": "pescados",
+      "additionalCategoryCodes": [],
+      "name": "Chita (350 g)",
+      "description": "",
+      "available": true,
+      "sortOrder": 72,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Frito",
+          "priceInCents": 4500,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Sudado",
+          "priceInCents": 4500,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "En salsa al ajo",
+          "priceInCents": 4700,
+          "sortOrder": 2
+        },
+        {
+          "code": "4",
+          "name": "Al vapor",
+          "priceInCents": 4700,
+          "sortOrder": 3
+        },
+        {
+          "code": "5",
+          "name": "En salsa de champiñones",
+          "priceInCents": 4900,
+          "sortOrder": 4
+        },
+        {
+          "code": "6",
+          "name": "En salsa de mariscos",
+          "priceInCents": 5200,
+          "sortOrder": 5
+        },
+        {
+          "code": "7",
+          "name": "En salsa de langostinos",
+          "priceInCents": 5200,
+          "sortOrder": 6
+        }
+      ]
+    },
+    {
+      "code": "pescado-corvina",
+      "categoryCode": "pescados",
+      "additionalCategoryCodes": [],
+      "name": "Filete de Corvina",
+      "description": "",
+      "available": true,
+      "sortOrder": 73,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Frito",
+          "priceInCents": 3500,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Sudado",
+          "priceInCents": 3500,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "En salsa al ajo",
+          "priceInCents": 3700,
+          "sortOrder": 2
+        },
+        {
+          "code": "4",
+          "name": "Al vapor",
+          "priceInCents": 3700,
+          "sortOrder": 3
+        },
+        {
+          "code": "5",
+          "name": "En salsa de champiñones",
+          "priceInCents": 3900,
+          "sortOrder": 4
+        },
+        {
+          "code": "6",
+          "name": "En salsa de mariscos",
+          "priceInCents": 4200,
+          "sortOrder": 5
+        },
+        {
+          "code": "7",
+          "name": "En salsa de langostinos",
+          "priceInCents": 4200,
+          "sortOrder": 6
+        }
+      ]
+    },
+    {
+      "code": "pescado-tramboyo",
+      "categoryCode": "pescados",
+      "additionalCategoryCodes": [],
+      "name": "Tramboyo (350 g)",
+      "description": "",
+      "available": true,
+      "sortOrder": 74,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Frito",
+          "priceInCents": 3300,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Sudado",
+          "priceInCents": 3300,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "En salsa al ajo",
+          "priceInCents": 3500,
+          "sortOrder": 2
+        },
+        {
+          "code": "4",
+          "name": "Al vapor",
+          "priceInCents": 3500,
+          "sortOrder": 3
+        },
+        {
+          "code": "5",
+          "name": "En salsa de champiñones",
+          "priceInCents": 3700,
+          "sortOrder": 4
+        },
+        {
+          "code": "6",
+          "name": "En salsa de mariscos",
+          "priceInCents": 4000,
+          "sortOrder": 5
+        },
+        {
+          "code": "7",
+          "name": "En salsa de langostinos",
+          "priceInCents": 4000,
+          "sortOrder": 6
+        }
+      ]
+    },
+    {
+      "code": "pescado-cabrilla",
+      "categoryCode": "pescados",
+      "additionalCategoryCodes": [],
+      "name": "Cabrilla (350 g)",
+      "description": "",
+      "available": true,
+      "sortOrder": 75,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Frito",
+          "priceInCents": 2900,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Sudado",
+          "priceInCents": 2900,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "En salsa al ajo",
+          "priceInCents": 3100,
+          "sortOrder": 2
+        },
+        {
+          "code": "4",
+          "name": "Al vapor",
+          "priceInCents": 3100,
+          "sortOrder": 3
+        },
+        {
+          "code": "5",
+          "name": "En salsa de champiñones",
+          "priceInCents": 3300,
+          "sortOrder": 4
+        },
+        {
+          "code": "6",
+          "name": "En salsa de mariscos",
+          "priceInCents": 3700,
+          "sortOrder": 5
+        },
+        {
+          "code": "7",
+          "name": "En salsa de langostinos",
+          "priceInCents": 3700,
+          "sortOrder": 6
+        }
+      ]
+    },
+    {
+      "code": "cabrilla-parrilla",
+      "categoryCode": "parrilla",
+      "additionalCategoryCodes": [],
+      "name": "Cabrilla a la Parrilla",
+      "description": "Con guarnición saltada de espárragos, papa, choclo, champiñones y pimiento.",
+      "available": true,
+      "sortOrder": 76,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3300,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "pulpo-parrilla",
+      "categoryCode": "parrilla",
+      "additionalCategoryCodes": [],
+      "name": "Pulpo a la Parrilla",
+      "description": "Con guarnición saltada de espárragos, papa, choclo, champiñones y pimiento.",
+      "available": true,
+      "sortOrder": 77,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4300,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "parrilla-marina",
+      "categoryCode": "parrilla",
+      "additionalCategoryCodes": [],
+      "name": "Parrilla Marina",
+      "description": "Filete de corvina, pulpo, calamar, langostinos y concha de abanico en salsa parrillera. Con guarnición saltada de espárragos, papa, choclo, champiñones y pimiento.",
+      "available": true,
+      "sortOrder": 78,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 5600,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "lomo-parrillero",
+      "categoryCode": "parrilla",
+      "additionalCategoryCodes": [],
+      "name": "Lomo Fino Parrillero",
+      "description": "Con guarnición parrillera o papas amarillas fritas y ensalada fresca.",
+      "available": true,
+      "sortOrder": 79,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3800,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "risotto-orgia",
+      "categoryCode": "risottos",
+      "additionalCategoryCodes": [],
+      "name": "Orgía de Mariscos",
+      "description": "Arroz nacional en ají amarillo con extra queso mozzarella y parmesano.",
+      "available": true,
+      "sortOrder": 80,
+      "presentations": [
+        {
+          "code": "sin-leche",
+          "name": "Sin leche de tigre",
+          "priceInCents": 3300,
+          "sortOrder": 0
+        },
+        {
+          "code": "con-leche",
+          "name": "Con copita de leche de tigre",
+          "priceInCents": 3900,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "risotto-anticuchero",
+      "categoryCode": "risottos",
+      "additionalCategoryCodes": [],
+      "name": "Risotto Anticuchero",
+      "description": "Risotto en crema de ají amarillo con mozzarella y parmesano, montado con lomo fino en salsa anticuchera.",
+      "available": true,
+      "sortOrder": 81,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3700,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tacu-cecina-jugo",
+      "categoryCode": "cecina",
+      "additionalCategoryCodes": [],
+      "name": "Tacu Tacu con Cecina al Jugo",
+      "description": "",
+      "available": true,
+      "sortOrder": 82,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3350,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "chaufa-cecina",
+      "categoryCode": "cecina",
+      "additionalCategoryCodes": [],
+      "name": "Chaufa de Cecina",
+      "description": "Chaufa ahumado con patacones y opción de leche de tigre.",
+      "available": true,
+      "sortOrder": 83,
+      "presentations": [
+        {
+          "code": "sin-leche",
+          "name": "Sin leche de tigre",
+          "priceInCents": 3000,
+          "sortOrder": 0
+        },
+        {
+          "code": "con-leche",
+          "name": "Con copita de leche de tigre",
+          "priceInCents": 3600,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "fetuchinis-verdes",
+      "categoryCode": "fetuchinis",
+      "additionalCategoryCodes": [],
+      "name": "Fetuchinis Verdes",
+      "description": "Con papa a la huancaína.",
+      "available": true,
+      "sortOrder": 84,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Con 1/4 Pollada Limeña",
+          "priceInCents": 3200,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Con lomo fino",
+          "priceInCents": 4000,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "Con bisté apanado",
+          "priceInCents": 4000,
+          "sortOrder": 2
+        }
+      ]
+    },
+    {
+      "code": "fetuchinis-huancaina",
+      "categoryCode": "fetuchinis",
+      "additionalCategoryCodes": [],
+      "name": "Fetuchinis a la Huancaína",
+      "description": "",
+      "available": true,
+      "sortOrder": 85,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Con 1/4 Pollada Limeña",
+          "priceInCents": 2600,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Con filete de pollo",
+          "priceInCents": 2700,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "Con pollo saltado",
+          "priceInCents": 2900,
+          "sortOrder": 2
+        },
+        {
+          "code": "4",
+          "name": "Con pulpo a la parrilla",
+          "priceInCents": 4300,
+          "sortOrder": 3
+        },
+        {
+          "code": "5",
+          "name": "Con lomo fino saltado",
+          "priceInCents": 3650,
+          "sortOrder": 4
+        },
+        {
+          "code": "6",
+          "name": "Con filete de corvina",
+          "priceInCents": 3650,
+          "sortOrder": 5
+        },
+        {
+          "code": "7",
+          "name": "Con lomo fino grillado",
+          "priceInCents": 3600,
+          "sortOrder": 6
+        },
+        {
+          "code": "8",
+          "name": "Con lomo fino anticuchero",
+          "priceInCents": 3700,
+          "sortOrder": 7
+        }
+      ]
+    },
+    {
+      "code": "fetuchinis-alfredo",
+      "categoryCode": "fetuchinis",
+      "additionalCategoryCodes": [],
+      "name": "Fetuchinis a lo Alfredo",
+      "description": "",
+      "available": true,
+      "sortOrder": 86,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Solo",
+          "priceInCents": 2300,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Con 1/4 Pollada Limeña",
+          "priceInCents": 2900,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "Con filete de pollo",
+          "priceInCents": 3000,
+          "sortOrder": 2
+        },
+        {
+          "code": "4",
+          "name": "Con lomo fino anticuchero",
+          "priceInCents": 3950,
+          "sortOrder": 3
+        },
+        {
+          "code": "5",
+          "name": "Con lomo fino saltado",
+          "priceInCents": 3950,
+          "sortOrder": 4
+        }
+      ]
+    },
+    {
+      "code": "fetuchinis-roja",
+      "categoryCode": "fetuchinis",
+      "additionalCategoryCodes": [],
+      "name": "Fetuchinis en Salsa Roja",
+      "description": "",
+      "available": true,
+      "sortOrder": 87,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Con langostinos",
+          "priceInCents": 3400,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Con mariscos",
+          "priceInCents": 3500,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "pollada",
+      "categoryCode": "pollo",
+      "additionalCategoryCodes": [],
+      "name": "1/4 Pollada Limeña",
+      "description": "Porción de pierna.",
+      "available": true,
+      "sortOrder": 88,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Con papas sancochadas",
+          "priceInCents": 1950,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Con papas andinas fritas",
+          "priceInCents": 2300,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "filete-plancha",
+      "categoryCode": "pollo",
+      "additionalCategoryCodes": [],
+      "name": "Filete a la Plancha",
+      "description": "",
+      "available": true,
+      "sortOrder": 89,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Con papas sancochadas",
+          "priceInCents": 2100,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Con papas andinas fritas",
+          "priceInCents": 2450,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "pollo-saltado",
+      "categoryCode": "pollo",
+      "additionalCategoryCodes": [],
+      "name": "Pollo Saltado",
+      "description": "Con papas andinas fritas y arroz.",
+      "available": true,
+      "sortOrder": 90,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 2500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "dieta-pollo",
+      "categoryCode": "pollo",
+      "additionalCategoryCodes": [],
+      "name": "Dieta de Pollo",
+      "description": "Sustancia baja en condimentos.",
+      "available": true,
+      "sortOrder": 91,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 1950,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "chicharron-pollo",
+      "categoryCode": "pollo",
+      "additionalCategoryCodes": [],
+      "name": "Chicharrón de Pollo",
+      "description": "",
+      "available": true,
+      "sortOrder": 92,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 2500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "pollo-champinones",
+      "categoryCode": "pollo",
+      "additionalCategoryCodes": [],
+      "name": "Filete de Pollo en Salsa de Champiñones",
+      "description": "",
+      "available": true,
+      "sortOrder": 93,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 2650,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "cordon-bleu",
+      "categoryCode": "pollo",
+      "additionalCategoryCodes": [],
+      "name": "Cordon Bleu de Pollo",
+      "description": "Filetes de pollo horneados con jamón y queso mozzarella.",
+      "available": true,
+      "sortOrder": 94,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Con salsa de champiñones",
+          "priceInCents": 3300,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Con salsa de langostinos",
+          "priceInCents": 3700,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "tamalitos",
+      "categoryCode": "norte",
+      "additionalCategoryCodes": [],
+      "name": "Tamalitos Verdes",
+      "description": "Con jugo de seco norteño y sarza criolla.",
+      "available": true,
+      "sortOrder": 95,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 900,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "arroz-pato",
+      "categoryCode": "norte",
+      "additionalCategoryCodes": [],
+      "name": "Arroz con Pato",
+      "description": "Al estilo norteño, con cerveza negra, chicha de jora y zapallito loche.",
+      "available": true,
+      "sortOrder": 96,
+      "presentations": [
+        {
+          "code": "solo",
+          "name": "Solo",
+          "priceInCents": 3800,
+          "sortOrder": 0
+        },
+        {
+          "code": "huancaina",
+          "name": "Con papa a la huancaína",
+          "priceInCents": 4500,
+          "sortOrder": 1
+        },
+        {
+          "code": "huancaina-leche",
+          "name": "Con papa a la huancaína y leche de tigre",
+          "priceInCents": 5000,
+          "sortOrder": 2
+        }
+      ]
+    },
+    {
+      "code": "seco-pato",
+      "categoryCode": "norte",
+      "additionalCategoryCodes": [],
+      "name": "Seco de Pato a la Norteña con Frejoles",
+      "description": "",
+      "available": true,
+      "sortOrder": 97,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3800,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "pato-piurana",
+      "categoryCode": "norte",
+      "additionalCategoryCodes": [],
+      "name": "Pato a la Piurana",
+      "description": "1/4 de pato a la norteña con tamalito verde, arroz verde y yucas sancochadas.",
+      "available": true,
+      "sortOrder": 98,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "seco-cordero",
+      "categoryCode": "norte",
+      "additionalCategoryCodes": [],
+      "name": "Seco de Cordero a la Norteña con Frejoles",
+      "description": "Con chicha de jora y zapallito loche.",
+      "available": true,
+      "sortOrder": 99,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3200,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "cordero-piurana",
+      "categoryCode": "norte",
+      "additionalCategoryCodes": [],
+      "name": "Cordero a la Piurana",
+      "description": "Seco de cordero a la norteña con tamalito verde, arroz verde y yucas sancochadas.",
+      "available": true,
+      "sortOrder": 100,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3900,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "rocoto",
+      "categoryCode": "sur",
+      "additionalCategoryCodes": [],
+      "name": "Rocoto Relleno",
+      "description": "",
+      "available": true,
+      "sortOrder": 101,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 1600,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "papa-ocopa",
+      "categoryCode": "sur",
+      "additionalCategoryCodes": [],
+      "name": "Papa a la Ocopa",
+      "description": "Con huevo.",
+      "available": true,
+      "sortOrder": 102,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 1600,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "costillar",
+      "categoryCode": "sur",
+      "additionalCategoryCodes": [],
+      "name": "Costillar",
+      "description": "",
+      "available": true,
+      "sortOrder": 103,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3700,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "chupe-langostinos",
+      "categoryCode": "sur",
+      "additionalCategoryCodes": [],
+      "name": "Chupe de Langostinos",
+      "description": "",
+      "available": true,
+      "sortOrder": 104,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3750,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "chupe-corvina",
+      "categoryCode": "sur",
+      "additionalCategoryCodes": [],
+      "name": "Chupe de Corvina",
+      "description": "Corvina previamente grillada en plancha.",
+      "available": true,
+      "sortOrder": 105,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3750,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "papa-huancaina",
+      "categoryCode": "centro",
+      "additionalCategoryCodes": [],
+      "name": "Papa a la Huancaína",
+      "description": "Con huevo.",
+      "available": true,
+      "sortOrder": 106,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 1600,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "trucha-campesina",
+      "categoryCode": "centro",
+      "additionalCategoryCodes": [],
+      "name": "Trucha Campesina",
+      "description": "A la plancha con hierbas del Mantaro, ensalada fresca, papas sancochadas y choclo con queso.",
+      "available": true,
+      "sortOrder": 107,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 2900,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "trucha-frita",
+      "categoryCode": "centro",
+      "additionalCategoryCodes": [],
+      "name": "Trucha Frita",
+      "description": "Arrebozada con papas doradas, arroz y sarza criolla.",
+      "available": true,
+      "sortOrder": 108,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 2900,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "picante-cuy",
+      "categoryCode": "centro",
+      "additionalCategoryCodes": [],
+      "name": "Picante de Cuy",
+      "description": "Al estilo huancaíno, con ají mirasol, maní y huacatay.",
+      "available": true,
+      "sortOrder": 109,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "cuy-chactado",
+      "categoryCode": "centro",
+      "additionalCategoryCodes": [],
+      "name": "Cuy Chactado",
+      "description": "Apanado con cancha tostada, papas doradas y arroz.",
+      "available": true,
+      "sortOrder": 110,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4300,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "cuy-frito",
+      "categoryCode": "centro",
+      "additionalCategoryCodes": [],
+      "name": "Cuy Frito",
+      "description": "Sin apanar, con papas doradas y arroz.",
+      "available": true,
+      "sortOrder": 111,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4100,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "osobuco",
+      "categoryCode": "criolla",
+      "additionalCategoryCodes": [],
+      "name": "Osobuco de Ternera",
+      "description": "Con fetuchinis en salsa blanca o frejoles y arroz blanco.",
+      "available": true,
+      "sortOrder": 112,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "lomo-saltado",
+      "categoryCode": "criolla",
+      "additionalCategoryCodes": [],
+      "name": "Lomo Fino Saltado",
+      "description": "200 g de lomo fino flambeado con pisco, papas amarillas fritas y arroz.",
+      "available": true,
+      "sortOrder": 113,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3600,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "pato-saltado",
+      "categoryCode": "criolla",
+      "additionalCategoryCodes": [],
+      "name": "Pato Saltado",
+      "description": "1/4 de pato sancochado con jora, loche y culantro, flambeado con pisco y servido con papas amarillas fritas y arroz.",
+      "available": true,
+      "sortOrder": 114,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3900,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "fetuchinis-saltados",
+      "categoryCode": "criolla",
+      "additionalCategoryCodes": [],
+      "name": "Fetuchinis Saltados",
+      "description": "",
+      "available": true,
+      "sortOrder": 115,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Con lomo fino",
+          "priceInCents": 3500,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Con pollo",
+          "priceInCents": 2800,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "biste-pobre",
+      "categoryCode": "criolla",
+      "additionalCategoryCodes": [],
+      "name": "Bisté a lo Pobre",
+      "description": "Con papas andinas fritas, huevo y patacones.",
+      "available": true,
+      "sortOrder": 116,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3200,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tacu-pollo",
+      "categoryCode": "tacu-tacus",
+      "additionalCategoryCodes": [],
+      "name": "Tacu Tacu con Pollo Saltado",
+      "description": "",
+      "available": true,
+      "sortOrder": 117,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 2800,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tacu-lomo",
+      "categoryCode": "tacu-tacus",
+      "additionalCategoryCodes": [],
+      "name": "Tacu Tacu con Lomo Fino Saltado",
+      "description": "",
+      "available": true,
+      "sortOrder": 118,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3750,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tacu-cordero",
+      "categoryCode": "tacu-tacus",
+      "additionalCategoryCodes": [],
+      "name": "Tacu Tacu con Seco de Cordero",
+      "description": "",
+      "available": true,
+      "sortOrder": 119,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3300,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tacu-pescado",
+      "categoryCode": "tacu-tacus",
+      "additionalCategoryCodes": [],
+      "name": "Tacu Tacu con Pescado Saltado",
+      "description": "",
+      "available": true,
+      "sortOrder": 120,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3200,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tacu-costillar",
+      "categoryCode": "tacu-tacus",
+      "additionalCategoryCodes": [],
+      "name": "Tacu Tacu con Costillar",
+      "description": "",
+      "available": true,
+      "sortOrder": 121,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3800,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tacu-cecina",
+      "categoryCode": "tacu-tacus",
+      "additionalCategoryCodes": [],
+      "name": "Tacu Tacu con Cecina Saltada",
+      "description": "",
+      "available": true,
+      "sortOrder": 122,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3300,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tacu-seco-pato",
+      "categoryCode": "tacu-tacus",
+      "additionalCategoryCodes": [],
+      "name": "Tacu Tacu con Seco de Pato",
+      "description": "",
+      "available": true,
+      "sortOrder": 123,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3900,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tacu-mariscos",
+      "categoryCode": "tacu-tacus",
+      "additionalCategoryCodes": [],
+      "name": "Tacu Tacu con Salsa de Mariscos",
+      "description": "",
+      "available": true,
+      "sortOrder": 124,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tacu-pollada",
+      "categoryCode": "tacu-tacus",
+      "additionalCategoryCodes": [],
+      "name": "Tacu-Pollada",
+      "description": "",
+      "available": true,
+      "sortOrder": 125,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 2600,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tacu-pobre",
+      "categoryCode": "tacu-tacus",
+      "additionalCategoryCodes": [],
+      "name": "Tacu Tacu a lo Pobre con Lomo Fino",
+      "description": "",
+      "available": true,
+      "sortOrder": 126,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4000,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tacu-pato",
+      "categoryCode": "tacu-tacus",
+      "additionalCategoryCodes": [],
+      "name": "Tacu Tacu con Pato Saltado",
+      "description": "Pato previamente guisado a la norteña y salteado en wok.",
+      "available": true,
+      "sortOrder": 127,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4000,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tacu-nortena",
+      "categoryCode": "tacu-tacus",
+      "additionalCategoryCodes": [],
+      "name": "Tacu Tacu a la Norteña",
+      "description": "Filete frito sobre tacu tacu con guiso norteño y sarza chalaca.",
+      "available": true,
+      "sortOrder": 128,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Con mero",
+          "priceInCents": 4000,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Con salmón",
+          "priceInCents": 4000,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "panceta-tradicional",
+      "categoryCode": "panceta",
+      "additionalCategoryCodes": [],
+      "name": "Panceta al Cilindro Tradicional",
+      "description": "300 g con papas sancochadas, choclo, ensalada fresca y crema de ocopa.",
+      "available": true,
+      "sortOrder": 129,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3250,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "panceta-chaufa",
+      "categoryCode": "panceta",
+      "additionalCategoryCodes": [],
+      "name": "Panceta al Cilindro con Chaufa",
+      "description": "Panceta al cilindro de 300 g con chaufa y opción de leche de tigre.",
+      "available": true,
+      "sortOrder": 130,
+      "presentations": [
+        {
+          "code": "sin-leche",
+          "name": "Sin leche de tigre",
+          "priceInCents": 3250,
+          "sortOrder": 0
+        },
+        {
+          "code": "con-leche",
+          "name": "Con copita de leche de tigre",
+          "priceInCents": 3850,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "panceta-fetuchinis",
+      "categoryCode": "panceta",
+      "additionalCategoryCodes": [],
+      "name": "Panceta al Cilindro con Fetuchinis a la Huancaína",
+      "description": "Porción de panceta de 300 g.",
+      "available": true,
+      "sortOrder": 131,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3600,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "panceta-tacu",
+      "categoryCode": "panceta",
+      "additionalCategoryCodes": [],
+      "name": "Panceta al Cilindro con Tacu Tacu",
+      "description": "Porción de panceta de 300 g.",
+      "available": true,
+      "sortOrder": 132,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 3600,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tortitas",
+      "categoryCode": "piqueos",
+      "additionalCategoryCodes": [],
+      "name": "Tortitas de Choclo",
+      "description": "",
+      "available": true,
+      "sortOrder": 133,
+      "presentations": [
+        {
+          "code": "ocho",
+          "name": "8 unidades",
+          "priceInCents": 1600,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "patacones",
+      "categoryCode": "piqueos",
+      "additionalCategoryCodes": [],
+      "name": "Patacones Agridulces",
+      "description": "",
+      "available": true,
+      "sortOrder": 134,
+      "presentations": [
+        {
+          "code": "ocho",
+          "name": "8 unidades",
+          "priceInCents": 900,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "tequenos",
+      "categoryCode": "piqueos",
+      "additionalCategoryCodes": [],
+      "name": "Tequeños 3 Quesos",
+      "description": "Con guacamole.",
+      "available": true,
+      "sortOrder": 135,
+      "presentations": [
+        {
+          "code": "diez",
+          "name": "10 unidades",
+          "priceInCents": 2200,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "patacones-cecina",
+      "categoryCode": "piqueos",
+      "additionalCategoryCodes": [],
+      "name": "Patacones con Cecina a la Chalaca",
+      "description": "Canastas de patacones rellenas de cecina a la chalaca.",
+      "available": true,
+      "sortOrder": 136,
+      "presentations": [
+        {
+          "code": "diez",
+          "name": "10 unidades",
+          "priceInCents": 3300,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "choritos",
+      "categoryCode": "piqueos",
+      "additionalCategoryCodes": [],
+      "name": "Choritos a la Chalaca",
+      "description": "",
+      "available": true,
+      "sortOrder": 137,
+      "presentations": [
+        {
+          "code": "seis",
+          "name": "6 unidades",
+          "priceInCents": 1600,
+          "sortOrder": 0
+        },
+        {
+          "code": "diez",
+          "name": "10 unidades",
+          "priceInCents": 2500,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "conchitas-parmesana",
+      "categoryCode": "piqueos",
+      "additionalCategoryCodes": [],
+      "name": "Conchitas a la Parmesana",
+      "description": "",
+      "available": true,
+      "sortOrder": 138,
+      "presentations": [
+        {
+          "code": "ocho",
+          "name": "8 unidades",
+          "priceInCents": 3400,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "conchitas-arrecife",
+      "categoryCode": "piqueos",
+      "additionalCategoryCodes": [],
+      "name": "Conchitas Arrecife",
+      "description": "Conchas y langostinos a la bechamel.",
+      "available": true,
+      "sortOrder": 139,
+      "presentations": [
+        {
+          "code": "seis",
+          "name": "6 unidades",
+          "priceInCents": 3200,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "chicharron-trucha-cebiche",
+      "categoryCode": "piqueos-dos",
+      "additionalCategoryCodes": [],
+      "name": "Chicharrón de Trucha con Cebiche de Pescado",
+      "description": "",
+      "available": true,
+      "sortOrder": 140,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4000,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "trio-marino",
+      "categoryCode": "piqueos-dos",
+      "additionalCategoryCodes": [],
+      "name": "Trío Marino",
+      "description": "Cebiche de pescado, chicharrón de pescado y arroz con mariscos.",
+      "available": true,
+      "sortOrder": 141,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 4600,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "pocker-marino",
+      "categoryCode": "piqueos-dos",
+      "additionalCategoryCodes": [],
+      "name": "Pocker Marino 4 en 1",
+      "description": "Cebiche de pescado, causa con langostinos, chicharrón de pescado y arroz con mariscos.",
+      "available": true,
+      "sortOrder": 142,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 5500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "ronda-marina",
+      "categoryCode": "piqueos-dos",
+      "additionalCategoryCodes": [],
+      "name": "Ronda Marina 5 en 1",
+      "description": "Cebiche de pescado, causa con langostinos, chicharrón de pescado, arroz con mariscos y leche de pantera.",
+      "available": true,
+      "sortOrder": 143,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 7000,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "queso-helado",
+      "categoryCode": "postres",
+      "additionalCategoryCodes": [],
+      "name": "Queso Helado",
+      "description": "Manjar arequipeño a base de leche fresca, leche condensada y coco rallado.",
+      "available": true,
+      "sortOrder": 144,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 1200,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "maracuya",
+      "categoryCode": "bebidas",
+      "additionalCategoryCodes": [],
+      "name": "Maracuyá",
+      "description": "",
+      "available": true,
+      "sortOrder": 145,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Vaso",
+          "priceInCents": 650,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "1/2 litro",
+          "priceInCents": 750,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "1 litro",
+          "priceInCents": 1450,
+          "sortOrder": 2
+        },
+        {
+          "code": "4",
+          "name": "1.5 litros",
+          "priceInCents": 1950,
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "code": "limonada",
+      "categoryCode": "bebidas",
+      "additionalCategoryCodes": [],
+      "name": "Limonada",
+      "description": "",
+      "available": true,
+      "sortOrder": 146,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Vaso",
+          "priceInCents": 650,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "1/2 litro",
+          "priceInCents": 750,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "1 litro",
+          "priceInCents": 1450,
+          "sortOrder": 2
+        },
+        {
+          "code": "4",
+          "name": "1.5 litros",
+          "priceInCents": 1950,
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "code": "chicha-morada",
+      "categoryCode": "bebidas",
+      "additionalCategoryCodes": [],
+      "name": "Chicha Morada",
+      "description": "",
+      "available": true,
+      "sortOrder": 147,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Vaso",
+          "priceInCents": 700,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "1/2 litro",
+          "priceInCents": 800,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "1 litro",
+          "priceInCents": 1500,
+          "sortOrder": 2
+        },
+        {
+          "code": "4",
+          "name": "1.5 litros",
+          "priceInCents": 2100,
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "code": "chicha-jora",
+      "categoryCode": "bebidas",
+      "additionalCategoryCodes": [],
+      "name": "Chicha de Jora",
+      "description": "",
+      "available": true,
+      "sortOrder": 148,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Vaso",
+          "priceInCents": 700,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "1/2 litro",
+          "priceInCents": 800,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "1 litro",
+          "priceInCents": 1500,
+          "sortOrder": 2
+        },
+        {
+          "code": "4",
+          "name": "1.5 litros",
+          "priceInCents": 2100,
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "code": "gaseosas",
+      "categoryCode": "bebidas",
+      "additionalCategoryCodes": [],
+      "name": "Gaseosas",
+      "description": "",
+      "available": true,
+      "sortOrder": 149,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Personal",
+          "priceInCents": 350,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Gordita / Jumbo",
+          "priceInCents": 550,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "1 litro",
+          "priceInCents": 750,
+          "sortOrder": 2
+        },
+        {
+          "code": "4",
+          "name": "1.5 litros",
+          "priceInCents": 1050,
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "code": "san-mateo",
+      "categoryCode": "bebidas",
+      "additionalCategoryCodes": [],
+      "name": "San Mateo",
+      "description": "",
+      "available": true,
+      "sortOrder": 150,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 350,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "san-mateo-gas",
+      "categoryCode": "bebidas",
+      "additionalCategoryCodes": [],
+      "name": "San Mateo con Gas",
+      "description": "",
+      "available": true,
+      "sortOrder": 151,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 400,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "cuzquena-sin-alcohol",
+      "categoryCode": "bebidas",
+      "additionalCategoryCodes": [],
+      "name": "Cuzqueña Trigo sin Alcohol",
+      "description": "",
+      "available": true,
+      "sortOrder": 152,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 750,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "te",
+      "categoryCode": "infusiones",
+      "additionalCategoryCodes": [],
+      "name": "Té",
+      "description": "",
+      "available": true,
+      "sortOrder": 153,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Taza",
+          "priceInCents": 400,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Tetera 1/2 litro",
+          "priceInCents": 750,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "Tetera 1 litro",
+          "priceInCents": 1450,
+          "sortOrder": 2
+        }
+      ]
+    },
+    {
+      "code": "anis",
+      "categoryCode": "infusiones",
+      "additionalCategoryCodes": [],
+      "name": "Anís",
+      "description": "",
+      "available": true,
+      "sortOrder": 154,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Taza",
+          "priceInCents": 400,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Tetera 1/2 litro",
+          "priceInCents": 750,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "Tetera 1 litro",
+          "priceInCents": 1450,
+          "sortOrder": 2
+        }
+      ]
+    },
+    {
+      "code": "manzanilla",
+      "categoryCode": "infusiones",
+      "additionalCategoryCodes": [],
+      "name": "Manzanilla",
+      "description": "",
+      "available": true,
+      "sortOrder": 155,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Taza",
+          "priceInCents": 400,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Tetera 1/2 litro",
+          "priceInCents": 750,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "Tetera 1 litro",
+          "priceInCents": 1450,
+          "sortOrder": 2
+        }
+      ]
+    },
+    {
+      "code": "hierba-luisa",
+      "categoryCode": "infusiones",
+      "additionalCategoryCodes": [],
+      "name": "Hierba Luisa",
+      "description": "",
+      "available": true,
+      "sortOrder": 156,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Taza",
+          "priceInCents": 400,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "Tetera 1/2 litro",
+          "priceInCents": 750,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "Tetera 1 litro",
+          "priceInCents": 1450,
+          "sortOrder": 2
+        }
+      ]
+    },
+    {
+      "code": "amstel",
+      "categoryCode": "cervezas",
+      "additionalCategoryCodes": [],
+      "name": "Amstel",
+      "description": "",
+      "available": true,
+      "sortOrder": 157,
+      "presentations": [
+        {
+          "code": "botella",
+          "name": "630 ml",
+          "priceInCents": 1100,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "heineken",
+      "categoryCode": "cervezas",
+      "additionalCategoryCodes": [],
+      "name": "Heineken",
+      "description": "",
+      "available": true,
+      "sortOrder": 158,
+      "presentations": [
+        {
+          "code": "botella",
+          "name": "630 ml",
+          "priceInCents": 1250,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "budwaiser",
+      "categoryCode": "cervezas",
+      "additionalCategoryCodes": [],
+      "name": "Budwaiser",
+      "description": "",
+      "available": true,
+      "sortOrder": 159,
+      "presentations": [
+        {
+          "code": "botella",
+          "name": "630 ml",
+          "priceInCents": 1100,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "pilsen",
+      "categoryCode": "cervezas",
+      "additionalCategoryCodes": [],
+      "name": "Pilsen",
+      "description": "",
+      "available": true,
+      "sortOrder": 160,
+      "presentations": [
+        {
+          "code": "botella",
+          "name": "630 ml",
+          "priceInCents": 1150,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "cuzquena-trigo",
+      "categoryCode": "cervezas",
+      "additionalCategoryCodes": [],
+      "name": "Cuzqueña Trigo",
+      "description": "",
+      "available": true,
+      "sortOrder": 161,
+      "presentations": [
+        {
+          "code": "botella",
+          "name": "630 ml",
+          "priceInCents": 1250,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "cuzquena-malta",
+      "categoryCode": "cervezas",
+      "additionalCategoryCodes": [],
+      "name": "Cuzqueña Malta",
+      "description": "",
+      "available": true,
+      "sortOrder": 162,
+      "presentations": [
+        {
+          "code": "botella",
+          "name": "630 ml",
+          "priceInCents": 1250,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "pisco-sour",
+      "categoryCode": "pisco",
+      "additionalCategoryCodes": [],
+      "name": "Pisco Sour",
+      "description": "",
+      "available": true,
+      "sortOrder": 163,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Individual",
+          "priceInCents": 1500,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "1 litro",
+          "priceInCents": 4400,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "maracuya-sour",
+      "categoryCode": "pisco",
+      "additionalCategoryCodes": [],
+      "name": "Maracuyá Sour",
+      "description": "",
+      "available": true,
+      "sortOrder": 164,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Individual",
+          "priceInCents": 1600,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "1 litro",
+          "priceInCents": 4700,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "algarrobina",
+      "categoryCode": "pisco",
+      "additionalCategoryCodes": [],
+      "name": "Algarrobina",
+      "description": "",
+      "available": true,
+      "sortOrder": 165,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 1900,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "chilcano-pisco",
+      "categoryCode": "pisco",
+      "additionalCategoryCodes": [],
+      "name": "Chilcano",
+      "description": "",
+      "available": true,
+      "sortOrder": 166,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 1400,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "chilcano-maracuya",
+      "categoryCode": "pisco",
+      "additionalCategoryCodes": [],
+      "name": "Chilcano de Maracuyá",
+      "description": "",
+      "available": true,
+      "sortOrder": 167,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 1500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "piscola",
+      "categoryCode": "pisco",
+      "additionalCategoryCodes": [],
+      "name": "Piscola",
+      "description": "",
+      "available": true,
+      "sortOrder": 168,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 1400,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "inca-pisco",
+      "categoryCode": "pisco",
+      "additionalCategoryCodes": [],
+      "name": "Inca Pisco",
+      "description": "Pisco con Inca Kola.",
+      "available": true,
+      "sortOrder": 169,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 1500,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "sangria-tabernero",
+      "categoryCode": "sangria",
+      "additionalCategoryCodes": [],
+      "name": "Sangría Tabernero",
+      "description": "",
+      "available": true,
+      "sortOrder": 170,
+      "presentations": [
+        {
+          "code": "1",
+          "name": "Copa",
+          "priceInCents": 650,
+          "sortOrder": 0
+        },
+        {
+          "code": "2",
+          "name": "1/2 litro",
+          "priceInCents": 1500,
+          "sortOrder": 1
+        },
+        {
+          "code": "3",
+          "name": "1 litro",
+          "priceInCents": 2500,
+          "sortOrder": 2
+        }
+      ]
+    },
+    {
+      "code": "santiago-queirolo",
+      "categoryCode": "vinos",
+      "additionalCategoryCodes": [],
+      "name": "Santiago Queirolo",
+      "description": "",
+      "available": true,
+      "sortOrder": 171,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 2800,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "code": "intipalka",
+      "categoryCode": "vinos",
+      "additionalCategoryCodes": [],
+      "name": "Intipalka Sauvignon Blanc",
+      "description": "",
+      "available": true,
+      "sortOrder": 172,
+      "presentations": [
+        {
+          "code": "unica",
+          "name": "Única",
+          "priceInCents": 5000,
+          "sortOrder": 0
+        }
+      ]
+    }
+  ]
+}

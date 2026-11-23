@@ -1,0 +1,17 @@
+# Blueprint de Render para la API. Los secretos se cargan en el panel de Render (sync: false),
+# nunca en este archivo.
+services:
+  - type: web
+    name: el-arrecife-api
+    runtime: docker
+    plan: free
+    region: virginia
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ConnectionStrings__Default
+        sync: false
+      - key: Cors__AllowedOrigins__0
+        sync: false
