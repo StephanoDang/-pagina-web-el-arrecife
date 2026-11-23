@@ -25,3 +25,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+# Enlaces de Claude Code a .agents/skills (se restauran con: npx skills experimental_install)
+.claude/skills/design-taste-frontend
+.claude/skills/web-design-guidelines

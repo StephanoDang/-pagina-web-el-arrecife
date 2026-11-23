@@ -20,6 +20,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.0",
     "@eslint/js": "^10.0.1",
+    "@playwright/cli": "^0.1.25",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
