@@ -6,6 +6,9 @@ export interface ReservationDetails {
   date: string
   time: string
   people: string
+  /** Solo en modo conectado: el restaurante necesita contactar a la persona. */
+  name?: string
+  phone?: string
 }
 
 export interface ReservationDraft {

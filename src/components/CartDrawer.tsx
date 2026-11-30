@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
-import { menuDishes } from '../data/menu'
+import { useMenuDishes } from '../data/menuStore'
 import { calculateCartTotals, cartTaxPolicy } from '../data/cartTotals'
 import { useCart } from '../hooks/useCart'
 import MenuIcon from './MenuIcon'
@@ -12,6 +12,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
   const dialogRef = useRef<HTMLDialogElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const { items } = useCart()
+  const menuDishes = useMenuDishes()
   const { subtotalsInCents, baseInCents, igvInCents, totalInCents } = calculateCartTotals(items)
 
   useEffect(() => {

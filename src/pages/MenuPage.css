@@ -1036,3 +1036,10 @@
     transform: none;
   }
 }
+
+.menu-sync-error {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  margin-top: 12px; padding: 10px 14px; border: 1px solid #e0bcb3; border-radius: 8px;
+  background: #fbf1ee; color: #7a3b2e; font-size: 0.875rem; line-height: 1.5;
+}
+.menu-sync-error p { flex: 1 1 240px; margin: 0; overflow-wrap: anywhere; }

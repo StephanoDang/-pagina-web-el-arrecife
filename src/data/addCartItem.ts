@@ -1,6 +1,6 @@
 import type { CartItem } from '../types/cart'
 import type { Dish, DishPresentation } from '../types/menu'
-import { menuDishes } from './menu.ts'
+import { getMenuSnapshot } from './menuStore.ts'
 
 /** Agrega una unidad; el plato y su presentación identifican cada línea. */
 export function addCartItem(
@@ -8,7 +8,7 @@ export function addCartItem(
   dishId: Dish['id'],
   presentationId: DishPresentation['id'],
 ): readonly CartItem[] {
-  const dish = menuDishes.find((candidate) => candidate.id === dishId)
+  const dish = getMenuSnapshot().find((candidate) => candidate.id === dishId)
 
   if (!dish?.available || !dish.presentations.some((option) => option.id === presentationId)) {
     return items

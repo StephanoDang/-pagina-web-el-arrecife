@@ -1,4 +1,8 @@
 import { useMemo, useState } from 'react'
+import { supabase } from '../../config/supabaseClient'
+import { fetchAdminOrders, updateRemoteOrderStatus } from '../../data/remote/adminRemote'
+import { useRemoteCollection } from './useRemoteCollection'
+import AdminSyncStatus from './components/AdminSyncStatus'
 import AdminButton from './components/AdminButton'
 import AdminTable, { type AdminTableColumn } from './components/AdminTable'
 import AdminOrderDetail from './AdminOrderDetail'
@@ -6,6 +10,8 @@ import { adminOrderStatuses, adminOrderStatusLabels, filterAdminOrders, formatAd
 import './AdminOrderManagementPage.css'
 
 const receivedOrders: AdminOrder[] = []
+const client = supabase
+const loadOrders = client ? () => fetchAdminOrders(client) : null
 const currencyFormat = new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN' })
 const dateFormat = new Intl.DateTimeFormat('es-PE', {
   dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Lima',
@@ -13,7 +19,11 @@ const dateFormat = new Intl.DateTimeFormat('es-PE', {
 
 export default function AdminOrderManagementPage({ initialOrders = receivedOrders }: { initialOrders?: AdminOrder[] } = {}) {
   const [view, setView] = useState<'table' | 'board'>('board')
-  const [orders, setOrders] = useState(() => sortAdminOrders(initialOrders))
+  const collection = useRemoteCollection(loadOrders, initialOrders)
+  const { items, setItems: setOrders, connected } = collection
+  const orders = useMemo(() => sortAdminOrders(items), [items])
+  const [pendingOrderId, setPendingOrderId] = useState<string | null>(null)
+  const [actionMessage, setActionMessage] = useState('')
   const [selectedOrder, setSelectedOrder] = useState<AdminOrder | null>(null)
   const [filters, setFilters] = useState<AdminOrderFilters>({ fromDate: '', toDate: '', status: 'all' })
   const ordersByStatus = useMemo(() => groupAdminOrdersByStatus(orders), [orders])
@@ -27,11 +37,26 @@ export default function AdminOrderManagementPage({ initialOrders = receivedOrder
     { key: 'detail', header: 'Detalle', render: (order) => <AdminButton onClick={() => setSelectedOrder(order)} variant="secondary">Ver detalle</AdminButton> },
   ], [])
 
-  function advanceOrder(order: AdminOrder) {
+  async function advanceOrder(order: AdminOrder) {
     const currentIndex = adminOrderStatuses.indexOf(order.status)
     const nextStatus = adminOrderStatuses[currentIndex + 1] as AdminOrderStatus | undefined
     if (!nextStatus) return
-    setOrders((current) => transitionAdminOrderStatus(current, order.id, nextStatus))
+    if (!client) {
+      setOrders((current) => transitionAdminOrderStatus(current, order.id, nextStatus))
+      return
+    }
+    // Conectado: el estado cambia en pantalla solo cuando el servicio lo confirma.
+    setPendingOrderId(order.id)
+    setActionMessage('')
+    const result = await updateRemoteOrderStatus(client, order, nextStatus)
+    if (result.ok) {
+      setOrders((current) => transitionAdminOrderStatus(current, order.id, nextStatus))
+      setActionMessage(`${formatAdminOrderId(order.id)}: ${adminOrderStatusLabels[nextStatus]}.`)
+    } else {
+      setActionMessage(`${formatAdminOrderId(order.id)}: ${result.error.message}`)
+    }
+    setPendingOrderId(null)
+    if (!result.ok && result.error.kind === 'conflict') await collection.fetchNow()
   }
 
   return (
@@ -45,7 +70,11 @@ export default function AdminOrderManagementPage({ initialOrders = receivedOrder
         <p className="admin-orders-count" role="status">{orders.length} {orders.length === 1 ? 'orden recibida' : 'órdenes recibidas'}</p>
       </header>
 
-      <p className="admin-orders-notice">Los resúmenes creados en la página pública todavía son borradores y no aparecen como órdenes recibidas. Los cambios de estado son temporales en esta demostración.</p>
+      {connected ? (
+        <AdminSyncStatus status={collection.status} error={collection.error} loadedAt={collection.loadedAt} onRetry={collection.refresh} message={actionMessage} />
+      ) : (
+        <p className="admin-orders-notice">Sin servicio conectado: los resúmenes creados en la página pública todavía son borradores y no aparecen como órdenes recibidas. Los cambios de estado son temporales en esta demostración.</p>
+      )}
 
       <div className="admin-orders-view-switch" role="group" aria-label="Vista de pedidos">
         <AdminButton aria-pressed={view === 'table'} onClick={() => setView('table')} variant={view === 'table' ? 'primary' : 'secondary'}>Tabla</AdminButton>
@@ -102,7 +131,8 @@ export default function AdminOrderManagementPage({ initialOrders = receivedOrder
                       {order.status !== 'delivered' && (
                         <AdminButton
                           aria-label={`${order.status === 'pending' ? 'Iniciar preparación' : 'Marcar entregado'} ${formatAdminOrderId(order.id)}`}
-                          onClick={() => advanceOrder(order)}
+                          disabled={pendingOrderId === order.id}
+                          onClick={() => { void advanceOrder(order) }}
                           variant="secondary"
                         >
                           {order.status === 'pending' ? 'Iniciar preparación' : 'Marcar entregado'}

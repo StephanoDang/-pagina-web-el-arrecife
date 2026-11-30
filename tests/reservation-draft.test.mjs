@@ -19,7 +19,7 @@ test('crea y valida un borrador con identificador, fecha, hora y personas', () =
 test('no guarda fechas pasadas ni campos inválidos al crear', () => {
   for (const invalid of [
     { ...details, date: '2000-01-01' }, { ...details, date: '2027-02-29' },
-    { ...details, time: '09:59' }, { ...details, time: '18:00' },
+    { ...details, time: '10:59' }, { ...details, time: '17:00' },
     { ...details, people: '11' }, { ...details, people: '2.5' },
   ]) assert.throws(() => createReservationDraft(invalid, options))
 })
@@ -34,7 +34,7 @@ test('guarda y recupera el mismo borrador desde LocalStorage', () => {
 })
 
 test('el resumen histórico se puede recuperar después de la fecha de visita', () => {
-  const pastDraft = { ...createReservationDraft(details, options), date: '2026-10-20', time: '10:00' }
+  const pastDraft = { ...createReservationDraft(details, options), date: '2026-10-20', time: '11:00' }
   assert.deepEqual(parseReservationDraft(JSON.stringify(pastDraft)), pastDraft)
 })
 
@@ -56,6 +56,6 @@ test('rechaza estructura, identificador, versión, hora o personas alterados', (
   const draft = createReservationDraft(details, options)
   for (const patch of [
     { version: 2 }, { status: 'confirmed' }, { id: 'bad-id' }, { date: '2027-02-29' },
-    { time: '18:00' }, { people: 11 }, { people: 2.5 }, { savedAt: 'bad-date' },
+    { time: '17:00' }, { time: '10:30' }, { people: 11 }, { people: 2.5 }, { savedAt: 'bad-date' },
   ]) assert.throws(() => parseReservationDraft(JSON.stringify({ ...draft, ...patch })))
 })

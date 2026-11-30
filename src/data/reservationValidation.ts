@@ -1,9 +1,8 @@
-// Horario provisional autorizado por el usuario: todos los días, incluido lunes.
-// Los feriados pueden variar; no hay excepciones confirmadas todavía.
+// Horario confirmado por el usuario el 30/11/2026: todos los días, de 11:00 a 17:00.
 export const reservationHours = {
-  opens: '10:00',
-  closes: '18:00',
-  lastStart: '17:59', // Precisión de minutos; no iniciar una visita al cierre.
+  opens: '11:00',
+  closes: '17:00',
+  lastStart: '16:59', // Precisión de minutos; no iniciar una visita al cierre.
 } as const
 
 // Valores provisionales autorizados el 27/10; confirmar alcance por sede.
@@ -56,7 +55,7 @@ export function validateReservationDate(date: string, now = new Date()): true | 
 export function validateReservationTime(time: string, date: string, now = new Date()): true | string {
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return 'Elige una hora válida.'
   if (time < reservationHours.opens || time >= reservationHours.closes) {
-    return 'Elige una hora desde las 10:00 y antes de las 18:00 (hora de Perú).'
+    return 'Elige una hora desde las 11:00 y antes de las 17:00 (hora de Perú).'
   }
   const clock = getRestaurantClock(now)
   // El minuto en curso ya empezó; la revisión debe corresponder a una hora futura.

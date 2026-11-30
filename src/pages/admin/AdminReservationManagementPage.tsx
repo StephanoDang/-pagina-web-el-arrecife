@@ -1,4 +1,8 @@
 import { useMemo, useState } from 'react'
+import { supabase } from '../../config/supabaseClient'
+import { fetchAdminReservations, updateRemoteReservationStatus } from '../../data/remote/adminRemote'
+import { useRemoteCollection } from './useRemoteCollection'
+import AdminSyncStatus from './components/AdminSyncStatus'
 import AdminTable, { type AdminTableColumn } from './components/AdminTable'
 import AdminButton from './components/AdminButton'
 import {
@@ -12,6 +16,8 @@ import {
 import './AdminReservationManagementPage.css'
 
 const incomingReservations: AdminReservation[] = []
+const client = supabase
+const loadReservations = client ? () => fetchAdminReservations(client) : null
 
 const reservationStatusLabels = {
   pending: 'Pendiente',
@@ -20,26 +26,50 @@ const reservationStatusLabels = {
 } satisfies Record<AdminReservation['status'], string>
 
 export default function AdminReservationManagementPage({ initialReservations = incomingReservations }: { initialReservations?: AdminReservation[] } = {}) {
-  const [reservationState, setReservationState] = useState(initialReservations)
+  const collection = useRemoteCollection(loadReservations, initialReservations)
+  const { items: reservationState, setItems: setReservationState, connected, fetchNow } = collection
+  const [pendingId, setPendingId] = useState<string | null>(null)
+  const [actionMessage, setActionMessage] = useState('')
   const [filters, setFilters] = useState<AdminReservationFilters>({ weekday: 'all', status: 'all' })
   const reservations = useMemo(
     () => sortAdminReservations(filterAdminReservations(reservationState, filters)),
     [reservationState, filters],
   )
-  const columns = useMemo<AdminTableColumn<AdminReservation>[]>(() => [
+  const columns = useMemo<AdminTableColumn<AdminReservation>[]>(() => {
+    async function changeStatus(reservation: AdminReservation, status: 'confirmed' | 'cancelled') {
+      if (!client) {
+        setReservationState((current) => updateAdminReservationStatus(current, reservation.id, status))
+        return
+      }
+      // Conectado: solo se muestra el nuevo estado cuando el servicio lo confirma.
+      setPendingId(reservation.id)
+      setActionMessage('')
+      const result = await updateRemoteReservationStatus(client, reservation, status)
+      if (result.ok) {
+        setReservationState((current) => updateAdminReservationStatus(current, reservation.id, status))
+        setActionMessage(`Reserva de ${reservation.customerName}: ${reservationStatusLabels[status].toLowerCase()}.`)
+      } else {
+        setActionMessage(`Reserva de ${reservation.customerName}: ${result.error.message}`)
+      }
+      setPendingId(null)
+      if (!result.ok && result.error.kind === 'conflict') await fetchNow()
+    }
+    return [
     { key: 'id', header: 'Código', render: (reservation) => <strong>{reservation.id}</strong> },
     { key: 'date', header: 'Fecha de visita', render: (reservation) => formatAdminReservationDate(reservation.date) },
     { key: 'time', header: 'Hora', render: (reservation) => reservation.time },
-    { key: 'customer', header: 'Cliente', render: (reservation) => reservation.customerName },
+    { key: 'customer', header: 'Cliente', render: (reservation) => reservation.customerPhone
+      ? <>{reservation.customerName}<br /><small>{reservation.customerPhone}</small></> : reservation.customerName },
     { key: 'people', header: 'Personas', render: (reservation) => reservation.people },
     { key: 'status', header: 'Estado', render: (reservation) => reservationStatusLabels[reservation.status] },
     { key: 'actions', header: 'Acciones', render: (reservation) => reservation.status === 'pending' ? (
       <div className="admin-reservation-actions">
-        <AdminButton onClick={() => setReservationState((current) => updateAdminReservationStatus(current, reservation.id, 'confirmed'))}>Confirmar</AdminButton>
-        <AdminButton variant="secondary" onClick={() => setReservationState((current) => updateAdminReservationStatus(current, reservation.id, 'cancelled'))}>Cancelar</AdminButton>
+        <AdminButton disabled={pendingId === reservation.id} onClick={() => { void changeStatus(reservation, 'confirmed') }}>Confirmar</AdminButton>
+        <AdminButton disabled={pendingId === reservation.id} variant="secondary" onClick={() => { void changeStatus(reservation, 'cancelled') }}>Cancelar</AdminButton>
       </div>
     ) : <span>Sin acciones disponibles</span> },
-  ], [])
+    ]
+  }, [pendingId, setReservationState, fetchNow])
 
   return (
     <section className="admin-reservations-page" aria-labelledby="admin-reservations-title">
@@ -52,7 +82,11 @@ export default function AdminReservationManagementPage({ initialReservations = i
         <p className="admin-reservations-count" role="status">{reservations.length} {reservations.length === 1 ? 'reserva mostrada' : 'reservas mostradas'}</p>
       </header>
 
-      <p className="admin-reservations-notice">Las solicitudes de reserva todavía se guardan como borradores en el navegador y no se envían al restaurante.</p>
+      {connected ? (
+        <AdminSyncStatus status={collection.status} error={collection.error} loadedAt={collection.loadedAt} onRetry={collection.refresh} message={actionMessage} />
+      ) : (
+        <p className="admin-reservations-notice">Sin servicio conectado: las solicitudes de reserva se guardan como borradores en el navegador del cliente y no llegan a este panel.</p>
+      )}
 
       <div className="admin-reservation-filters" aria-label="Filtros de reservas">
         <label>

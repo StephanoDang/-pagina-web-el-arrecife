@@ -1,6 +1,6 @@
 import type { CartItem } from '../types/cart'
 import { calculateCartTotals } from './cartTotals.ts'
-import { menuDishes } from './menu.ts'
+import { getMenuSnapshot } from './menuStore.ts'
 
 export interface CustomerDetails {
   deliveryMethod: 'delivery' | 'pickup'
@@ -18,7 +18,7 @@ export function createOrderDraft(items: readonly CartItem[], customer: CustomerD
   if (totals.totalInCents === null) throw new Error('Revisa los productos y cantidades del carrito.')
 
   const lines = items.map((item, index) => {
-    const dish = menuDishes.find((candidate) => candidate.id === item.dishId)
+    const dish = getMenuSnapshot().find((candidate) => candidate.id === item.dishId)
     const presentation = dish?.presentations.find((option) => option.id === item.presentationId)
     if (!dish?.available || !presentation) throw new Error('Hay productos no disponibles. Revisa el carrito.')
     return {

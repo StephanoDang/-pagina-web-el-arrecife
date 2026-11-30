@@ -224,29 +224,29 @@ describe('RLS de pedidos', () => {
 })
 
 describe('RLS de reservas', () => {
-  const insertReservation = (visitDate, overrides = '') => db.query(`insert into public.reservations
-    (visit_date, visit_time, customer_name, phone, people${overrides ? ', status' : ''})
-    values ($1::date, '12:00', 'Cliente Prueba', '900000000', 4${overrides ? `, '${overrides}'` : ''})`, [visitDate])
   const limaDate = (offsetDays) => db.query(`select ((now() at time zone 'America/Lima')::date + $1::int)::text as day`, [offsetDays])
     .then(({ rows }) => rows[0].day)
+  const createReservation = (visitDate, time = '12:00', people = 4) => db.query(
+    'select public.create_reservation($1, $2, $3, $4::date, $5::time, $6) as result',
+    [crypto.randomUUID(), 'Cliente Prueba', '900000000', visitDate, time, people]).then(({ rows }) => rows[0].result)
 
-  test('el visitante crea solicitudes pendientes desde hoy (Lima) pero no las lee', async () => {
-    const today = await limaDate(0)
-    const yesterday = await limaDate(-1)
+  test('el visitante no inserta ni lee reservas directamente; solo solicita por create_reservation', async () => {
+    const tomorrow = await limaDate(1)
     await as(anon, async () => {
-      await insertReservation(today)
-      await assert.rejects(insertReservation(yesterday), /row-level security/)
-      await assert.rejects(insertReservation(today, 'confirmed'), /row-level security/)
+      await assert.rejects(db.query(`insert into public.reservations (visit_date, visit_time, customer_name, phone, people)
+        values ($1::date, '12:00', 'Cliente Prueba', '900000000', 4)`, [tomorrow]), /permission denied/)
+      const created = await createReservation(tomorrow)
+      assert.equal(created.status, 'pending')
+      await assert.rejects(createReservation(await limaDate(-1)), /invalid_visit_date/)
       await assert.rejects(db.query('select * from public.reservations'), /permission denied/)
     })
   })
 
   test('created_at lo fija el servidor y el administrador solo confirma o cancela pendientes', async () => {
-    await as(anon, () => db.query(`insert into public.reservations (visit_date, visit_time, customer_name, phone, people, created_at)
-      values ((now() at time zone 'America/Lima')::date + 1, '11:00', 'Cliente Prueba', '900000000', 2, '2000-01-01')`))
+    const created = await as(anon, async () => createReservation(await limaDate(1), '11:00', 2))
     await as(admin, async () => {
-      const { rows } = await db.query('select id, created_at from public.reservations order by created_at desc limit 1')
-      assert.ok(new Date(rows[0].created_at).getFullYear() > 2000)
+      const { rows } = await db.query('select id, created_at from public.reservations where id = $1', [created.reservation_id])
+      assert.ok(Math.abs(Date.now() - new Date(rows[0].created_at).getTime()) < 60_000)
       const setStatus = (status) => db.query('update public.reservations set status = $1 where id = $2', [status, rows[0].id])
       await setStatus('confirmed')
       await assert.rejects(setStatus('cancelled'), /invalid_status_transition/)

@@ -1,5 +1,5 @@
 import type { CartItem } from '../types/cart'
-import { menuDishes } from './menu.ts'
+import { getMenuSnapshot } from './menuStore.ts'
 
 export type CartTaxPolicy =
   | { mode: 'pending' }
@@ -37,7 +37,7 @@ export function calculateTax(amountInCents: number | null, policy: CartTaxPolicy
 /** Calcula en céntimos; el IGV incluido se desglosa sin volver a sumarlo. */
 export function calculateCartTotals(items: readonly CartItem[], policy: CartTaxPolicy = cartTaxPolicy) {
   const subtotalsInCents = items.map((item) => {
-    const dish = menuDishes.find((candidate) => candidate.id === item.dishId)
+    const dish = getMenuSnapshot().find((candidate) => candidate.id === item.dishId)
     const presentation = dish?.presentations.find((option) => option.id === item.presentationId)
     if (!presentation || !Number.isSafeInteger(item.quantity) || item.quantity < 1) return null
     const subtotal = presentation.priceInCents * item.quantity

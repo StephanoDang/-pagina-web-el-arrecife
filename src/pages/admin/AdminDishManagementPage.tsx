@@ -1,7 +1,10 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import type { Dish } from '../../types/menu'
 import { menuCategories } from '../../data/menu'
-import { setMenuDishes, useMenuDishes } from '../../data/menuStore'
+import { refreshMenu, setMenuDishes, useMenuDishes, useMenuSyncState } from '../../data/menuStore'
+import { supabase } from '../../config/supabaseClient'
+import { createDishCode, saveRemoteDish, setRemoteDishAvailability } from '../../data/remote/menuRemote'
+import AdminSyncStatus from './components/AdminSyncStatus'
 import AdminButton from './components/AdminButton'
 import AdminModal from './components/AdminModal'
 import AdminTable, { type AdminTableColumn } from './components/AdminTable'
@@ -13,6 +16,7 @@ import './AdminDishManagementPage.css'
 const initialForm: AdminDishFormValues = { name: '', categoryId: '', price: '', description: '' }
 const priceFormat = new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN' })
 const pageSize = 20
+const client = supabase
 
 function formatPrice(priceInCents: number) {
   return priceFormat.format(priceInCents / 100)
@@ -28,11 +32,18 @@ export default function AdminDishManagementPage() {
   const [filters, setFilters] = useState<AdminDishFilters>({ query: '', categoryId: 'all', availability: 'all' })
   const [page, setPage] = useState(1)
   const [announcement, setAnnouncement] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [saveError, setSaveError] = useState('')
+  const syncState = useMenuSyncState()
+
+  // El administrador ve también los platos desactivados: recargar con su sesión.
+  useEffect(() => { void refreshMenu() }, [])
   const filteredDishes = useMemo(() => filterAdminDishes(dishes, filters), [dishes, filters])
   const pageCount = getPageCount(filteredDishes.length, pageSize)
   const visibleDishes = paginateItems(filteredDishes, Math.min(page, pageCount), pageSize)
 
-  const columns = useMemo<AdminTableColumn<Dish>[]>(() => [
+  // Sin memo: las acciones usan funciones que cambian en cada render.
+  const columns: AdminTableColumn<Dish>[] = [
     { key: 'name', header: 'Plato', render: (dish) => <strong>{dish.name}</strong> },
     {
       key: 'category',
@@ -61,12 +72,14 @@ export default function AdminDishManagementPage() {
         </div>
       ),
     },
-  ], [])
+  ]
 
   function closeModal() {
+    if (saving) return
     setIsModalOpen(false)
     setEditingDishId(null)
     setErrors({})
+    setSaveError('')
   }
 
   function updateField(field: keyof AdminDishFormValues, value: string) {
@@ -91,27 +104,69 @@ export default function AdminDishManagementPage() {
     setIsModalOpen(true)
   }
 
+  async function changeAvailability(dish: Dish, available: boolean) {
+    const verb = available ? 'reactivó' : 'desactivó'
+    if (!client) {
+      setMenuDishes((current) => setAdminDishAvailability(current, dish.id, available))
+      setAnnouncement(`${dish.name} se ${verb} en esta vista de demostración.`)
+      return
+    }
+    setAnnouncement(`Guardando ${dish.name}…`)
+    const result = await setRemoteDishAvailability(client, dish.id, available)
+    if (!result.ok) {
+      setAnnouncement(`No se guardó el cambio de ${dish.name}. ${result.error.message}`)
+      return
+    }
+    await refreshMenu()
+    setAnnouncement(`${dish.name} se ${verb} en la carta compartida.`)
+  }
+
   function restoreDish(dish: Dish) {
-    setMenuDishes((current) => setAdminDishAvailability(current, dish.id, true))
-    setAnnouncement(`${dish.name} se reactivó en esta vista de demostración.`)
+    void changeAvailability(dish, true)
   }
 
   function confirmDeactivation() {
     if (!dishPendingDeactivation) return
     const dish = dishPendingDeactivation
-    setMenuDishes((current) => setAdminDishAvailability(current, dish.id, false))
     setDishPendingDeactivation(null)
-    setAnnouncement(`${dish.name} se desactivó en esta vista de demostración.`)
+    void changeAvailability(dish, false)
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (saving) return
     const validationErrors = validateAdminDishForm(form, menuCategories)
     setErrors(validationErrors)
     if (Object.keys(validationErrors).length > 0) return
 
     const priceInCents = parseAdminDishPrice(form.price)
     if (priceInCents === null) return
+
+    if (client) {
+      // Conectado: el modal se cierra solo cuando el servicio confirma el guardado.
+      setSaving(true)
+      setSaveError('')
+      const result = await saveRemoteDish(client, {
+        code: editingDishId ?? createDishCode(form.name),
+        create: editingDishId === null,
+        name: form.name,
+        description: form.description,
+        categoryId: form.categoryId,
+        priceInCents,
+      })
+      setSaving(false)
+      if (!result.ok) {
+        setSaveError(`No se guardó el plato. ${result.error.message}`)
+        return
+      }
+      await refreshMenu()
+      setAnnouncement(`${form.name.trim()} se guardó en la carta compartida.`)
+      setForm(initialForm)
+      setIsModalOpen(false)
+      setEditingDishId(null)
+      setErrors({})
+      return
+    }
 
     if (editingDishId) {
       setMenuDishes((current) => updateAdminDish(current, editingDishId, form, priceInCents))
@@ -138,12 +193,21 @@ export default function AdminDishManagementPage() {
         <div>
           <p className="admin-eyebrow">CONTENIDO · CARTA</p>
           <h2 id="admin-dishes-title">Gestión de platos</h2>
-          <p>Administra los platos de la carta. Los cambios se conservan en LocalStorage de este navegador.</p>
+          <p>{client ? 'Administra los platos de la carta compartida. Los cambios se ven en la carta pública de todos los dispositivos.' : 'Administra los platos de la carta. Los cambios se conservan en LocalStorage de este navegador.'}</p>
         </div>
         <AdminButton onClick={() => { setForm(initialForm); setEditingDishId(null); setIsModalOpen(true) }}>Nuevo plato</AdminButton>
       </header>
 
-      <p className="admin-dishes-notice">Los cambios de esta demostración se guardan solo en este navegador y se reflejan en la carta pública al abrirla aquí.</p>
+      {syncState.mode === 'remote' ? (
+        <AdminSyncStatus
+          status={syncState.status}
+          error={syncState.status === 'error' ? 'No se pudo cargar la carta del servicio.' : ''}
+          loadedAt={syncState.loadedAt ? new Date(syncState.loadedAt) : null}
+          onRetry={() => { void refreshMenu() }}
+        />
+      ) : (
+        <p className="admin-dishes-notice">Los cambios de esta demostración se guardan solo en este navegador y se reflejan en la carta pública al abrirla aquí.</p>
+      )}
       {announcement && <p className="admin-dishes-announcement" role="status">{announcement}</p>}
 
       <div className="admin-dish-filters" aria-label="Filtros de platos">
@@ -167,7 +231,7 @@ export default function AdminDishManagementPage() {
       </div>
 
       <AdminTable
-        caption="Platos de demostración"
+        caption={client ? 'Platos de la carta' : 'Platos de demostración'}
         columns={columns}
         getRowKey={(dish) => dish.id}
         rows={visibleDishes}
@@ -185,10 +249,11 @@ export default function AdminDishManagementPage() {
       <AdminModal footer={(
         <>
           <AdminButton onClick={closeModal} variant="secondary">Cancelar</AdminButton>
-          <AdminButton form="admin-dish-form" type="submit">{editingDishId ? 'Guardar cambios' : 'Guardar plato'}</AdminButton>
+          <AdminButton form="admin-dish-form" type="submit" disabled={saving}>{saving ? 'Guardando…' : editingDishId ? 'Guardar cambios' : 'Guardar plato'}</AdminButton>
         </>
       )} onClose={closeModal} open={isModalOpen} title={editingDishId ? 'Editar plato' : 'Nuevo plato'}>
-        <form className="admin-dish-form" id="admin-dish-form" noValidate onSubmit={handleSubmit}>
+        <form className="admin-dish-form" id="admin-dish-form" noValidate onSubmit={(event) => { void handleSubmit(event) }}>
+          {saveError && <p className="admin-dish-field-error" role="alert">{saveError}</p>}
           <div className="admin-dish-field">
             <label htmlFor="admin-dish-name">Nombre del plato <span aria-hidden="true">*</span></label>
             <input aria-describedby={errors.name ? 'admin-dish-name-error' : undefined} aria-invalid={Boolean(errors.name)} autoComplete="off" id="admin-dish-name" maxLength={80} onChange={(event) => updateField('name', event.target.value)} required value={form.name} />

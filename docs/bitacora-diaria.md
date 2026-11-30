@@ -8,18 +8,18 @@
 - **Objetivos planificados:** se conservan los 64 bloques originales de 5 h (**320 horas de referencia**), ahora distribuidos en 70 registros de calendario. Dos registros son permisos sin trabajo y cuatro documentan actividades complementarias sin horas confirmadas; estas últimas no se suman retrospectivamente como bloques de 5 h.
 - **Feriados:** el jueves 08/10/2026 se excluye por indicación del usuario y no suma horas previstas. Los demás feriados conservan la planificación anterior hasta que se indique otro cambio. El pago y el reconocimiento de horas se registran conforme se confirmen.
 - **Entorno de trabajo:** WebStorm, Vite, React y TypeScript.
-- **Última actualización:** 23/11/2026. Este calendario sustituye las fechas del archivo `BitacoraActualizada.cvs.rtf` y las alternativas anteriores.
+- **Última actualización:** 30/11/2026. Este calendario sustituye las fechas del archivo `BitacoraActualizada.cvs.rtf` y las alternativas anteriores.
 
 ## Dónde quedé
 
 - **Días anteriores:** días 1, 2 y 3 (28–30/09); avances del 28 y 29 corroborados por la captura de GitHub y trabajo en empresa del 30 comunicado por el usuario.
-- **Último avance verificado en Git:** commit `3e44b88`, integración de autenticación administrativa; `dfe42a8` añade el traspaso documental. El 23/11 quedan sin commit la migración correctiva, la función `create_order` y sus pruebas con PGlite (107 pruebas aprobadas). El commit `9ed2169` incluye los filtros administrativos de reservas del día 44. En la sesión del 23/11: 94 pruebas aprobadas; lint y build correctos. Horas efectivas pendientes de registrar.
+- **Último avance verificado en Git:** commit `b272868` (función `create_order`, migración correctiva y pruebas RLS con PGlite). El 30/11 quedan sin commit los días 48 (seed) a 54: carta, pedidos, reservas y estados conectados a Supabase con modo local de respaldo, estados de error/reintento y ensayo de respaldo. `npm test`: 137 aprobadas; lint y build correctos. Todo verificado localmente (PGlite y cliente simulado); ninguna comprobación contra un proyecto Supabase real porque aún no hay credenciales. Horas efectivas pendientes de registrar.
 - **Avance planificado:** día 47 = 205/320 h de referencia; el día 48 suma 5 h planificadas, no horas reales confirmadas. El jueves 19/11 (día 45) queda completado según confirmación del usuario. El día 44 está implementado y registrado en Git; se corrige el estado antiguo que lo dejaba pendiente de commit. Jueves 15 y viernes 16: 0 h de trabajo en el proyecto.
 - **Hecho:** inicio del proyecto, README, configuración, limpieza de plantilla, React Router, Header/Footer y carta completa: 173 productos, 270 presentaciones y 35 categorías. Días 3 y 5 dedicados a trabajo en la empresa y coordinación con el jefe. Día 13: visita a la empresa para recopilar fotos, según lo comunicado por el usuario. Día 14: formulario mínimo de datos del cliente en `/pedidos` con validaciones. Sábado 17: correcciones menores de documentación comprobadas en dos commits. Lunes 19: visita a la empresa para mostrar la página y revisar correcciones, según el usuario. Miércoles 21: apoyo en la coordinación de precios de hosting, conversación con el jefe y presentación de avances, según lo comunicado por el usuario.
-- **Pendientes consolidados:** ver [pendientes por hacer](pendientes-por-hacer.md), preparado como traspaso técnico y con dependencias que requieren confirmación del usuario/restaurante. El día 49 sigue según el calendario.
+- **Pendientes consolidados:** ver [pendientes por hacer](pendientes-por-hacer.md), preparado como traspaso técnico y con dependencias que requieren confirmación del usuario/restaurante. Los días 49–54 están implementados y verificados localmente; sus pruebas con el servicio real siguen abiertas. El día 55 (integración) sigue según el calendario.
 - **Datos recibidos:** menú de febrero de 2026 con precios, categorías y direcciones de dos sedes; fuente conservada en [menú recibido](menu_arrecife_mamafe.md).
-- **Datos confirmados:** propietario, según lo comunicado por el usuario el 01/10/2026: precios vigentes e iguales en ambas sedes, todos los platos disponibles y Jalea Arrecife a S/ 48.00. El 10/10/2026 el usuario confirmó que los precios incluyen IGV.
-- **Datos pendientes:** tasa de IGV para un desglose numérico, regla de recargos de bebidas en fechas coincidentes, logo/fotografías y permisos de publicación, costo y condiciones de delivery, validación definitiva del máximo por reserva y aforo, alcance por sede, duración de visitas/franjas, horarios y excepciones de feriados, y definición del proveedor/costo de hosting. Se aplica provisionalmente de lunes a domingo, de 10:00 a 18:00. Ver lista priorizada en [pendientes por hacer](pendientes-por-hacer.md).
+- **Datos confirmados:** propietario, según lo comunicado por el usuario el 01/10/2026: precios vigentes e iguales en ambas sedes, todos los platos disponibles y Jalea Arrecife a S/ 48.00. El 10/10/2026 el usuario confirmó que los precios incluyen IGV. El 30/11/2026 comunicó el horario: todos los días, de 11:00 a 17:00; se aplica en la web y en el servidor (última hora de inicio de reserva: 16:59).
+- **Datos pendientes:** tasa de IGV para un desglose numérico, regla de recargos de bebidas en fechas coincidentes, logo/fotografías y permisos de publicación, costo y condiciones de delivery, validación definitiva del máximo por reserva y aforo, alcance por sede, duración de visitas/franjas y definición del proveedor/costo de hosting. Ver lista priorizada en [pendientes por hacer](pendientes-por-hacer.md).
 - **Reglas provisionales y recordatorio para Codex (27/10):** el usuario autorizó hasta 10 personas por reserva, aforo de referencia de 120 personas y rechazo de reservas que superen el máximo. Aplicar el máximo de 10; conservar 120 como referencia interna, sin afirmar plazas disponibles. Cuando el usuario pregunte qué información falta confirmar, recordar la validación definitiva de estos valores con la empresa, si 120 corresponde a cada sede o al conjunto y las reglas para ocupación simultánea. El carácter provisional, el aforo y esta lista de pendientes no deben mostrarse en el formulario público; sí puede mostrarse el error necesario al superar 10 personas.
 - **Referencia histórica:** [bitácora anterior](bitacora-septiembre-octubre-2026.md); sus avances están integrados aquí y no se suman dos veces.
 
@@ -743,85 +743,86 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 - **Resultado y pruebas:** La migración activa RLS, limita lectura pública a carta/sedes activas, restringe inserciones públicas a solicitudes pendientes y reserva la lectura/administración a administradores autenticados. No se pudo verificar en un servicio real: no hay credenciales de proyecto configuradas. La escritura pública de pedidos sigue necesitando validación transaccional del lado servidor antes de producción.
 - **Continuación del 23/11 (traspaso a Claude Code):** auditoría de la migración. Hallazgos: sin forma de enlazar los ids de texto de la carta con los UUID; inserción pública directa de pedidos con precios/totales del cliente y sin transacción ni idempotencia; administradores con permiso para editar importes, datos del cliente y líneas históricas; política de reservas con `current_date` en UTC (cambia a las 19:00 de Lima) y `created_at` fijado por el cliente; transiciones de estado solo controladas en React. Se añadió `supabase/migrations/202611230002_catalog_codes_and_order_rpc.sql`: códigos de catálogo, función `public.create_order` (valida datos, toma precios y disponibilidad del catálogo, calcula importes, inserta pedido y líneas en una transacción e ignora reintentos con el mismo `request_id`), retiro de inserciones públicas directas, actualización administrativa limitada a `status` con transiciones válidas, líneas inmutables, fecha de Lima y `created_at` del servidor. El costo de delivery queda `null` mientras no se confirme. Se añadió `tests/supabase-rls.test.mjs`, que aplica ambas migraciones en PostgreSQL embebido (PGlite, nueva dependencia de desarrollo) con roles `anon`/`authenticated`: 13 pruebas aprobadas; contra la migración original fallan 9, lo que confirma que detectan los problemas. Favicon: 404 confirmado; `index.html` declara un icono vacío hasta recibir el logo. `npm test`: 107 aprobadas; `npm run lint` y `npm run build` correctos (persiste el aviso de chunk > 500 kB). `npm audit` informa 12 avisos preexistentes en dependencias de desarrollo, sin cambios aplicados.
 - **Commits / evidencia:** [migración SQL](../supabase/migrations/202611230001_shared_data_and_rls.sql); [migración correctiva](../supabase/migrations/202611230002_catalog_codes_and_order_rpc.sql); `tests/supabase-rls.test.mjs`; `index.html`; [diseño y límites de seguridad](diseno-datos-compartidos.md); [pasos para aplicar en desarrollo](supabase.md). Cambios sin commit. Horas efectivas pendientes de registrar.
-- **Pendientes y siguiente paso:** Configurar el proyecto Supabase, asignar `app_metadata.role=admin` desde un proceso confiable, aplicar ambas migraciones y repetir las comprobaciones en desarrollo. Sin credenciales: generar el seed de la carta desde `src/data/menu.ts` y verificarlo con PGlite. Día 49: carta conectada.
+- **Continuación del 30/11:** seed de la carta generado desde `src/data/menu.ts` (`npm run seed:generate` → `supabase/seed.sql`: 35 categorías, 173 productos, 270 presentaciones, idempotente) y verificado con PGlite: la carta leída como visitante coincide con la de la web. La tercera migración retira también la inserción pública directa de reservas (`tests/supabase-rls.test.mjs` actualizado).
+- **Pendientes y siguiente paso:** Configurar el proyecto Supabase, asignar `app_metadata.role=admin` desde un proceso confiable, aplicar las tres migraciones y el seed, y repetir las comprobaciones en desarrollo.
 
 ### Día 49 — Martes 24/11/2026 — Carta conectada
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 43 (Martes 17/11/2026), conservados en su orden original.
-- **Estado:** Pendiente.
+- **Estado:** Implementado y verificado localmente (30/11); falta la prueba con dos navegadores contra un proyecto Supabase real.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 215/320 h.
-- [ ] Conectar carta y gestión de platos con el almacenamiento compartido.
-- [ ] Comprobar cambios de disponibilidad y precios desde dos navegadores.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- [x] Conectar carta y gestión de platos con el almacenamiento compartido.
+- [ ] Comprobar cambios de disponibilidad y precios desde dos navegadores. *(Simulado con dos sesiones en PGlite; pendiente con el servicio real.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** Con credenciales, `menuStore` lee la carta de Supabase al iniciar, al volver a la pestaña y cada 60 s; si falla conserva la última carta válida y muestra «Reintentar». Carrito, totales y borrador usan la carta vigente en lugar de la copia estática. El panel guarda platos con `admin_save_dish` (transacción; primera presentación y categoría principal) y la disponibilidad con un `update` que exige filas afectadas. Sin credenciales se mantiene el modo local. PGlite: un cambio de precio y disponibilidad del administrador se ve en la sesión del visitante y `create_order` rechaza el plato desactivado; visitantes y personal sin rol no pueden guardar platos.
+- **Commits / evidencia:** `supabase/migrations/202611300001_connected_operations.sql`, `supabase/seed.sql`, `scripts/generate-menu-seed.ts`, `src/data/menuStore.ts`, `src/data/remote/menuRemote.ts`, `src/pages/admin/AdminDishManagementPage.tsx`, `src/pages/MenuPage.tsx`; pruebas en `tests/supabase-connected.test.mjs` y `tests/remote-data.test.mjs`. Cambios sin commit (sesión del 30/11 con Claude Code).
+- **Pendientes y siguiente paso:** Con el proyecto configurado, abrir la carta en dos navegadores, cambiar precio y disponibilidad desde el panel y confirmar que el otro navegador lo refleja.
 
 ### Día 50 — Miércoles 25/11/2026 — Pedidos conectados
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 44 (Miércoles 18/11/2026), conservados en su orden original.
-- **Estado:** Pendiente.
+- **Estado:** Implementado y verificado localmente (30/11); falta el envío real contra Supabase.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 220/320 h.
-- [ ] Guardar pedidos y sus detalles en el servicio compartido.
-- [ ] Validar precios y cantidades en el servidor y prevenir envíos duplicados.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- [x] Guardar pedidos y sus detalles en el servicio compartido.
+- [x] Validar precios y cantidades en el servidor y prevenir envíos duplicados. *(Función `create_order` del 23/11, ahora conectada en `/pedidos`.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** En modo conectado, `/pedidos` genera el resumen y el botón «Enviar pedido al restaurante» llama a `create_order` con códigos y cantidades (nunca precios). Solo con la respuesta del servidor se muestra «Pedido recibido» con código, hora y total del servidor; después se vacía el carrito y se borra el borrador. El `request_id` se guarda ligado al borrador, de modo que reintentar (incluso tras recargar) no duplica el pedido. Pruebas con cliente simulado: argumentos enviados, respuesta válida, corte de red y respuesta inesperada no se presentan como pedido enviado; reutilización del `request_id`.
+- **Commits / evidencia:** `src/data/remote/orderRemote.ts`, `src/pages/OrderPage.tsx`, `src/context/CartProvider.tsx` (`clear`), `tests/remote-data.test.mjs`. Cambios sin commit (sesión del 30/11 con Claude Code).
+- **Pendientes y siguiente paso:** Enviar un pedido de prueba contra el proyecto de desarrollo y verlo en el panel. El costo de delivery sigue sin calcularse hasta que el restaurante lo confirme.
 
 ### Día 51 — Jueves 26/11/2026 — Reservas conectadas
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 45 (Jueves 19/11/2026), conservados en su orden original.
-- **Estado:** Pendiente.
+- **Estado:** Implementado y verificado localmente (30/11); control de capacidad preparado pero desactivado hasta confirmar reglas con el restaurante.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 225/320 h.
-- [ ] Guardar reservas con validación de fechas, horarios y capacidad en el servidor.
-- [ ] Probar solicitudes simultáneas y rechazar reservas que excedan la disponibilidad.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- [x] Guardar reservas con validación de fechas, horarios y capacidad en el servidor.
+- [ ] Probar solicitudes simultáneas y rechazar reservas que excedan la disponibilidad. *(Rechazo por capacidad probado en PGlite con valores de prueba; la serialización simultánea con advisory lock solo puede comprobarse en PostgreSQL real con varias conexiones.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** Nueva función `create_reservation`: valida nombre, teléfono, 1–10 personas, fecha desde hoy (Lima) hasta 365 días, horario 11:00–16:59 al minuto (horario confirmado el 30/11; antes 10:00–18:00 provisional) y hora futura si es hoy; idempotente por `request_id`; serializa por fecha y, si `reservation_policy` tiene `capacity_people` y `visit_minutes`, rechaza `capacity_exceeded` (suma conservadora de visitas que se solapan; las canceladas liberan plazas). Se retira la inserción pública directa. Valores provisionales del 27/10; capacidad y duración vacías (sin control) porque el aforo por sede y la duración no están confirmados. El formulario conectado pide nombre y teléfono y muestra «Solicitud enviada — pendiente de confirmación» solo con respuesta del servidor.
+- **Commits / evidencia:** `supabase/migrations/202611300001_connected_operations.sql`, `src/data/remote/reservationRemote.ts`, `src/pages/ReservationPage.tsx`, `tests/supabase-connected.test.mjs`, `tests/supabase-rls.test.mjs`. Cambios sin commit (sesión del 30/11 con Claude Code).
+- **Pendientes y siguiente paso:** Confirmar con el restaurante aforo (por sede o total), duración de visita y feriados; configurar `reservation_policy` y probar envíos simultáneos contra el proyecto real.
 
 ### Día 52 — Viernes 27/11/2026 — Estados administrativos conectados
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 46 (Viernes 20/11/2026), conservados en su orden original.
-- **Estado:** Pendiente.
+- **Estado:** Implementado y verificado localmente (30/11); falta verificar entre sesiones reales.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 230/320 h.
-- [ ] Persistir cambios de estado de pedidos y reservas con control de permisos.
-- [ ] Verificar actualización entre sesiones y manejo de cambios concurrentes.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- [x] Persistir cambios de estado de pedidos y reservas con control de permisos.
+- [ ] Verificar actualización entre sesiones y manejo de cambios concurrentes. *(Control optimista verificado en PGlite y con cliente simulado; pendiente con dos sesiones del panel reales.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** El panel lee pedidos (con líneas, teléfono y dirección) y reservas (con teléfono) del servicio; recarga cada 30 s y al volver a la pestaña. Los cambios de estado se envían con `update … where id = ? and status = <estado visto>`: si otra sesión lo cambió antes no se aplica, se informa el conflicto y se recarga; el servidor sigue bloqueando transiciones inválidas y RLS limita el acceso a administradores. El estado en pantalla cambia solo tras la confirmación del servicio; el botón queda deshabilitado mientras se guarda.
+- **Commits / evidencia:** `src/data/remote/adminRemote.ts`, `src/pages/admin/useRemoteCollection.ts`, `src/pages/admin/components/AdminSyncStatus.tsx`, `AdminOrderManagementPage.tsx`, `AdminReservationManagementPage.tsx`; pruebas en `tests/supabase-connected.test.mjs` y `tests/remote-data.test.mjs`. Cambios sin commit (sesión del 30/11 con Claude Code).
+- **Pendientes y siguiente paso:** Abrir el panel en dos navegadores con cuentas administradoras y cambiar el mismo pedido desde ambos.
 
 ### Día 53 — Sábado 28/11/2026 — Errores y recuperación
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 47 (Sábado 21/11/2026), conservados en su orden original.
-- **Estado:** Pendiente.
+- **Estado:** Implementado y verificado con cortes simulados (30/11); falta la pasada manual con conexión interrumpida en el navegador.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 235/320 h.
-- [ ] Agregar estados de carga, error y reintento a las operaciones conectadas.
-- [ ] Probar cortes de conexión sin mostrar confirmaciones de operaciones fallidas.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- [x] Agregar estados de carga, error y reintento a las operaciones conectadas.
+- [x] Probar cortes de conexión sin mostrar confirmaciones de operaciones fallidas. *(Con cliente simulado; pendiente repetir en el navegador con el modo sin conexión de DevTools.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** `remoteError.ts` clasifica errores en red, validación, permisos, conflicto y desconocido, con mensajes en español y si conviene reintentar. Pedido y reserva: «Enviando…», botón deshabilitado, y ante fallo de red «no está confirmado; puedes reintentar, no se duplicará». Carta: conserva la última versión válida y ofrece «Reintentar». Panel: estado de sincronización con hora de la última carga y «Reintentar», sin vaciar la lista por un fallo. Pruebas: excepciones de red, `{ error }` de supabase-js, respuestas con formato inesperado y actualizaciones sin filas afectadas nunca se presentan como éxito; recargas simultáneas de la carta comparten una petición. `npm test`: 137 aprobadas; `npm run lint` y `npm run build` correctos (persiste el aviso de chunk > 500 kB).
+- **Commits / evidencia:** `src/data/remote/remoteError.ts`, `src/data/menuStore.ts`, `src/pages/OrderPage.tsx`, `src/pages/ReservationPage.tsx`, `src/pages/admin/components/AdminSyncStatus.tsx`, `tests/remote-data.test.mjs`. Cambios sin commit (sesión del 30/11 con Claude Code).
+- **Pendientes y siguiente paso:** Pasada manual con el proyecto conectado: cortar la red al enviar pedido/reserva y al cambiar estados, recargar y reintentar.
 
 ### Día 54 — Lunes 30/11/2026 — Respaldo y operación
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 48 (Lunes 23/11/2026), conservados en su orden original.
-- **Estado:** Pendiente.
+- **Estado:** Documentado y ensayado localmente (30/11); falta repetir el respaldo con el proyecto real y decidir con el restaurante la conservación de datos.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 240/320 h.
-- [ ] Documentar respaldo, restauración y configuración del entorno publicado.
-- [ ] Ensayar recuperación con datos de prueba y revisar el uso de datos de clientes.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- [x] Documentar respaldo, restauración y configuración del entorno publicado.
+- [x] Ensayar recuperación con datos de prueba y revisar el uso de datos de clientes. *(Ensayo en PGlite; revisión documentada, plazo de conservación pendiente del restaurante.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** [Respaldo y operación](respaldo-y-operacion.md): qué se respalda, comandos `supabase db dump --data-only`, custodia cifrada, restauración en proyecto de prueba sin triggers y orden de tablas, variables y ajustes del hosting/Auth, y revisión de datos personales (nombre, teléfono, dirección; acceso solo de administradores). `tests/supabase-backup.test.mjs` exporta datos ficticios, restaura en una base creada solo con migraciones y verifica filas, importes, estados, fechas, disponibilidad, idempotencia y transiciones: 4 pruebas aprobadas. `.gitignore` excluye `backups/` y `*.dump`.
+- **Commits / evidencia:** `docs/respaldo-y-operacion.md`, `tests/supabase-backup.test.mjs`, `.gitignore`, `docs/supabase.md`. Cambios sin commit (sesión del 30/11 con Claude Code).
+- **Pendientes y siguiente paso:** Confirmar el plan de respaldos del proveedor y repetir el ensayo con el proyecto real; acordar plazo de conservación, aviso de privacidad y responsable de datos. Día 55: integración.
 
 ### Día 55 — Martes 01/12/2026 — Integración
 
