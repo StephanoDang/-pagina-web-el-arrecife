@@ -55,6 +55,9 @@ Las cuentas de producción deben pertenecer al jefe/empresa; el desarrollador pa
 - [ ] Validar con el restaurante el máximo definitivo de 10 personas por reserva, el aforo de referencia de 120, si aplica por sede o al total, la duración de cada visita y cómo se controla la ocupación simultánea.
 - [ ] Confirmar horarios definitivos y excepciones para feriados. Mientras tanto se conserva provisionalmente el horario de 10:00 a 18:00.
 - [ ] Aclarar proveedor, cotización y acuerdos para el hosting/despliegue; la bitácora no registra contratación.
+- [ ] **Diseño (23/11):** enviar el RUC para el pie de página; confirmar teléfono, correo y horario para la sección «Nuestro local»; entregar fotos para los 5 espacios reservados de la portada (3 del carrusel, ambiente y plato) y el logo.
+- [ ] Indicar el enlace del Libro de Reclamaciones virtual (obligatorio en Perú) para añadirlo al pie de página.
+- [ ] Sede confirmada (23/11): solo existe la de Av. El Maestro Peruano 570, Comas 15311 (la web ya está corregida). Falta corregir `docs/menu_arrecife_mamafe.md` y `docs/datos-carta.md`, que aún mencionan «Retablo».
 
 ### Horas reales
 

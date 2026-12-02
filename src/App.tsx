@@ -3,6 +3,7 @@ import { useState } from 'react'
 import CartDrawer from './components/CartDrawer'
 import Footer from './components/Footer'
 import Header from './components/Header'
+import HomePage from './pages/HomePage'
 import MenuPage from './pages/MenuPage'
 import OrderPage from './pages/OrderPage'
 import ReservationPage from './pages/ReservationPage'
@@ -15,11 +16,11 @@ import './App.css'
 
 const mainContentId = 'contenido'
 
-function PlaceholderPage({ title, description, home = false }: { title: string; description?: string; home?: boolean }) {
+function PlaceholderPage({ title, description }: { title: string; description?: string }) {
   return (
     <section className="placeholder">
       <div className="placeholder-symbol" aria-hidden="true"><MenuIcon name="bowl" /></div>
-      <p className="placeholder-eyebrow">{home ? 'Cocina peruana · Maestro & Retablo' : 'El Arrecife de Mamafé'}</p>
+      <p className="placeholder-eyebrow">El Arrecife de Mamafé</p>
       <h1>{title}</h1>
       <p className="placeholder-description">{description ?? 'Esta sección estará disponible pronto. Mientras tanto, descubre todo lo que tenemos en nuestra carta.'}</p>
       <Link className="site-primary-link" to="/carta">Explorar la carta<MenuIcon name="arrow" /></Link>
@@ -53,7 +54,7 @@ function PublicSite() {
       <Header onOpenCart={() => setCartOpen(true)} cartOpen={cartOpen} />
       <main id={mainContentId} className="site-main" tabIndex={-1}>
         <Routes>
-          <Route path="/" element={<PlaceholderPage title="El Arrecife" home description="Sabores del mar, tradición peruana y algo para cada antojo. Encuentra tu próximo favorito en nuestra carta." />} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/carta" element={<MenuPage />} />
           <Route path="/pedidos" element={<OrderPage />} />
           <Route path="/reservas" element={<ReservationPage />} />

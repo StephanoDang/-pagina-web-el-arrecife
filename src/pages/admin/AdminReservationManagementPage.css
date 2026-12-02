@@ -1,15 +1,15 @@
 .admin-reservations-page { display: grid; gap: 20px; }
 .admin-reservations-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
-.admin-reservations-heading h2 { margin: 0; color: #193b3f; font: 400 clamp(28px, 3vw, 38px)/1.15 Georgia, 'Times New Roman', serif; }
-.admin-reservations-heading > div > p:last-child { max-width: 60ch; margin: 10px 0 0; color: #64726d; font-size: 14px; line-height: 1.6; }
+.admin-reservations-heading h2 { margin: 0; color: #021b34; font: 400 clamp(28px, 3vw, 38px)/1.15 var(--font-sans); letter-spacing: var(--tracking-title); text-transform: uppercase; }
+.admin-reservations-heading > div > p:last-child { max-width: 60ch; margin: 10px 0 0; color: #5e6c7e; font-size: 14px; line-height: 1.6; }
 .admin-reservations-heading .admin-eyebrow { margin-bottom: 10px; }
-.admin-reservations-count { flex: 0 0 auto; margin: 0; padding: 9px 12px; border: 1px solid #dbe5dc; border-radius: 999px; color: #386348; background: #edf5ed; font-size: 12px; font-weight: 600; }
-.admin-reservations-notice { margin: 0; padding: 12px 14px; border: 1px solid #e7dfc5; border-radius: 9px; color: #6e5b2f; background: #fbf8ee; font-size: 12px; line-height: 1.5; }
+.admin-reservations-count { flex: 0 0 auto; margin: 0; padding: 9px 12px; border: 1px solid #dde2e9; border-radius: 0; color: #386348; background: #edf5ed; font-size: 12px; font-weight: 600; }
+.admin-reservations-notice { margin: 0; padding: 12px 14px; border: 1px solid #e7dfc5; border-radius: 0; color: #6e5b2f; background: #fbf8ee; font-size: 12px; line-height: 1.5; }
 .admin-reservation-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .admin-reservation-filters { display: flex; flex-wrap: wrap; gap: 14px; }
-.admin-reservation-filters label { display: grid; gap: 6px; color: #344b48; font-size: 12px; font-weight: 600; }
-.admin-reservation-filters select { min-width: 190px; min-height: 42px; padding: 0 34px 0 11px; border: 1px solid #cbd5ce; border-radius: 8px; color: #233331; background: #fff; font: inherit; font-weight: 400; }
-.admin-reservation-filters select:focus-visible { outline: 3px solid #93b6a7; outline-offset: 2px; }
+.admin-reservation-filters label { display: grid; gap: 6px; color: #273a64; font-size: 12px; font-weight: 600; }
+.admin-reservation-filters select { min-width: 190px; min-height: 42px; padding: 0 34px 0 11px; border: 1px solid #d5dae2; border-radius: 0; color: #021b34; background: #fff; font: inherit; font-weight: 400; }
+.admin-reservation-filters select:focus-visible { outline: 3px solid #9fb0c4; outline-offset: 2px; }
 
 @media (max-width: 600px) {
   .admin-reservations-heading { align-items: flex-start; flex-direction: column; }

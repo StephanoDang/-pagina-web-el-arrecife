@@ -87,7 +87,7 @@ export default function MenuPage() {
             <p className="menu-eyebrow"><span />El Arrecife de Mamafé</p>
             <h1>Nuestra <em>carta.</em></h1>
             <p className="menu-hero-description">Sabores del mar, tradición peruana y algo para cada antojo.</p>
-            <div className="menu-hero-meta"><span>Cocina peruana</span><span>Maestro &amp; Retablo</span></div>
+            <div className="menu-hero-meta"><span>Cocina peruana</span><span>Comas</span></div>
           </div>
           <div className="menu-hero-seal" aria-hidden="true">
             <span>EL ARRECIFE</span><MenuIcon name="bowl" /><span>DEL MAR A TU MESA</span>
@@ -132,7 +132,7 @@ export default function MenuPage() {
             </header>
 
             <div className="menu-price-note">
-              <p>Precios en soles <span>·</span> Ambas sedes</p>
+              <p>Precios en soles <span>·</span> Incluyen IGV</p>
               <details>
                 <summary aria-label="Recargos de bebidas">Recargos<span className="menu-note-detail"> de bebidas</span><MenuIcon name="chevron" /></summary>
                 <p>{beverageSurchargeNotice}</p>

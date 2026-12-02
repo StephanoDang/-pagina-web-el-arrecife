@@ -1,12 +1,12 @@
 import { Link, NavLink } from 'react-router'
 import { useCart } from '../hooks/useCart'
 import MenuIcon from './MenuIcon'
+import separatorMark from '../assets/icons/separator-mark.svg'
 
 const navigation = [
   { to: '/', label: 'Inicio' },
   { to: '/carta', label: 'Carta' },
   { to: '/pedidos', label: 'Pedidos' },
-  { to: '/reservas', label: 'Reservas' },
 ]
 
 function Header({ onOpenCart, cartOpen }: { onOpenCart: () => void; cartOpen: boolean }) {
@@ -14,11 +14,14 @@ function Header({ onOpenCart, cartOpen }: { onOpenCart: () => void; cartOpen: bo
   const quantity = items.reduce((count, item) => count + item.quantity, 0)
   return (
     <header className="site-header">
-      <div className="site-container header-content">
-        <Link className="wordmark" to="/" aria-label="El Arrecife, ir al inicio">
-          <span className="wordmark-name">El Arrecife</span>
-          <span className="wordmark-description">de Mamafé</span>
-        </Link>
+      <div className="header-content">
+        <div className="header-brand">
+          <Link className="wordmark" to="/" aria-label="El Arrecife, ir al inicio">
+            <span className="wordmark-name">El Arrecife</span>
+            <span className="wordmark-description">de Mamafé</span>
+          </Link>
+          <span className="header-badge">Comas</span>
+        </div>
         <nav aria-label="Navegación principal">
           <ul className="nav-list">
             {navigation.map(({ to, label }) => (
@@ -34,10 +37,14 @@ function Header({ onOpenCart, cartOpen }: { onOpenCart: () => void; cartOpen: bo
             ))}
           </ul>
         </nav>
+        <NavLink to="/reservas" className={({ isActive }) => isActive ? 'header-cta header-cta-active' : 'header-cta'}>
+          Reservar<img src={separatorMark} alt="" width="20" height="20" />
+        </NavLink>
         <button type="button" className="cart-trigger" onClick={onOpenCart}
-          aria-haspopup="dialog" aria-controls="cart-drawer" aria-expanded={cartOpen}>
-          <MenuIcon name="bag" />Carrito
-          {quantity > 0 && <span className="cart-trigger-count" aria-label={`${quantity} unidades`}>{quantity}</span>}
+          aria-haspopup="dialog" aria-controls="cart-drawer" aria-expanded={cartOpen}
+          aria-label={quantity > 0 ? `Carrito, ${quantity} unidades` : 'Carrito'}>
+          <MenuIcon name="bag" />
+          {quantity > 0 && <span className="cart-trigger-count" aria-hidden="true">{quantity}</span>}
         </button>
       </div>
     </header>
