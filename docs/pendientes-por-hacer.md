@@ -1,6 +1,6 @@
 # Pendientes por hacer — El Arrecife
 
-Lista consolidada de asuntos que siguen abiertos en la bitácora al **30/11/2026**, preparada como traspaso de trabajo a Claude Code. Incluye pendientes vigentes de días ya transcurridos, tareas técnicas que aún se pueden resolver en el repositorio y decisiones/materiales que dependen de ti o del restaurante. Los objetivos con fecha futura siguen en el [calendario de la bitácora](bitacora-diaria.md).
+Lista consolidada de asuntos que siguen abiertos en la bitácora al **02/12/2026**, preparada como traspaso de trabajo a Claude Code. Incluye pendientes vigentes de días ya transcurridos, tareas técnicas que aún se pueden resolver en el repositorio y decisiones/materiales que dependen de ti o del restaurante. Los objetivos con fecha futura siguen en el [calendario de la bitácora](bitacora-diaria.md).
 
 ## Decisión del 23/11: backend propio
 
@@ -64,7 +64,7 @@ Las cuentas de producción deben pertenecer al jefe/empresa; el desarrollador pa
 
 ### Horas reales
 
-- [ ] Informar las horas efectivamente trabajadas de los días 1–14 y 17–54, que la bitácora aún marca como pendientes de registrar. No usar automáticamente las 5 horas previstas como horas reales.
+- [ ] Informar las horas efectivamente trabajadas de los días 1–14 y 17–56 (incluida la visita a la empresa del 01/12), que la bitácora aún marca como pendientes de registrar. No usar automáticamente las 5 horas previstas como horas reales.
 - [ ] Mantener el 15 y 16/10 en 0 horas de proyecto, tal como se registró por el permiso universitario.
 - [ ] Confirmar si las visitas, reuniones y jornadas presenciales tuvieron horas dedicadas al proyecto; no sumarlas como bloques técnicos sin confirmación.
 
@@ -111,6 +111,7 @@ El código ya usa Supabase cuando hay credenciales y conserva el modo local sin 
 - [ ] **Estados (día 52):** cambiar el mismo pedido/reserva desde dos sesiones del panel y comprobar el aviso de conflicto.
 - [ ] **Errores (día 53):** pasada manual con DevTools sin conexión en carta, pedido, reserva y panel.
 - [ ] **Respaldo (día 54):** repetir el ensayo con `supabase db dump` en el proyecto de desarrollo.
+- [ ] **Integración (días 55–56):** con dos navegadores (cliente y panel), enviar un pedido y una reserva y procesarlos/confirmarlos desde el panel. *(02/12: verificado localmente en `tests/integration-flows.test.mjs` con PGlite, una sesión de cliente y dos administradoras.)*
 
 ### Prioridad media — experiencia y controles de calidad heredados
 
@@ -146,4 +147,5 @@ El código ya usa Supabase cuando hay credenciales y conserva el modo local sin 
 - **Autenticación:** el login real ya está integrado localmente y el rol se valida desde `app_metadata`; lo pendiente es probarlo con credenciales y proyecto reales.
 - **RLS:** las políticas están definidas en tres migraciones y verificadas localmente con PGlite (23 y 30/11), pero no aplicadas ni verificadas contra un proyecto Supabase conectado.
 - **Días 49–54 (30/11):** implementados y verificados localmente; las casillas abiertas corresponden a pruebas con el servicio real.
-- **No se incluyen los objetivos de los días 55 en adelante:** siguen en la sección futura del calendario.
+- **Días 55–56 (01–02/12):** el 01 fue visita a la empresa; los objetivos de integración se hicieron el 02 en modo local. La prueba con el servicio real queda en «Prioridad alta».
+- **No se incluyen los objetivos de los días 57 en adelante:** siguen en la sección futura del calendario.

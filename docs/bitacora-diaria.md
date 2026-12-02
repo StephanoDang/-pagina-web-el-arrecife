@@ -8,7 +8,7 @@
 - **Objetivos planificados:** se conservan los 64 bloques originales de 5 h (**320 horas de referencia**), ahora distribuidos en 70 registros de calendario. Dos registros son permisos sin trabajo y cuatro documentan actividades complementarias sin horas confirmadas; estas últimas no se suman retrospectivamente como bloques de 5 h.
 - **Feriados:** el jueves 08/10/2026 se excluye por indicación del usuario y no suma horas previstas. Los demás feriados conservan la planificación anterior hasta que se indique otro cambio. El pago y el reconocimiento de horas se registran conforme se confirmen.
 - **Entorno de trabajo:** WebStorm, Vite, React y TypeScript.
-- **Última actualización:** 30/11/2026. Este calendario sustituye las fechas del archivo `BitacoraActualizada.cvs.rtf` y las alternativas anteriores.
+- **Última actualización:** 02/12/2026. Este calendario sustituye las fechas del archivo `BitacoraActualizada.cvs.rtf` y las alternativas anteriores.
 
 ## Dónde quedé
 
@@ -17,7 +17,8 @@
 - **Avance planificado:** día 47 = 205/320 h de referencia; el día 48 suma 5 h planificadas, no horas reales confirmadas. El jueves 19/11 (día 45) queda completado según confirmación del usuario. El día 44 está implementado y registrado en Git; se corrige el estado antiguo que lo dejaba pendiente de commit. Jueves 15 y viernes 16: 0 h de trabajo en el proyecto.
 - **Hecho:** inicio del proyecto, README, configuración, limpieza de plantilla, React Router, Header/Footer y carta completa: 173 productos, 270 presentaciones y 35 categorías. Días 3 y 5 dedicados a trabajo en la empresa y coordinación con el jefe. Día 13: visita a la empresa para recopilar fotos, según lo comunicado por el usuario. Día 14: formulario mínimo de datos del cliente en `/pedidos` con validaciones. Sábado 17: correcciones menores de documentación comprobadas en dos commits. Lunes 19: visita a la empresa para mostrar la página y revisar correcciones, según el usuario. Miércoles 21: apoyo en la coordinación de precios de hosting, conversación con el jefe y presentación de avances, según lo comunicado por el usuario.
 - **Decisión de arquitectura (23/11, usuario):** se reemplaza Supabase por un backend propio en ASP.NET Core (.NET 10, desarrollado en Rider) desplegado en Render (plan gratuito, Docker), con PostgreSQL en Neon y fotos en Cloudinary. Motivo: volumen previsto de 10–20 reservas por semana y preferencia por servicios gratuitos. La web React se publicará en Cloudflare Pages, según el plan de costos presentado al jefe; la aprobación del jefe sigue pendiente de registrar. Primer avance sin commit: carpeta `backend/` con API, carta inicial cargada desde `src/data/menu.ts` (35 categorías, 173 platos, 270 presentaciones), endpoints `/api/health` y `/api/menu`, migración EF Core para PostgreSQL, Dockerfile, `render.yaml` y 4 pruebas xUnit aprobadas. Las migraciones de `supabase/` quedan como referencia de reglas hasta trasladarlas al backend. Los «eventos» mencionados en la presentación son alcance nuevo, pendiente de aprobación.
-- **Pendientes consolidados:** ver [pendientes por hacer](pendientes-por-hacer.md), preparado como traspaso técnico y con dependencias que requieren confirmación del usuario/restaurante. Los días 49–54 están implementados y verificados localmente; sus pruebas con el servicio real siguen abiertas. El día 55 (integración) sigue según el calendario.
+- **Pendientes consolidados:** ver [pendientes por hacer](pendientes-por-hacer.md), preparado como traspaso técnico y con dependencias que requieren confirmación del usuario/restaurante. Los días 49–54 están implementados y verificados localmente; sus pruebas con el servicio real siguen abiertas.
+- **01–02/12:** el martes 01 el usuario visitó la empresa (sin commits). El miércoles 02 se unió `main` (Supabase) con `feature/full-design` (merge `89f9810`) y se hicieron en modo local los objetivos de integración de los días 55 y 56: `tests/integration-flows.test.mjs` (pedido y reserva de cliente → dos sesiones del panel), sin commit. `npm test`: 141 aprobadas; lint y build correctos. Falta repetirlo con Supabase real y decidir entre Supabase y ASP.NET. Siguiente: día 57 (QA responsive).
 - **Datos recibidos:** menú de febrero de 2026 con precios, categorías y direcciones de dos sedes; fuente conservada en [menú recibido](menu_arrecife_mamafe.md).
 - **Datos confirmados:** propietario, según lo comunicado por el usuario el 01/10/2026: precios vigentes e iguales en ambas sedes, todos los platos disponibles y Jalea Arrecife a S/ 48.00. El 10/10/2026 el usuario confirmó que los precios incluyen IGV. El 30/11/2026 comunicó el horario: todos los días, de 11:00 a 17:00; se aplica en la web y en el servidor (última hora de inicio de reserva: 16:59).
 - **Datos pendientes:** tasa de IGV para un desglose numérico, regla de recargos de bebidas en fechas coincidentes, logo/fotografías y permisos de publicación, costo y condiciones de delivery, validación definitiva del máximo por reserva y aforo, alcance por sede, duración de visitas/franjas y definición del proveedor/costo de hosting. Ver lista priorizada en [pendientes por hacer](pendientes-por-hacer.md).
@@ -829,29 +830,31 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 ### Día 55 — Martes 01/12/2026 — Integración
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 49 (Martes 24/11/2026), conservados en su orden original.
-- **Estado:** Pendiente.
+- **Estado:** Objetivos realizados el 02/12 en modo local (sin Supabase real); falta la prueba con el proyecto conectado.
+- **Actividad del 01/12:** visita a la empresa, según lo comunicado por el usuario; sin commits ese día. Horas dedicadas al proyecto pendientes de confirmar. Los objetivos del bloque se trabajaron el miércoles 02/12, junto con los del día 56, sin desplazar el resto del calendario.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 245/320 h.
-- [ ] Pruebas de flujo completo: Cliente hace pedido -> Admin lo recibe y procesa.
-- [ ] Probar desde dos sesiones distintas y verificar que el pedido llega al personal.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- [x] Pruebas de flujo completo: Cliente hace pedido -> Admin lo recibe y procesa. *(02/12, local con PGlite.)*
+- [x] Probar desde dos sesiones distintas y verificar que el pedido llega al personal. *(Una sesión anónima de cliente y dos sesiones administradoras simuladas; pendiente repetir en dos navegadores con Supabase real.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** `tests/integration-flows.test.mjs` recorre el flujo con los mismos módulos que usa la web (`createOrderDraft`, `getOrderRequestId`, `submitOrder`, `fetchAdminOrders`, `updateRemoteOrderStatus`) sobre PostgreSQL embebido con las migraciones, RLS y seed reales, mediante un adaptador mínimo con la interfaz de supabase-js. Comprueba: el cliente envía un pedido de delivery (2 productos) y el servidor recalcula el mismo total; un reintento con el mismo `request_id` no lo duplica; el cliente no puede leer pedidos (error de permisos); el pedido llega una sola vez a dos sesiones del panel con nombre, teléfono, dirección, líneas e importes; la sesión A lo pasa a «en preparación» y la B, con la lista vieja, recibe conflicto (`stale_status`), recarga y ve el estado actual; A lo marca entregado y ya no puede volver atrás (`invalid_status_transition`). Un pedido de recojo no guarda dirección y se puede cancelar desde pendiente, tras lo cual sale de la lista. Comprobación de que la prueba detecta fallos: al quitar temporalmente el control optimista de `adminRemote.ts`, fallan los flujos de pedido y reserva (archivo restaurado). `npm test`: 141 aprobadas; `npm run lint` y `npm run build` correctos (persiste el aviso de chunk > 500 kB).
+- **Commits / evidencia:** `tests/integration-flows.test.mjs`. Cambios sin commit (sesión del 02/12 con Claude Code).
+- **Pendientes y siguiente paso:** Con Supabase real (migraciones, seed y cuenta admin): enviar un pedido desde `/pedidos` en un navegador y procesarlo desde el panel en otro. Sigue abierta la decisión entre Supabase y el backend ASP.NET.
 
 ### Día 56 — Miércoles 02/12/2026 — Integración
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 50 (Miércoles 25/11/2026), conservados en su orden original.
-- **Estado:** En curso.
+- **Estado:** Integración de ramas hecha y objetivos realizados en modo local (02/12); falta la prueba con el proyecto conectado.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 250/320 h.
 - **Integración de ramas (02/12):** se unió `origin/main` (conexión a Supabase del 30/11, trabajada en otra PC) con `feature/full-design` (diseño, backend ASP.NET y skills). Conflictos resueltos conservando ambos lados: `.gitignore`, `src/pages/OrderPage.css` (colores del diseño + estilos de envío) y esta documentación. Se añadió `.gitattributes` (`*.sql` siempre LF) porque la prueba del seed fallaba con CRLF en Windows. Corregidos dos fallos previos que solo aparecían con `.env.local` configurado: `supabaseClient.ts` accedía a `window` al importarse y `tests/admin-components.test.mjs` leía las credenciales locales (ahora usa `envDir` en `tests/`). `npm test` 137 aprobadas; lint y build correctos. Pendiente decidir si se mantiene Supabase o se continúa con el backend ASP.NET.
-- [ ] Pruebas de flujo completo: Cliente reserva -> Admin confirma.
-- [ ] Probar desde dos sesiones distintas y comprobar el estado de la reserva.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- **Corrección visual (02/12):** se restauró el espacio que faltaba en la nota «Recargos de bebidas» de la carta (`src/pages/MenuPage.css`, commit `a396f54`).
+- [x] Pruebas de flujo completo: Cliente reserva -> Admin confirma. *(02/12, local con PGlite.)*
+- [x] Probar desde dos sesiones distintas y comprobar el estado de la reserva. *(Dos sesiones administradoras simuladas; pendiente repetir en dos navegadores con Supabase real.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** En `tests/integration-flows.test.mjs` (ver día 55): el cliente envía una reserva para mañana (4 personas, 13:30) con `submitReservation`; el reintento no la duplica; el cliente no puede leer reservas; las dos sesiones del panel la ven con nombre y teléfono sin espacios sobrantes; A la confirma, B (lista vieja) intenta cancelarla y recibe conflicto, recarga y ve «confirmada»; una reserva confirmada ya no cambia de estado. Solicitudes a las 17:00 o con 11 personas se rechazan (`invalid_visit_time`, `invalid_people`) y nunca llegan al panel. `npm test`: 141 aprobadas; lint y build correctos.
+- **Commits / evidencia:** merge `89f9810`, `a396f54`; `tests/integration-flows.test.mjs` sin commit (sesión del 02/12 con Claude Code).
+- **Pendientes y siguiente paso:** Con Supabase real: enviar una reserva desde `/reservas` y confirmarla desde el panel en otro navegador. Decidir si se mantiene Supabase o se continúa con el backend ASP.NET. Día 57: QA responsive de la carta y el checkout.
 
 ### Día 57 — Jueves 03/12/2026 — QA
 
