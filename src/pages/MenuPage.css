@@ -457,6 +457,11 @@
   list-style: none;
 }
 
+/* En flex el espacio inicial del span se pierde: «Recargos de bebidas» */
+.menu-price-note .menu-note-detail {
+  margin-left: 0.3em;
+}
+
 .menu-price-note summary .menu-icon {
   width: 16px;
   height: 16px;
