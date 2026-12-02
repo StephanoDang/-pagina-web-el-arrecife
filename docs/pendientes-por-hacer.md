@@ -1,6 +1,6 @@
 # Pendientes por hacer — El Arrecife
 
-Lista consolidada de asuntos que siguen abiertos en la bitácora al **23/11/2026**, preparada como traspaso de trabajo a Claude Code. Incluye pendientes vigentes de días ya transcurridos, tareas técnicas que aún se pueden resolver en el repositorio y decisiones/materiales que dependen de ti o del restaurante. Los objetivos con fecha futura siguen en el [calendario de la bitácora](bitacora-diaria.md).
+Lista consolidada de asuntos que siguen abiertos en la bitácora al **30/11/2026**, preparada como traspaso de trabajo a Claude Code. Incluye pendientes vigentes de días ya transcurridos, tareas técnicas que aún se pueden resolver en el repositorio y decisiones/materiales que dependen de ti o del restaurante. Los objetivos con fecha futura siguen en el [calendario de la bitácora](bitacora-diaria.md).
 
 ## Decisión del 23/11: backend propio
 
@@ -52,16 +52,19 @@ Las cuentas de producción deben pertenecer al jefe/empresa; el desarrollador pa
 - [ ] Confirmar la regla para recargos de bebidas cuando coinciden fechas o promociones. La nota informativa está registrada, pero el cálculo automático sigue desactivado.
 - [ ] Confirmar la tasa de IGV solo si se necesita mostrar un desglose numérico. Ya está confirmado que los precios publicados incluyen IGV.
 - [ ] Confirmar costo, zonas/cobertura y condiciones del delivery. El formulario no suma un costo de entrega que todavía no se ha confirmado.
-- [ ] Validar con el restaurante el máximo definitivo de 10 personas por reserva, el aforo de referencia de 120, si aplica por sede o al total, la duración de cada visita y cómo se controla la ocupación simultánea.
-- [ ] Confirmar horarios definitivos y excepciones para feriados. Mientras tanto se conserva provisionalmente el horario de 10:00 a 18:00.
+- [ ] Validar con el restaurante el máximo definitivo de 10 personas por reserva (ya aplicado en servidor con `reservation_policy`), el aforo de referencia de 120, si aplica por sede o al total, la duración de cada visita y cómo se controla la ocupación simultánea.
+- [x] Confirmar horarios definitivos. *(30/11: todos los días, de 11:00 a 17:00; aplicado en `/reservas` y en `reservation_policy`.)*
+- [ ] Confirmar si la última hora de inicio de reserva debe adelantarse según la duración de la visita (hoy se acepta hasta las 16:59).
 - [ ] Aclarar proveedor, cotización y acuerdos para el hosting/despliegue; la bitácora no registra contratación.
-- [ ] **Diseño (23/11):** enviar el RUC para el pie de página; confirmar teléfono, correo y horario para la sección «Nuestro local»; entregar fotos para los 5 espacios reservados de la portada (3 del carrusel, ambiente y plato) y el logo.
+- [ ] **Diseño (23/11):** enviar el RUC para el pie de página; confirmar teléfono y correo para la sección «Nuestro local»; entregar fotos para los 5 espacios reservados de la portada (3 del carrusel, ambiente y plato) y el logo.
 - [ ] Indicar el enlace del Libro de Reclamaciones virtual (obligatorio en Perú) para añadirlo al pie de página.
 - [ ] Sede confirmada (23/11): solo existe la de Av. El Maestro Peruano 570, Comas 15311 (la web ya está corregida). Falta corregir `docs/menu_arrecife_mamafe.md` y `docs/datos-carta.md`, que aún mencionan «Retablo».
+- [ ] Decidir plazo de conservación de pedidos/reservas, aviso de privacidad en formularios y responsable de los datos personales (ver [respaldo y operación](respaldo-y-operacion.md)).
+- [ ] Confirmar qué respaldos incluye el plan de Supabase que se contrate.
 
 ### Horas reales
 
-- [ ] Informar las horas efectivamente trabajadas de los días 1–14 y 17–48, que la bitácora aún marca como pendientes de registrar. No usar automáticamente las 5 horas previstas como horas reales.
+- [ ] Informar las horas efectivamente trabajadas de los días 1–14 y 17–54, que la bitácora aún marca como pendientes de registrar. No usar automáticamente las 5 horas previstas como horas reales.
 - [ ] Mantener el 15 y 16/10 en 0 horas de proyecto, tal como se registró por el permiso universitario.
 - [ ] Confirmar si las visitas, reuniones y jornadas presenciales tuvieron horas dedicadas al proyecto; no sumarlas como bloques técnicos sin confirmación.
 
@@ -70,8 +73,8 @@ Las cuentas de producción deben pertenecer al jefe/empresa; el desarrollador pa
 ### Día 46 — Entorno de datos (20/11)
 
 - [ ] Con las credenciales locales, probar la conexión real a Supabase.
-- [ ] Aplicar la migración de [esquema y permisos](../supabase/migrations/202611230001_shared_data_and_rls.sql) en desarrollo.
-- [ ] Cargar datos de ejemplo para categorías, platos, presentaciones y sedes, sin introducir datos personales reales.
+- [ ] Aplicar las tres migraciones de `supabase/migrations/` en desarrollo, en orden.
+- [ ] Ejecutar `supabase/seed.sql` (carta). Las sedes aún no se cargan: no hacen falta para pedidos/reservas actuales.
 
 ### Día 47 — Autenticación administrativa (21/11)
 
@@ -90,22 +93,24 @@ Las cuentas de producción deben pertenecer al jefe/empresa; el desarrollador pa
 - [x] Añadir códigos de catálogo (`code`) para enlazar los ids de texto de `src/data/menu.ts` con las filas UUID.
 - [x] Limitar a los administradores a cambiar solo `status`, con transiciones válidas, y dejar las líneas de pedido como historial inmutable.
 - [x] Usar la fecha de Lima en la política de reservas y fijar `created_at` en el servidor.
-- [ ] Generar el seed de la carta (173 productos, 270 presentaciones, 35 categorías) desde `src/data/menu.ts` y verificarlo con PGlite antes de aplicarlo.
-- [ ] `npm audit` informa 12 avisos (3 altos) en dependencias de desarrollo preexistentes (vite, eslint, zod vía eslint-plugin-react-hooks). Revisar y actualizar con aprobación del usuario.
+- [x] Generar el seed de la carta (173 productos, 270 presentaciones, 35 categorías) desde `src/data/menu.ts` y verificarlo con PGlite antes de aplicarlo. *(30/11: `npm run seed:generate` → `supabase/seed.sql`; `tests/supabase-connected.test.mjs`.)*
+- [x] `npm audit` informaba 12 avisos (3 altos) en dependencias de desarrollo (vite, eslint, zod vía eslint-plugin-react-hooks). *(30/11: `npm audit fix` con aprobación del usuario; vite 8.4.0, 0 vulnerabilidades; 137 pruebas, lint y build correctos.)*
 - [ ] Limitación de frecuencia/abuso de envíos públicos (pedidos y reservas): definir al elegir hosting/Edge Functions.
 
 ## Pendientes técnicos heredados de otros días
 
 Estos asuntos aparecen en los resultados o siguientes pasos de días anteriores. Siguen vigentes al revisar el código actual; no repetir las tareas ya resueltas que se anotan más abajo.
 
-### Prioridad alta — reemplazar los flujos de demostración
+### Prioridad alta — verificar los flujos conectados (implementados el 30/11)
 
-- [ ] **Pedidos (días 13–21, 37–41):** completar el envío del pedido. `/pedidos` hoy valida los datos, calcula el resumen y lo guarda como borrador en el navegador; muestra explícitamente que no se ha enviado al restaurante. Integrarlo con la operación segura de servidor del día 48.
-- [ ] **Administración de pedidos (días 36–41):** recibir en el panel pedidos guardados por clientes y conectar detalle, filtros y estados con el servicio. Hoy la lista/estados son una demostración local; los cambios no se comparten entre personas o dispositivos.
-- [ ] **Reservas (días 22–26, 42–43):** enviar solicitudes al servicio, no solo guardar un borrador local. Conectar la lista administrativa, confirmación/cancelación y estado con los datos compartidos.
-- [ ] **Disponibilidad (días 23–26 y 51):** validar fecha, horario, duración y capacidad del lado servidor; resolver solicitudes simultáneas para impedir sobreventa. No declarar disponibilidad en tiempo real hasta definir las reglas con el restaurante.
-- [ ] **Carta administrativa (días 30–35 y 49):** conectar lectura y cambios de platos/presentaciones a Supabase. Actualmente las modificaciones se guardan en LocalStorage y solo se reflejan en este navegador.
-- [ ] **Concurrencia, persistencia y recuperación (días 21 y 47):** mostrar estados de carga/error/reintento en operaciones conectadas; evitar confirmaciones falsas si falla la red; comprobar persistencia tras recargar. El control de concurrencia entre operaciones conectadas también forma parte del calendario futuro.
+El código ya usa Supabase cuando hay credenciales y conserva el modo local sin ellas. Todo está verificado con PGlite y cliente simulado; falta la comprobación real:
+
+- [ ] **Carta (día 49):** cambiar precio y disponibilidad desde el panel y verlo en otro navegador.
+- [ ] **Pedidos (día 50):** enviar un pedido de prueba desde `/pedidos` y verlo en el panel; reintentar tras cortar la red y confirmar que no se duplica.
+- [ ] **Reservas (días 51):** enviar una solicitud y verla en el panel. Configurar `capacity_people` y `visit_minutes` en `reservation_policy` cuando el restaurante confirme aforo y duración; probar envíos simultáneos contra PostgreSQL real.
+- [ ] **Estados (día 52):** cambiar el mismo pedido/reserva desde dos sesiones del panel y comprobar el aviso de conflicto.
+- [ ] **Errores (día 53):** pasada manual con DevTools sin conexión en carta, pedido, reserva y panel.
+- [ ] **Respaldo (día 54):** repetir el ensayo con `supabase db dump` en el proyecto de desarrollo.
 
 ### Prioridad media — experiencia y controles de calidad heredados
 
@@ -113,13 +118,13 @@ Estos asuntos aparecen en los resultados o siguientes pasos de días anteriores.
 - [ ] Verificar zoom real al 200 %, navegación completa por teclado y lector de pantalla en páginas públicas y administración. Las comprobaciones automatizadas no sustituyen una pasada con lector de pantalla real.
 - [ ] Probar selectores nativos de fecha/hora y todos los controles táctiles en un teléfono físico.
 - [x] Revisar el favicon: el 404 se confirmó el 23/11 (no había `public/` ni `<link rel="icon">`). `index.html` declara un icono vacío para evitar la petición; reemplazarlo por el logo cuando el restaurante lo entregue.
-- [ ] Hacer una pasada integral de errores al recargar y con conexión interrumpida en carta, carrito, pedido, reserva y backoffice después de conectar el almacenamiento compartido.
+- [ ] Hacer una pasada integral de errores al recargar y con conexión interrumpida en carta, carrito, pedido, reserva y backoffice con el proyecto conectado (la lógica ya existe; ver día 53).
 
 ### Dependencias para cerrar esos pendientes
 
 - Los flujos conectados dependen de credenciales locales, migración, seed y rol administrativo descritos arriba.
 - El envío de delivery y el cálculo de tarifas dependen de la cobertura, condiciones y costo confirmados por el restaurante.
-- El envío de reservas/validación de capacidad depende de horarios y feriados definitivos, duración de turnos, aforo aplicable por sede y reglas de ocupación simultánea.
+- La validación de capacidad de reservas depende de la duración de turnos, aforo aplicable por sede y reglas de ocupación simultánea.
 - La publicación de fotografías y marca depende de recibir los archivos y confirmar permisos.
 - Los recargos de bebidas y desglose numérico del IGV requieren las reglas/tasa aún no confirmadas.
 
@@ -139,5 +144,6 @@ Estos asuntos aparecen en los resultados o siguientes pasos de días anteriores.
 - **Carrito:** controles de agregar, cantidades, eliminación, totales y almacenamiento local ya existen. Las notas antiguas que pedían implementarlos son obsoletas; quedan las pruebas físicas/de integración listadas arriba.
 - **Interfaz administrativa:** layout, gestión local de platos, tablas, filtros, estados de ejemplo y gestión de reservas ya están implementados. El pendiente es sustituir los datos/estados locales por operaciones conectadas, no rehacer las pantallas.
 - **Autenticación:** el login real ya está integrado localmente y el rol se valida desde `app_metadata`; lo pendiente es probarlo con credenciales y proyecto reales.
-- **RLS:** las políticas están definidas en dos migraciones y verificadas localmente con PGlite (23/11), pero no aplicadas ni verificadas contra un proyecto Supabase conectado.
-- **No se incluyen los objetivos de los días 49 en adelante:** siguen en la sección futura del calendario y no son atrasos de días ya transcurridos.
+- **RLS:** las políticas están definidas en tres migraciones y verificadas localmente con PGlite (23 y 30/11), pero no aplicadas ni verificadas contra un proyecto Supabase conectado.
+- **Días 49–54 (30/11):** implementados y verificados localmente; las casillas abiertas corresponden a pruebas con el servicio real.
+- **No se incluyen los objetivos de los días 55 en adelante:** siguen en la sección futura del calendario.

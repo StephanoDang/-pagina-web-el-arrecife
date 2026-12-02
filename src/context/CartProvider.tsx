@@ -32,9 +32,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
+  const clear = useCallback(() => setCart({ items: [] }), [])
+
   const value = useMemo<CartContextValue>(
-    () => ({ ...cart, addItem, setQuantity, removeItem }),
-    [cart, addItem, setQuantity, removeItem],
+    () => ({ ...cart, addItem, setQuantity, removeItem, clear }),
+    [cart, addItem, setQuantity, removeItem, clear],
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

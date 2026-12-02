@@ -4,12 +4,13 @@ import MenuCategories from '../components/MenuCategories'
 import DishCard from '../components/DishCard'
 import MenuIcon from '../components/MenuIcon'
 import { beverageSurchargeNotice, getDishesForCategory, menuCategories } from '../data/menu'
-import { useMenuDishes } from '../data/menuStore'
+import { refreshMenu, useMenuDishes, useMenuSyncState } from '../data/menuStore'
 import { filterMenu } from '../data/filterMenu'
 import './MenuPage.css'
 
 export default function MenuPage() {
   const menuDishes = useMenuDishes()
+  const menuSync = useMenuSyncState()
   const availableDishes = useMemo(() => menuDishes.filter((dish) => dish.available), [menuDishes])
   const [searchParams, setSearchParams] = useSearchParams()
   const urlQuery = searchParams.get('buscar') ?? ''
@@ -108,6 +109,12 @@ export default function MenuPage() {
           </form>
           <p className="menu-catalog-size"><strong>{menuDishes.length}</strong> platos y bebidas <span>·</span> {menuCategories.length} categorías</p>
           </div>
+          {menuSync.mode === 'remote' && menuSync.status === 'error' && (
+            <div className="menu-sync-error" role="alert">
+              <p>{menuSync.message}</p>
+              <button type="button" className="menu-reset" onClick={() => { void refreshMenu() }}>Reintentar</button>
+            </div>
+          )}
           {hasFilters && <div className="menu-filter-status">
             <p><span>{selectedName ?? 'Todas las categorías'}</span><strong>{resultCount} resultados</strong></p>
             <button type="button" className="menu-reset" onClick={resetFilters}>

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test, { after } from 'node:test'
+import { fileURLToPath } from 'node:url'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
@@ -8,6 +9,8 @@ import { requestAdminModalClose, syncAdminModal } from '../src/pages/admin/compo
 
 const vite = await createServer({
   configFile: false,
+  // Ignora .env.local: las pruebas verifican el modo sin Supabase en cualquier PC
+  envDir: fileURLToPath(new URL('./', import.meta.url)),
   plugins: [react()],
   server: { middlewareMode: true, hmr: false, watch: null },
   appType: 'custom',

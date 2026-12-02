@@ -30,3 +30,7 @@ dist-ssr
 # Enlaces de Claude Code a .agents/skills (se restauran con: npx skills experimental_install)
 .claude/skills/design-taste-frontend
 .claude/skills/web-design-guidelines
+
+# Respaldos de la base de datos (contienen datos personales)
+backups/
+*.dump

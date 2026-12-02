@@ -3,14 +3,38 @@ import { useForm, useWatch } from 'react-hook-form'
 import { Link } from 'react-router'
 import { useCart } from '../hooks/useCart'
 import { createOrderDraft, loadOrderDraft, ORDER_DRAFT_KEY } from '../data/orderDraft'
+import { supabase } from '../config/supabaseClient'
+import { useMenuDishes } from '../data/menuStore'
+import { getOrderRequestId, ORDER_SUBMISSION_KEY, submitOrder, type SubmittedOrder } from '../data/remote/orderRemote'
+import type { RemoteError } from '../data/remote/remoteError'
 import type { CustomerDetails, OrderDraft } from '../data/orderDraft'
 import type { CartItem } from '../types/cart'
 import './OrderPage.css'
 
 const priceFormat = new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN' })
+const dateTimeFormat = new Intl.DateTimeFormat('es-PE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Lima' })
+const client = supabase
+
+type Submission =
+  | { state: 'idle' }
+  | { state: 'sending' }
+  | { state: 'failed'; error: RemoteError }
+
+function removeStoredSubmission() {
+  try {
+    window.localStorage.removeItem(ORDER_DRAFT_KEY)
+    window.localStorage.removeItem(ORDER_SUBMISSION_KEY)
+  } catch {
+    // Si el almacenamiento falla, el borrador se descarta al no coincidir con el carrito vacío.
+  }
+}
 
 export default function OrderPage() {
-  const { items } = useCart()
+  const { items, clear } = useCart()
+  // Vuelve a renderizar si la carta conectada cambia precios o disponibilidad.
+  useMenuDishes()
+  const [submission, setSubmission] = useState<Submission>({ state: 'idle' })
+  const [sentOrder, setSentOrder] = useState<SubmittedOrder | null>(null)
   const [recovery] = useState(() => {
     const result = loadOrderDraft()
     const matchesCart = result.draft?.items.length === items.length && result.draft.items.every((line, index) =>
@@ -21,7 +45,23 @@ export default function OrderPage() {
     recovery.draft ? { draft: recovery.draft, source: items, saved: true, recovered: true } : null)
   const [summaryError, setSummaryError] = useState(recovery.error)
   const currentReview = review?.source === items ? review : null
-  const clearReview = () => { setReview(null); setSummaryError('') }
+  const clearReview = () => { setReview(null); setSummaryError(''); setSubmission({ state: 'idle' }) }
+  const sendOrder = async (draft: OrderDraft) => {
+    if (!client || submission.state === 'sending') return
+    // El mismo borrador reutiliza su request_id: reintentar nunca duplica el pedido.
+    const requestId = getOrderRequestId(draft.savedAt)
+    setSubmission({ state: 'sending' })
+    const result = await submitOrder(client, draft, requestId)
+    if (!result.ok) {
+      setSubmission({ state: 'failed', error: result.error })
+      return
+    }
+    removeStoredSubmission()
+    setSentOrder(result.data)
+    setReview(null)
+    setSubmission({ state: 'idle' })
+    clear()
+  }
   const generateSummary = (customer: CustomerDetails) => {
     clearReview()
     let draft: OrderDraft
@@ -49,6 +89,25 @@ export default function OrderPage() {
   const deliveryMethod = useWatch({ control, name: 'deliveryMethod' })
   const isDelivery = deliveryMethod === 'delivery'
   const clearAddressError = () => clearErrors('address')
+
+  if (sentOrder) {
+    return (
+      <section className="order-page site-container" aria-labelledby="order-sent-title">
+        <p className="order-eyebrow">Tu pedido</p>
+        <h1 id="order-sent-title" tabIndex={-1} ref={(node) => node?.focus()}>Pedido recibido</h1>
+        <div className="order-summary" role="status">
+          <p>El restaurante recibió tu pedido. Está <strong>pendiente de revisión</strong>: el personal se comunicará contigo para confirmar la entrega o el recojo.</p>
+          <dl className="order-summary-details">
+            <div><dt>Código</dt><dd>PED-{sentOrder.orderId.slice(0, 8).toUpperCase()}</dd></div>
+            <div><dt>Recibido</dt><dd>{dateTimeFormat.format(new Date(sentOrder.receivedAt))}</dd></div>
+            <div><dt>Total de productos</dt><dd>{priceFormat.format(sentOrder.productsTotalInCents / 100)} (IGV incluido)</dd></div>
+          </dl>
+          <p>El costo de delivery, si corresponde, aún no está incluido.</p>
+        </div>
+        <p className="order-intro"><Link to="/carta">Volver a la carta</Link></p>
+      </section>
+    )
+  }
 
   return (
     <section className="order-page site-container" aria-labelledby="order-title">
@@ -129,7 +188,7 @@ export default function OrderPage() {
           <p className="order-hint" id="customer-address-hint">Dirección de delivery: incluye calle, número y distrito.</p>
           {errors.address && <p className="order-error" id="customer-address-error" role="alert">{errors.address.message}</p>}
         </div>
-        <button type="submit" className="site-primary-link order-submit">Generar resumen y guardar borrador</button>
+        <button type="submit" className="site-primary-link order-submit">{client ? 'Revisar resumen del pedido' : 'Generar resumen y guardar borrador'}</button>
         <p className="order-status" role="status">
           {currentReview?.saved ? currentReview.recovered
             ? 'Borrador recuperado de este navegador. El pedido todavía no se ha enviado.'
@@ -141,7 +200,9 @@ export default function OrderPage() {
       {currentReview && (
         <section className="order-summary" aria-labelledby="order-summary-title">
           <h2 id="order-summary-title">Resumen de la orden</h2>
-          <p>Este borrador todavía no se ha enviado al restaurante. Al editar tus datos o el carrito, vuelve a generar el resumen.</p>
+          <p>{client
+            ? 'Revisa los datos y envía el pedido. Al editar tus datos o el carrito, vuelve a generar el resumen.'
+            : 'Este borrador todavía no se ha enviado al restaurante. Al editar tus datos o el carrito, vuelve a generar el resumen.'}</p>
           <dl className="order-summary-details">
             <div><dt>Nombre</dt><dd>{currentReview.draft.customer.name}</dd></div>
             <div><dt>Teléfono</dt><dd>{currentReview.draft.customer.phone}</dd></div>
@@ -163,6 +224,21 @@ export default function OrderPage() {
           <p>{currentReview.draft.customer.deliveryMethod === 'delivery'
             ? 'Costo de delivery pendiente de confirmar; no incluido en el total de productos.'
             : 'Consulta las condiciones de recojo con el restaurante.'}</p>
+          {client && (
+            <div className="order-send">
+              <button type="button" className="site-primary-link order-submit"
+                disabled={submission.state === 'sending'} aria-describedby="order-send-status"
+                onClick={() => { void sendOrder(currentReview.draft) }}>
+                {submission.state === 'sending' ? 'Enviando pedido…' : submission.state === 'failed' && submission.error.retryable ? 'Reintentar envío' : 'Enviar pedido al restaurante'}
+              </button>
+              <p id="order-send-status" className={submission.state === 'failed' ? 'order-error' : 'order-status'} role={submission.state === 'failed' ? 'alert' : 'status'}>
+                {submission.state === 'sending' && 'Enviando… No cierres esta página.'}
+                {submission.state === 'failed' && (submission.error.retryable
+                  ? `${submission.error.message} El pedido no está confirmado. Puedes reintentar: si ya llegó, no se duplicará.`
+                  : `${submission.error.message} El pedido no se envió.`)}
+              </p>
+            </div>
+          )}
         </section>
       )}
     </section>

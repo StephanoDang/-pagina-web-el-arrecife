@@ -6,7 +6,8 @@ const config = readSupabaseConfig()
 export const supabase = config
   ? createClient(config.url, config.anonKey, {
       auth: {
-        storage: window.sessionStorage,
+        // Sin `window` (pruebas/SSR) el cliente usa su almacenamiento por defecto
+        storage: typeof window === 'undefined' ? undefined : window.sessionStorage,
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: false,

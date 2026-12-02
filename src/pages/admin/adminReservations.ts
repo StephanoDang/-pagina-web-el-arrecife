@@ -5,6 +5,7 @@ export interface AdminReservation {
   date: string
   time: string
   customerName: string
+  customerPhone?: string
   people: number
   status: AdminReservationStatus
 }

@@ -1,4 +1,4 @@
-# Bitácora diaria — El Arrecife
+claude# Bitácora diaria — El Arrecife
 
 Plan de 12 jornadas de 6 horas, del martes 29 de septiembre al jueves 15 de octubre de 2026. Se trabaja de lunes a viernes, excepto el jueves 8 de octubre (feriado). Las 6 horas son una planificación: registra solo las horas que realmente trabajes.
 
