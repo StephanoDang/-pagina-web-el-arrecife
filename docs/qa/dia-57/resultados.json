@@ -1,0 +1,999 @@
+{
+  "fecha": "2026-12-03T19:42:10.950Z",
+  "navegador": "Google Chrome (Playwright, channel chrome)",
+  "base": "http://localhost:5199",
+  "carrito": {
+    "productos": 5,
+    "nombreMasLargo": "Panceta al Cilindro con Fetuchinis a la Huancaína"
+  },
+  "comprobaciones": 70,
+  "correctas": 70,
+  "fallos": [],
+  "erroresConsola": [
+    {
+      "viewport": "320x568",
+      "url": "http://localhost:5199/carta",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "320x568",
+      "url": "http://localhost:5199/carta",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "320x568",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "320x568",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "320x568",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "320x568",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "360x800",
+      "url": "http://localhost:5199/carta",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "360x800",
+      "url": "http://localhost:5199/carta",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "360x800",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "360x800",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "360x800",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "375x812",
+      "url": "http://localhost:5199/carta",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "375x812",
+      "url": "http://localhost:5199/carta",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "375x812",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "375x812",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "375x812",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "390x844",
+      "url": "http://localhost:5199/carta",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "390x844",
+      "url": "http://localhost:5199/carta",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "390x844",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "390x844",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "390x844",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "414x896",
+      "url": "http://localhost:5199/carta",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "414x896",
+      "url": "http://localhost:5199/carta",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "414x896",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "414x896",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "414x896",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "667x375-horizontal",
+      "url": "http://localhost:5199/carta",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "667x375-horizontal",
+      "url": "http://localhost:5199/carta",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "667x375-horizontal",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "667x375-horizontal",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "667x375-horizontal",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "667x375-horizontal",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "768x1024",
+      "url": "http://localhost:5199/carta",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "768x1024",
+      "url": "http://localhost:5199/carta",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "768x1024",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "768x1024",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "viewport": "768x1024",
+      "url": "http://localhost:5199/pedidos",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    }
+  ],
+  "resultados": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "estado": "carta: carga inicial",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "estado": "carta: mitad de la página",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "estado": "carta: opciones de un plato abiertas",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "estado": "carta: final de la página",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "estado": "checkout: carrito vacío",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "estado": "checkout: errores de validación",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "estado": "checkout: formulario delivery relleno",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "estado": "checkout: resumen de la orden",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "estado": "checkout: recojo seleccionado",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "estado": "carrito: panel abierto",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "sinDesbordamiento": true,
+      "elementosFuera": [],
+      "panel": {
+        "ancho": 320,
+        "dentro": true
+      }
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "estado": "carta: carga inicial",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "estado": "carta: mitad de la página",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "estado": "carta: opciones de un plato abiertas",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "estado": "carta: final de la página",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "estado": "checkout: carrito vacío",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "estado": "checkout: errores de validación",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "estado": "checkout: formulario delivery relleno",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "estado": "checkout: resumen de la orden",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "estado": "checkout: recojo seleccionado",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "estado": "carrito: panel abierto",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "sinDesbordamiento": true,
+      "elementosFuera": [],
+      "panel": {
+        "ancho": 360,
+        "dentro": true
+      }
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "estado": "carta: carga inicial",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "estado": "carta: mitad de la página",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "estado": "carta: opciones de un plato abiertas",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "estado": "carta: final de la página",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "estado": "checkout: carrito vacío",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "estado": "checkout: errores de validación",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "estado": "checkout: formulario delivery relleno",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "estado": "checkout: resumen de la orden",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "estado": "checkout: recojo seleccionado",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "estado": "carrito: panel abierto",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "sinDesbordamiento": true,
+      "elementosFuera": [],
+      "panel": {
+        "ancho": 375,
+        "dentro": true
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "estado": "carta: carga inicial",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "estado": "carta: mitad de la página",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "estado": "carta: opciones de un plato abiertas",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "estado": "carta: final de la página",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "estado": "checkout: carrito vacío",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "estado": "checkout: errores de validación",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "estado": "checkout: formulario delivery relleno",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "estado": "checkout: resumen de la orden",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "estado": "checkout: recojo seleccionado",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "estado": "carrito: panel abierto",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "sinDesbordamiento": true,
+      "elementosFuera": [],
+      "panel": {
+        "ancho": 390,
+        "dentro": true
+      }
+    },
+    {
+      "viewport": [
+        414,
+        896
+      ],
+      "estado": "carta: carga inicial",
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        414,
+        896
+      ],
+      "estado": "carta: mitad de la página",
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        414,
+        896
+      ],
+      "estado": "carta: opciones de un plato abiertas",
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        414,
+        896
+      ],
+      "estado": "carta: final de la página",
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        414,
+        896
+      ],
+      "estado": "checkout: carrito vacío",
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        414,
+        896
+      ],
+      "estado": "checkout: errores de validación",
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        414,
+        896
+      ],
+      "estado": "checkout: formulario delivery relleno",
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        414,
+        896
+      ],
+      "estado": "checkout: resumen de la orden",
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        414,
+        896
+      ],
+      "estado": "checkout: recojo seleccionado",
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        414,
+        896
+      ],
+      "estado": "carrito: panel abierto",
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "sinDesbordamiento": true,
+      "elementosFuera": [],
+      "panel": {
+        "ancho": 414,
+        "dentro": true
+      }
+    },
+    {
+      "viewport": [
+        667,
+        375
+      ],
+      "estado": "carta: carga inicial",
+      "scrollWidth": 667,
+      "clientWidth": 667,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        667,
+        375
+      ],
+      "estado": "carta: mitad de la página",
+      "scrollWidth": 667,
+      "clientWidth": 667,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        667,
+        375
+      ],
+      "estado": "carta: opciones de un plato abiertas",
+      "scrollWidth": 667,
+      "clientWidth": 667,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        667,
+        375
+      ],
+      "estado": "carta: final de la página",
+      "scrollWidth": 667,
+      "clientWidth": 667,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        667,
+        375
+      ],
+      "estado": "checkout: carrito vacío",
+      "scrollWidth": 667,
+      "clientWidth": 667,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        667,
+        375
+      ],
+      "estado": "checkout: errores de validación",
+      "scrollWidth": 667,
+      "clientWidth": 667,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        667,
+        375
+      ],
+      "estado": "checkout: formulario delivery relleno",
+      "scrollWidth": 667,
+      "clientWidth": 667,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        667,
+        375
+      ],
+      "estado": "checkout: resumen de la orden",
+      "scrollWidth": 667,
+      "clientWidth": 667,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        667,
+        375
+      ],
+      "estado": "checkout: recojo seleccionado",
+      "scrollWidth": 667,
+      "clientWidth": 667,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        667,
+        375
+      ],
+      "estado": "carrito: panel abierto",
+      "scrollWidth": 667,
+      "clientWidth": 667,
+      "sinDesbordamiento": true,
+      "elementosFuera": [],
+      "panel": {
+        "ancho": 440,
+        "dentro": true
+      }
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "estado": "carta: carga inicial",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "estado": "carta: mitad de la página",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "estado": "carta: opciones de un plato abiertas",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "estado": "carta: final de la página",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "estado": "checkout: carrito vacío",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "estado": "checkout: errores de validación",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "estado": "checkout: formulario delivery relleno",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "estado": "checkout: resumen de la orden",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "estado": "checkout: recojo seleccionado",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "sinDesbordamiento": true,
+      "elementosFuera": []
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "estado": "carrito: panel abierto",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "sinDesbordamiento": true,
+      "elementosFuera": [],
+      "panel": {
+        "ancho": 440,
+        "dentro": true
+      }
+    }
+  ]
+}

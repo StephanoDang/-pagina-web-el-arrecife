@@ -115,6 +115,9 @@ El código ya usa Supabase cuando hay credenciales y conserva el modo local sin 
 
 ### Prioridad media — experiencia y controles de calidad heredados
 
+- [ ] **Añadir productos desde la carta (hallazgo del 03/12):** botón de añadir en cada plato/presentación y controles de cantidad y eliminar en el panel del carrito. Sin esto el cliente no puede hacer un pedido desde la web. Candidato para el día 58.
+- [ ] Encabezado de la carta en horizontal (500–900 px): la línea decorativa cruza el texto; moverla u ocultarla.
+
 - [ ] Revisar el carrito, formularios de pedido/reserva y panel administrativo en anchuras pequeñas, incluidos 320 px, teclado virtual y áreas seguras. Ya hubo pruebas en emulación, pero queda la validación en teléfono físico.
 - [ ] Verificar zoom real al 200 %, navegación completa por teclado y lector de pantalla en páginas públicas y administración. Las comprobaciones automatizadas no sustituyen una pasada con lector de pantalla real.
 - [ ] Probar selectores nativos de fecha/hora y todos los controles táctiles en un teléfono físico.
@@ -142,10 +145,11 @@ El código ya usa Supabase cuando hay credenciales y conserva el modo local sin 
 
 - **Día 44 (18/11):** los filtros por día y estado sí aparecen en el código y en el commit `9ed2169` (`feat: add admin reservation filters and shared data design`). El estado “pendiente de commit” de la bitácora quedó desactualizado; las pruebas de filtros están en `tests/admin-reservations.test.mjs`.
 - **Menú completo:** la carga inicial y categorías vacías que aparecen como pendientes antiguos quedaron resueltas al completar el menú en el día 6. No se repiten aquí.
-- **Carrito:** controles de agregar, cantidades, eliminación, totales y almacenamiento local ya existen. Las notas antiguas que pedían implementarlos son obsoletas; quedan las pruebas físicas/de integración listadas arriba.
+- **Carrito (corregido el 03/12):** la lógica de agregar, cantidades y eliminación (`addItem`, `setQuantity`, `removeItem`), los totales y el almacenamiento local existen y tienen pruebas, pero **ningún componente usa esas funciones**: la carta no tiene botón de añadir y el panel del carrito no tiene controles de cantidad ni eliminar. La nota anterior que los daba por hechos era incorrecta (ver día 57).
 - **Interfaz administrativa:** layout, gestión local de platos, tablas, filtros, estados de ejemplo y gestión de reservas ya están implementados. El pendiente es sustituir los datos/estados locales por operaciones conectadas, no rehacer las pantallas.
 - **Autenticación:** el login real ya está integrado localmente y el rol se valida desde `app_metadata`; lo pendiente es probarlo con credenciales y proyecto reales.
 - **RLS:** las políticas están definidas en tres migraciones y verificadas localmente con PGlite (23 y 30/11), pero no aplicadas ni verificadas contra un proyecto Supabase conectado.
 - **Días 49–54 (30/11):** implementados y verificados localmente; las casillas abiertas corresponden a pruebas con el servicio real.
 - **Días 55–56 (01–02/12):** el 01 fue visita a la empresa; los objetivos de integración se hicieron el 02 en modo local. La prueba con el servicio real queda en «Prioridad alta».
-- **No se incluyen los objetivos de los días 57 en adelante:** siguen en la sección futura del calendario.
+- **Día 57 (03/12):** QA responsive de carta y checkout hecho en emulación (`docs/qa/dia-57/`); falta la prueba en teléfono físico, ya listada arriba.
+- **No se incluyen los objetivos de los días 58 en adelante:** siguen en la sección futura del calendario.

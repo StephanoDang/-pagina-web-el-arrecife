@@ -468,6 +468,28 @@
   }
 }
 
+/* Móviles estrechos (320–374 px): la marca y «Reservar» no caben juntos con el tamaño anterior. */
+@media (max-width: 374px) {
+  .header-content {
+    column-gap: 8px;
+  }
+
+  .wordmark {
+    font-size: 21px;
+  }
+
+  .wordmark-description {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .header-cta {
+    gap: 6px;
+    padding-inline: 10px;
+    letter-spacing: 1px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nav-link:active,
   .header-cta:active,
