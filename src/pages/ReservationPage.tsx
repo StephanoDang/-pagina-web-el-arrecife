@@ -4,6 +4,7 @@ import { createReservationDraft, loadReservationDraft, saveReservationDraft } fr
 import { getRestaurantClock, reservationHours, reservationPartyPolicy, validateReservationDate, validateReservationTime, validateReservationPeople } from '../data/reservationValidation'
 import { supabase } from '../config/supabaseClient'
 import { submitReservation, type SubmittedReservation } from '../data/remote/reservationRemote'
+import { clearPendingReservation, loadPendingReservation, savePendingReservation } from '../data/reservationPending'
 import type { RemoteError } from '../data/remote/remoteError'
 import './ReservationPage.css'
 
@@ -16,14 +17,21 @@ export default function ReservationPage() {
   const [sending, setSending] = useState(false)
   const [sendError, setSendError] = useState<RemoteError | null>(null)
   const [sent, setSent] = useState<(SubmittedReservation & { date: string; time: string; people: number }) | null>(null)
+  // Solicitud enviada sin confirmación (p. ej. se cortó la red y se recargó la página).
+  const [pending] = useState(() => client ? loadPendingReservation() : null)
+  const [recovered, setRecovered] = useState(pending !== null)
   // Un id por solicitud: los reintentos del mismo formulario no duplican la reserva.
-  const [requestId, setRequestId] = useState(() => crypto.randomUUID())
+  const [requestId, setRequestId] = useState(() => pending?.requestId ?? crypto.randomUUID())
   const [storedReservation] = useState(() => loadReservationDraft())
   const [savedDraft, setSavedDraft] = useState<ReservationDraft | null>(storedReservation.draft)
   const [saveError, setSaveError] = useState(storedReservation.error)
   const [clock, setClock] = useState(() => getRestaurantClock())
   const { register, handleSubmit, getValues, trigger, formState: { errors } } = useForm<ReservationDetails>({
-    defaultValues: { date: '', time: '', people: '', name: '', phone: '' },
+    defaultValues: pending
+      ? { date: pending.date, time: pending.time, people: String(pending.people), name: pending.name, phone: pending.phone }
+      : storedReservation.draft
+        ? { date: storedReservation.draft.date, time: storedReservation.draft.time, people: String(storedReservation.draft.people), name: '', phone: '' }
+        : { date: '', time: '', people: '', name: '', phone: '' },
     mode: 'onSubmit',
     reValidateMode: 'onChange',
     shouldFocusError: true,
@@ -55,7 +63,7 @@ export default function ReservationPage() {
       </p>
       <form className="reservation-form" noValidate aria-describedby="reservation-availability"
         onChange={() => {
-          setSavedDraft(null); setSaveError('')
+          setSavedDraft(null); setSaveError(''); setRecovered(false)
           if (!sending) { setSendError(null); setSent(null); setRequestId(crypto.randomUUID()) }
         }}
         onSubmit={handleSubmit(async (details) => {
@@ -63,10 +71,13 @@ export default function ReservationPage() {
             if (sending) return
             setSending(true)
             setSendError(null)
+            setRecovered(false)
             const request = { requestId, name: details.name ?? '', phone: details.phone ?? '', date: details.date, time: details.time, people: Number(details.people) }
+            savePendingReservation(request)
             const result = await submitReservation(client, request)
             setSending(false)
             if (result.ok) {
+              clearPendingReservation()
               setSent({ ...result.data, date: request.date, time: request.time, people: request.people })
               setRequestId(crypto.randomUUID())
             } else {
@@ -165,7 +176,8 @@ export default function ReservationPage() {
         {client && (
           <p className="reservation-status" role="status" aria-atomic="true">
             {sending ? 'Enviando… No cierres esta página.' : sent
-              ? 'Solicitud recibida por el restaurante. Está pendiente de confirmación: el personal se comunicará contigo.' : ''}
+              ? 'Solicitud recibida por el restaurante. Está pendiente de confirmación: el personal se comunicará contigo.'
+              : recovered ? 'Recuperamos tu solicitud anterior, pero no sabemos si llegó al restaurante. Vuelve a enviarla: si ya había llegado, no se duplicará.' : ''}
           </p>
         )}
         {sendError && (

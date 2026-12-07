@@ -73,7 +73,7 @@
 
 .cart-drawer-header h2 {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), sans-serif;
   font-size: 1.75rem;
   font-weight: 400;
   letter-spacing: var(--tracking-title);
@@ -157,8 +157,8 @@
 
 .cart-item {
   display: flex;
-  align-items: flex-start;
-  gap: 16px;
+  flex-direction: column;
+  gap: 12px;
   padding-block: 20px;
   border-bottom: 1px solid #021b3426;
 }
@@ -169,7 +169,29 @@
 .cart-item p { margin: 4px 0; color: #56657a; font-size: 14px; line-height: 1.5; }
 .cart-item .cart-unit-price { color: var(--site-ink); }
 .cart-item .cart-item-unavailable { color: #8b352e; }
-.cart-quantity { flex-shrink: 0; padding: 5px 10px; border-radius: 0; background: #e8ebf0; font-variant-numeric: tabular-nums; }
+.cart-item-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.cart-stepper { display: inline-flex; align-items: stretch; border: 1px solid #021b3433; }
+.cart-step {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 0; background: transparent; color: inherit; cursor: pointer;
+}
+.cart-step:disabled { color: #9aa4b1; cursor: not-allowed; }
+.cart-quantity {
+  display: grid; place-items: center; min-width: 44px; padding-inline: 6px;
+  border-inline: 1px solid #021b3433; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.cart-remove {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px;
+  border: 0; border-radius: 0; background: transparent; color: #8b352e; font: inherit; font-size: 14px;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.cart-remove .menu-icon, .cart-step .menu-icon { width: 18px; height: 18px; }
+.cart-step, .cart-remove { touch-action: manipulation; }
+.cart-step:focus-visible, .cart-remove:focus-visible, .cart-secondary-link:focus-visible { outline: 3px solid var(--site-ink); outline-offset: 2px; }
+.cart-secondary-link {
+  display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 8px;
+  color: var(--site-ink); font-size: 14px; text-underline-offset: 3px;
+}
 
 .cart-drawer-footer {
   flex-shrink: 0;
@@ -201,7 +223,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .cart-trigger:hover { background: #ffffff20; }
-  .cart-close:hover { background: #e8ebf0; }
+  .cart-close:hover, .cart-step:hover:not(:disabled) { background: #e8ebf0; }
+  .cart-remove:hover { background: #fbf1ee; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 # Pendientes por hacer — El Arrecife
 
-Lista consolidada de asuntos que siguen abiertos en la bitácora al **02/12/2026**, preparada como traspaso de trabajo a Claude Code. Incluye pendientes vigentes de días ya transcurridos, tareas técnicas que aún se pueden resolver en el repositorio y decisiones/materiales que dependen de ti o del restaurante. Los objetivos con fecha futura siguen en el [calendario de la bitácora](bitacora-diaria.md).
+Lista consolidada de asuntos que siguen abiertos en la bitácora al **06/12/2026**, preparada como traspaso de trabajo a Claude Code. Incluye pendientes vigentes de días ya transcurridos, tareas técnicas que aún se pueden resolver en el repositorio y decisiones/materiales que dependen de ti o del restaurante. Los objetivos con fecha futura siguen en el [calendario de la bitácora](bitacora-diaria.md).
 
 ## Decisión del 23/11: backend propio
 
@@ -59,7 +59,7 @@ Las cuentas de producción deben pertenecer al jefe/empresa; el desarrollador pa
 - [ ] **Diseño (23/11):** enviar el RUC para el pie de página; confirmar teléfono y correo para la sección «Nuestro local»; entregar fotos para los 5 espacios reservados de la portada (3 del carrusel, ambiente y plato) y el logo.
 - [ ] Indicar el enlace del Libro de Reclamaciones virtual (obligatorio en Perú) para añadirlo al pie de página.
 - [ ] Sede confirmada (23/11): solo existe la de Av. El Maestro Peruano 570, Comas 15311 (la web ya está corregida). Falta corregir `docs/menu_arrecife_mamafe.md` y `docs/datos-carta.md`, que aún mencionan «Retablo».
-- [ ] Decidir plazo de conservación de pedidos/reservas, aviso de privacidad en formularios y responsable de los datos personales (ver [respaldo y operación](respaldo-y-operacion.md)).
+- [ ] Decidir plazo de conservación de pedidos/reservas, aviso de privacidad en formularios y responsable de los datos personales (ver [respaldo y operación](respaldo-y-operacion.md)). Tener en cuenta que el navegador del cliente guarda nombre, teléfono y dirección en el borrador del pedido, y nombre y teléfono en la reserva pendiente (06/12) hasta que se confirma la recepción.
 - [ ] Confirmar qué respaldos incluye el plan de Supabase que se contrate.
 
 ### Horas reales
@@ -115,8 +115,11 @@ El código ya usa Supabase cuando hay credenciales y conserva el modo local sin 
 
 ### Prioridad media — experiencia y controles de calidad heredados
 
-- [ ] **Añadir productos desde la carta (hallazgo del 03/12):** botón de añadir en cada plato/presentación y controles de cantidad y eliminar en el panel del carrito. Sin esto el cliente no puede hacer un pedido desde la web. Candidato para el día 58.
-- [ ] Encabezado de la carta en horizontal (500–900 px): la línea decorativa cruza el texto; moverla u ocultarla.
+- [x] **Añadir productos desde la carta (hallazgo del 03/12):** botón de añadir en cada plato/presentación y controles de cantidad y eliminar en el panel del carrito. *(06/12, día 58: `DishCard.tsx` y `CartDrawer.tsx`; ver `docs/qa/dia-58/`.)*
+- [x] Encabezado de la carta en horizontal (500–900 px): la línea decorativa cruza el texto. *(06/12: oculta hasta 900 px.)*
+- [x] **Carrito perdido al recargar (06/12, día 59):** se guarda en LocalStorage y se sincroniza entre pestañas. Reserva conectada con red caída: ahora se recupera al recargar y se reintenta con el mismo `request_id`.
+- [ ] Con Supabase real: comprobar que reintentar un pedido o una reserva que sí llegó devuelve `duplicate: true` y no crea otra fila.
+- [ ] Pie del panel del carrito a 320 × 568: solo deja ver 1–2 líneas; compactarlo si molesta en un teléfono real.
 
 - [ ] Revisar el carrito, formularios de pedido/reserva y panel administrativo en anchuras pequeñas, incluidos 320 px, teclado virtual y áreas seguras. Ya hubo pruebas en emulación, pero queda la validación en teléfono físico.
 - [ ] Verificar zoom real al 200 %, navegación completa por teclado y lector de pantalla en páginas públicas y administración. Las comprobaciones automatizadas no sustituyen una pasada con lector de pantalla real.
@@ -145,11 +148,12 @@ El código ya usa Supabase cuando hay credenciales y conserva el modo local sin 
 
 - **Día 44 (18/11):** los filtros por día y estado sí aparecen en el código y en el commit `9ed2169` (`feat: add admin reservation filters and shared data design`). El estado “pendiente de commit” de la bitácora quedó desactualizado; las pruebas de filtros están en `tests/admin-reservations.test.mjs`.
 - **Menú completo:** la carga inicial y categorías vacías que aparecen como pendientes antiguos quedaron resueltas al completar el menú en el día 6. No se repiten aquí.
-- **Carrito (corregido el 03/12):** la lógica de agregar, cantidades y eliminación (`addItem`, `setQuantity`, `removeItem`), los totales y el almacenamiento local existen y tienen pruebas, pero **ningún componente usa esas funciones**: la carta no tiene botón de añadir y el panel del carrito no tiene controles de cantidad ni eliminar. La nota anterior que los daba por hechos era incorrecta (ver día 57).
+- **Carrito:** el 03/12 se vio que `addItem`, `setQuantity` y `removeItem` existían, pero ningún componente los usaba. El 06/12 (día 58) se conectaron a la carta y al panel del carrito, y desde el día 59 el carrito se conserva al recargar.
 - **Interfaz administrativa:** layout, gestión local de platos, tablas, filtros, estados de ejemplo y gestión de reservas ya están implementados. El pendiente es sustituir los datos/estados locales por operaciones conectadas, no rehacer las pantallas.
 - **Autenticación:** el login real ya está integrado localmente y el rol se valida desde `app_metadata`; lo pendiente es probarlo con credenciales y proyecto reales.
 - **RLS:** las políticas están definidas en tres migraciones y verificadas localmente con PGlite (23 y 30/11), pero no aplicadas ni verificadas contra un proyecto Supabase conectado.
 - **Días 49–54 (30/11):** implementados y verificados localmente; las casillas abiertas corresponden a pruebas con el servicio real.
 - **Días 55–56 (01–02/12):** el 01 fue visita a la empresa; los objetivos de integración se hicieron el 02 en modo local. La prueba con el servicio real queda en «Prioridad alta».
 - **Día 57 (03/12):** QA responsive de carta y checkout hecho en emulación (`docs/qa/dia-57/`); falta la prueba en teléfono físico, ya listada arriba.
-- **No se incluyen los objetivos de los días 58 en adelante:** siguen en la sección futura del calendario.
+- **Días 58–59 (previstos para el 04 y el 05/12):** hechos el domingo 06/12 en emulación y con la red simulada (`docs/qa/dia-58/`, `docs/qa/dia-59/`).
+- **No se incluyen los objetivos de los días 60 en adelante:** siguen en la sección futura del calendario.

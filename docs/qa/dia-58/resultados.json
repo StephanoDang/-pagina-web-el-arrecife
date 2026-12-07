@@ -1,0 +1,342 @@
+{
+  "fecha": "2026-12-06T16:34:40.490Z",
+  "navegador": "Google Chrome (Playwright, channel chrome)",
+  "base": "http://localhost:5199",
+  "comprobaciones": 35,
+  "correctas": 35,
+  "fallos": [],
+  "flujo": [
+    {
+      "viewport": "320x568",
+      "lineaDecorativaHero": "none",
+      "estadoTarjeta": "2 en tu carrito",
+      "unidadesTrasAnadir": "3",
+      "cantidadTrasMas": "3",
+      "cantidadTrasMenos": "1",
+      "menosDesactivadoEn1": true,
+      "lineasTrasEliminar": 1,
+      "focoTrasEliminar": "cart-remove",
+      "enlaceContinuar": true
+    },
+    {
+      "viewport": "360x800",
+      "lineaDecorativaHero": "none",
+      "estadoTarjeta": "2 en tu carrito",
+      "unidadesTrasAnadir": "3",
+      "cantidadTrasMas": "3",
+      "cantidadTrasMenos": "1",
+      "menosDesactivadoEn1": true,
+      "lineasTrasEliminar": 1,
+      "focoTrasEliminar": "cart-remove",
+      "enlaceContinuar": true
+    },
+    {
+      "viewport": "375x812",
+      "lineaDecorativaHero": "none",
+      "estadoTarjeta": "2 en tu carrito",
+      "unidadesTrasAnadir": "3",
+      "cantidadTrasMas": "3",
+      "cantidadTrasMenos": "1",
+      "menosDesactivadoEn1": true,
+      "lineasTrasEliminar": 1,
+      "focoTrasEliminar": "cart-remove",
+      "enlaceContinuar": true
+    },
+    {
+      "viewport": "390x844",
+      "lineaDecorativaHero": "none",
+      "estadoTarjeta": "2 en tu carrito",
+      "unidadesTrasAnadir": "3",
+      "cantidadTrasMas": "3",
+      "cantidadTrasMenos": "1",
+      "menosDesactivadoEn1": true,
+      "lineasTrasEliminar": 1,
+      "focoTrasEliminar": "cart-remove",
+      "enlaceContinuar": true
+    },
+    {
+      "viewport": "414x896",
+      "lineaDecorativaHero": "none",
+      "estadoTarjeta": "2 en tu carrito",
+      "unidadesTrasAnadir": "3",
+      "cantidadTrasMas": "3",
+      "cantidadTrasMenos": "1",
+      "menosDesactivadoEn1": true,
+      "lineasTrasEliminar": 1,
+      "focoTrasEliminar": "cart-remove",
+      "enlaceContinuar": true
+    },
+    {
+      "viewport": "667x375-horizontal",
+      "lineaDecorativaHero": "none",
+      "estadoTarjeta": "2 en tu carrito",
+      "unidadesTrasAnadir": "3",
+      "cantidadTrasMas": "3",
+      "cantidadTrasMenos": "1",
+      "menosDesactivadoEn1": true,
+      "lineasTrasEliminar": 1,
+      "focoTrasEliminar": "cart-remove",
+      "enlaceContinuar": true
+    },
+    {
+      "viewport": "768x1024",
+      "lineaDecorativaHero": "none",
+      "estadoTarjeta": "2 en tu carrito",
+      "unidadesTrasAnadir": "3",
+      "cantidadTrasMas": "3",
+      "cantidadTrasMenos": "1",
+      "menosDesactivadoEn1": true,
+      "lineasTrasEliminar": 1,
+      "focoTrasEliminar": "cart-remove",
+      "enlaceContinuar": true
+    }
+  ],
+  "erroresConsola": [],
+  "resultados": [
+    {
+      "viewport": "320x568",
+      "estado": "carta: encabezado",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "320x568",
+      "estado": "carta: plato con «2 en tu carrito»",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "320x568",
+      "estado": "carta: opciones abiertas con botones",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "320x568",
+      "estado": "carrito: dos líneas",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "320x568",
+      "estado": "carrito: tras eliminar una línea",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "360x800",
+      "estado": "carta: encabezado",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "360x800",
+      "estado": "carta: plato con «2 en tu carrito»",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "360x800",
+      "estado": "carta: opciones abiertas con botones",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "360x800",
+      "estado": "carrito: dos líneas",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "360x800",
+      "estado": "carrito: tras eliminar una línea",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "375x812",
+      "estado": "carta: encabezado",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "375x812",
+      "estado": "carta: plato con «2 en tu carrito»",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "375x812",
+      "estado": "carta: opciones abiertas con botones",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "375x812",
+      "estado": "carrito: dos líneas",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "375x812",
+      "estado": "carrito: tras eliminar una línea",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "390x844",
+      "estado": "carta: encabezado",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "390x844",
+      "estado": "carta: plato con «2 en tu carrito»",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "390x844",
+      "estado": "carta: opciones abiertas con botones",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "390x844",
+      "estado": "carrito: dos líneas",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "390x844",
+      "estado": "carrito: tras eliminar una línea",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "414x896",
+      "estado": "carta: encabezado",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "414x896",
+      "estado": "carta: plato con «2 en tu carrito»",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "414x896",
+      "estado": "carta: opciones abiertas con botones",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "414x896",
+      "estado": "carrito: dos líneas",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "414x896",
+      "estado": "carrito: tras eliminar una línea",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "667x375-horizontal",
+      "estado": "carta: encabezado",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "667x375-horizontal",
+      "estado": "carta: plato con «2 en tu carrito»",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "667x375-horizontal",
+      "estado": "carta: opciones abiertas con botones",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "667x375-horizontal",
+      "estado": "carrito: dos líneas",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "667x375-horizontal",
+      "estado": "carrito: tras eliminar una línea",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "768x1024",
+      "estado": "carta: encabezado",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "768x1024",
+      "estado": "carta: plato con «2 en tu carrito»",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "768x1024",
+      "estado": "carta: opciones abiertas con botones",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "768x1024",
+      "estado": "carrito: dos líneas",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    },
+    {
+      "viewport": "768x1024",
+      "estado": "carrito: tras eliminar una línea",
+      "sinDesbordamiento": true,
+      "controlesPequenos": [],
+      "textosMenoresDe12px": []
+    }
+  ]
+}

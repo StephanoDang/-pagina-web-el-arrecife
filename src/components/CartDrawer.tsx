@@ -11,7 +11,7 @@ const priceFormat = new Intl.NumberFormat('es-PE', { style: 'currency', currency
 export default function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
-  const { items } = useCart()
+  const { items, setQuantity, removeItem } = useCart()
   const menuDishes = useMenuDishes()
   const { subtotalsInCents, baseInCents, igvInCents, totalInCents } = calculateCartTotals(items)
 
@@ -85,19 +85,45 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
               {items.map((item, index) => {
                 const dish = menuDishes.find((candidate) => candidate.id === item.dishId)
                 const presentation = dish?.presentations.find((option) => option.id === item.presentationId)
+                const itemName = `${dish?.name ?? 'producto no disponible'}${presentation && presentation.name !== 'Única' ? `, ${presentation.name}` : ''}`
                 return (
                   <li className="cart-item" key={JSON.stringify([item.dishId, item.presentationId])}>
                     <div className="cart-item-details">
                       <h3>{dish?.name ?? 'Producto no disponible'}</h3>
-                      <p>{presentation?.name ?? 'Presentación no disponible'}</p>
+                      {presentation?.name !== 'Única' && <p>{presentation?.name ?? 'Presentación no disponible'}</p>}
                       {presentation && <p className="cart-unit-price">{priceFormat.format(presentation.priceInCents / 100)} por unidad</p>}
                       <p>Subtotal: {subtotalsInCents[index] === null ? 'No disponible' : priceFormat.format(subtotalsInCents[index] / 100)}</p>
                       {dish && !dish.available && <p className="cart-item-unavailable">No disponible por el momento</p>}
                     </div>
-                    <span className="cart-quantity">
-                      <span aria-hidden="true">× {item.quantity}</span>
-                      <span className="visually-hidden">Cantidad: {item.quantity}</span>
-                    </span>
+                    <div className="cart-item-controls" role="group" aria-label={`Cantidad de ${itemName}`}>
+                      <div className="cart-stepper">
+                        <button type="button" className="cart-step" disabled={item.quantity <= 1}
+                          aria-label={`Quitar una unidad de ${itemName}`}
+                          onClick={() => setQuantity(item.dishId, item.presentationId, item.quantity - 1)}>
+                          <MenuIcon name="minus" />
+                        </button>
+                        <span className="cart-quantity" aria-live="polite" aria-atomic="true">
+                          <span className="visually-hidden">Cantidad: </span>{item.quantity}
+                        </span>
+                        <button type="button" className="cart-step" disabled={!dish?.available || !presentation}
+                          aria-label={`Añadir una unidad de ${itemName}`}
+                          onClick={() => setQuantity(item.dishId, item.presentationId, item.quantity + 1)}>
+                          <MenuIcon name="plus" />
+                        </button>
+                      </div>
+                      <button type="button" className="cart-remove" aria-label={`Eliminar ${itemName} del carrito`}
+                        onClick={(event) => {
+                          // Mantiene el foco dentro del panel al desaparecer la línea.
+                          const body = event.currentTarget.closest<HTMLElement>('.cart-drawer-body')
+                          removeItem(item.dishId, item.presentationId)
+                          requestAnimationFrame(() => {
+                            const next = body?.querySelector<HTMLElement>('.cart-remove') ?? body
+                            next?.focus()
+                          })
+                        }}>
+                        <MenuIcon name="trash" /><span>Eliminar</span>
+                      </button>
+                    </div>
                   </li>
                 )
               })}
@@ -114,8 +140,13 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
               <dt>Total</dt><dd>{totalInCents === null ? 'No disponible' : priceFormat.format(totalInCents / 100)}</dd>
             </div>
           </dl>
-          <Link className="site-primary-link" to="/carta" onClick={() => dialogRef.current?.close()}>
-            {items.length === 0 ? 'Explorar la carta' : 'Seguir viendo la carta'}<MenuIcon name="arrow" />
+          {items.length > 0 && (
+            <Link className="site-primary-link" to="/pedidos" onClick={() => dialogRef.current?.close()}>
+              Continuar con el pedido<MenuIcon name="arrow" />
+            </Link>
+          )}
+          <Link className={items.length === 0 ? 'site-primary-link' : 'cart-secondary-link'} to="/carta" onClick={() => dialogRef.current?.close()}>
+            {items.length === 0 ? 'Explorar la carta' : 'Seguir viendo la carta'}{items.length === 0 && <MenuIcon name="arrow" />}
           </Link>
         </footer>
       </div>

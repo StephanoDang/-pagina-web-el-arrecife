@@ -873,28 +873,28 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 ### Día 58 — Viernes 04/12/2026 — QA
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 52 (Viernes 27/11/2026), conservados en su orden original.
-- **Estado:** Pendiente.
+- **Estado:** Completado el domingo 06/12 (no el 04/12), en emulación; falta la prueba en teléfono físico.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 260/320 h.
-- [ ] Ajustes de UI/UX en dispositivos de pantalla pequeña.
-- [ ] Comprobar tamaños de controles y legibilidad en pantallas pequeñas.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- [x] Ajustes de UI/UX en dispositivos de pantalla pequeña. *(Botón «Añadir» en la carta, controles −/+/eliminar en el carrito y enlace «Continuar con el pedido»; línea decorativa, buscador y títulos de categoría corregidos.)*
+- [x] Comprobar tamaños de controles y legibilidad en pantallas pequeñas. *(35/35: ningún control menor de 44 × 44 px ni texto menor de 12 px, en siete tamaños de 320 a 768 px.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** Se resolvió el hallazgo del día 57: ya se pueden añadir productos desde la carta. Cada presentación disponible tiene «Añadir» (solo «+» a ≤ 374 px) y la tarjeta muestra «N en tu carrito». El panel del carrito tiene −/+ de 44 px («−» desactivado en 1), «Eliminar» con el foco gestionado y «Continuar con el pedido». También se corrigió lo anotado el día 57: la línea decorativa del encabezado se oculta hasta 900 px, el texto del buscador cabe a 320 px («Plato, bebida o ingrediente») y «CEBICHES TRADICIONALES» ya no se parte a mitad de palabra. Los textos de 10–11 px pasan a 12 px. Script `docs/qa/dia-58/revisar-ui.mjs` (Playwright + Chrome) en 7 tamaños: 35/35 correctas y el flujo añadir → +/− → eliminar funciona en todos. En la primera pasada, 21 comprobaciones fallaban por los textos pequeños. `npm test` 153, lint y build correctos. [Informe y capturas](qa/dia-58/resultado.md).
+- **Commits / evidencia:** `src/components/DishCard.tsx`, `CartDrawer.tsx/.css`, `MenuIcon.tsx`, `src/pages/MenuPage.tsx/.css`, `docs/qa/dia-58/`. Cambios sin commit (sesión del 06/12 con Claude Code).
+- **Pendientes y siguiente paso:** Prueba en teléfono físico. Si molesta, compactar el pie del carrito a 320 × 568 (hoy solo se ven 1–2 líneas a la vez).
 
 ### Día 59 — Sábado 05/12/2026 — QA
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 53 (Sábado 28/11/2026), conservados en su orden original.
-- **Estado:** Pendiente.
+- **Estado:** Completado el domingo 06/12 (no el 05/12) con red simulada; falta repetirlo con Supabase real.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 265/320 h.
-- [ ] Solución de bugs de estado global al recargar la página (Persistencia).
-- [ ] Probar recargas y errores de conexión sin perder información confirmada.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- [x] Solución de bugs de estado global al recargar la página (Persistencia). *(Dos bugs: el carrito se perdía al recargar, y la reserva sin respuesta se perdía y podía duplicarse al reintentar.)*
+- [x] Probar recargas y errores de conexión sin perder información confirmada. *(13/13 con todas las peticiones a Supabase cortadas.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** (1) El carrito solo se recuperaba del borrador del pedido, así que lo añadido desde la carta se perdía al recargar. Ahora se guarda en LocalStorage (`src/data/cartStorage.ts`): se descartan solo las líneas inválidas, funciona aunque el almacenamiento esté bloqueado y se sincroniza entre pestañas. (2) En modo conectado, una reserva cuyo envío fallaba se perdía al recargar, y el reintento usaba un `request_id` nuevo, con riesgo de duplicarla. Ahora se guarda antes de enviar (`src/data/reservationPending.ts`): al recargar se rellena el formulario, se avisa de que no está confirmada y se reintenta con el mismo `request_id`; se borra al confirmarse la recepción. Los pedidos ya se recuperaban bien. 12 pruebas unitarias nuevas (153 en total). Script `docs/qa/dia-59/revisar-persistencia.mjs` con todas las peticiones a Supabase cortadas (no se envió nada real): 13/13. Cubre el carrito tras recargar, sin conexión y en dos pestañas, el pedido y la reserva con la red caída y tras recargar, y datos locales dañados. Lint y build correctos. [Informe y capturas](qa/dia-59/resultado.md).
+- **Commits / evidencia:** `src/data/cartStorage.ts`, `src/context/CartProvider.tsx`, `src/data/reservationPending.ts`, `src/pages/ReservationPage.tsx`, `tests/cart-storage.test.mjs`, `tests/reservation-pending.test.mjs`, `docs/qa/dia-59/`. Cambios sin commit (sesión del 06/12 con Claude Code).
+- **Pendientes y siguiente paso:** Con Supabase real, comprobar que el reintento devuelve el mismo pedido o reserva (`duplicate: true`). Añadir a la decisión de privacidad que la reserva pendiente guarda nombre y teléfono en el navegador hasta confirmarse. Siguiente: día 60 (optimización de imágenes y lazy loading).
 
 ### Día 60 — Lunes 07/12/2026 — QA
 

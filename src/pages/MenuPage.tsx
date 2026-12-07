@@ -100,7 +100,7 @@ export default function MenuPage() {
           <form className="menu-search" role="search" onSubmit={(event) => event.preventDefault()}>
             <label htmlFor="menu-search" className="visually-hidden">Buscar en la carta</label>
             <MenuIcon name="search" />
-            <input ref={searchRef} id="menu-search" type="search" placeholder="Busca un plato, bebida o ingrediente"
+            <input ref={searchRef} id="menu-search" type="search" placeholder="Plato, bebida o ingrediente"
               value={query}
               onChange={(event) => { setSearchDraft(event.target.value); updateFilters(event.target.value, selectedCategory) }}
               autoComplete="off" enterKeyHint="search" aria-controls="menu-results" />

@@ -1,15 +1,33 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { CartContextValue, CartState } from '../types/cart'
 import { addCartItem } from '../data/addCartItem'
 import { removeCartItem, updateCartItemQuantity } from '../data/cartItems'
 import { loadOrderDraft } from '../data/orderDraft'
+import { CART_STORAGE_KEY, loadCart, parseStoredCart, saveCart, serializeCart } from '../data/cartStorage'
 import { CartContext } from './CartContext'
 
 export function CartProvider({ children }: { children: ReactNode }) {
+  // El carrito sobrevive a recargas; si no hay uno guardado se recupera el del último borrador.
   const [cart, setCart] = useState<CartState>(() => ({
-    items: loadOrderDraft().draft?.items.map(({ dishId, presentationId, quantity }) => ({ dishId, presentationId, quantity })) ?? [],
+    items: loadCart(() => loadOrderDraft().draft?.items ?? []),
   }))
+
+  useEffect(() => {
+    saveCart(cart.items)
+  }, [cart.items])
+
+  useEffect(() => {
+    // Mantiene sincronizadas otras pestañas abiertas de la web.
+    const syncFromOtherTab = (event: StorageEvent) => {
+      if (event.key !== CART_STORAGE_KEY || event.newValue === null) return
+      const items = parseStoredCart(event.newValue)
+      if (!items) return
+      setCart((previous) => serializeCart(previous.items) === serializeCart(items) ? previous : { items })
+    }
+    window.addEventListener('storage', syncFromOtherTab)
+    return () => window.removeEventListener('storage', syncFromOtherTab)
+  }, [])
 
   const addItem = useCallback<CartContextValue['addItem']>((dishId, presentationId) => {
     setCart((previous) => {

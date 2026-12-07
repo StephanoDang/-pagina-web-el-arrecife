@@ -1,0 +1,79 @@
+{
+  "fecha": "2026-12-06T16:37:26.054Z",
+  "navegador": "Google Chrome (Playwright, channel chrome), 375 × 812 táctil",
+  "base": "http://localhost:5199",
+  "correctas": 13,
+  "total": 13,
+  "checks": [
+    {
+      "caso": "Carta sin conexión: aviso con «Reintentar» y carta de referencia visible",
+      "ok": true,
+      "detalle": "No se pudo actualizar la carta. Se muestran los últimos precios cargados; el restaurante confirma los importes al recibir el pedido.Reintentar"
+    },
+    {
+      "caso": "Carrito conservado al recargar la carta",
+      "ok": true,
+      "detalle": "3 → 3"
+    },
+    {
+      "caso": "Panel del carrito con las mismas líneas tras recargar",
+      "ok": true
+    },
+    {
+      "caso": "Segunda pestaña abre con el mismo carrito",
+      "ok": true
+    },
+    {
+      "caso": "Cambio en una pestaña se refleja en la otra sin recargar",
+      "ok": true,
+      "detalle": "pestaña 2: 4"
+    },
+    {
+      "caso": "Producto añadido sin conexión se conserva al volver y recargar",
+      "ok": true,
+      "detalle": "5"
+    },
+    {
+      "caso": "Pedido con red caída: error reintentable, sin «Pedido recibido»",
+      "ok": true,
+      "detalle": "No hay conexión con el servicio. Comprueba tu conexión e inténtalo de nuevo. El pedido no está confirmado. Puedes reintentar: si ya llegó, no se duplicará."
+    },
+    {
+      "caso": "Tras recargar: resumen y datos de contacto recuperados",
+      "ok": true,
+      "detalle": "Borrador recuperado de este navegador. El pedido todavía no se ha enviado."
+    },
+    {
+      "caso": "El reintento usa el mismo identificador de envío (no duplica)",
+      "ok": true,
+      "detalle": "{\"savedAt\":\"2026-12-06T16:37:20.286Z\",\"requestId\":\"35b4618f-c31f-423e-b540-684453b72682\"}"
+    },
+    {
+      "caso": "Reserva con red caída: error reintentable y solicitud guardada",
+      "ok": true,
+      "detalle": "No hay conexión con el servicio. Comprueba tu conexión e inténtalo de nuevo. La reserva no está confirmada. Puedes reintentar: si ya llegó, no se duplicará."
+    },
+    {
+      "caso": "Tras recargar: formulario de reserva relleno y aviso de solicitud sin confirmar",
+      "ok": true,
+      "detalle": "Cliente de Prueba QA | +51 900 000 000 | 2026-12-07 | 13:00 | 4"
+    },
+    {
+      "caso": "Reintento tras recargar con el mismo request_id",
+      "ok": true,
+      "detalle": "db47a8b6-97ee-4ad2-a87c-610b5f6c77b9"
+    },
+    {
+      "caso": "Carrito o reserva dañados en el navegador no rompen la web",
+      "ok": true,
+      "detalle": "errores de página: 0"
+    }
+  ],
+  "peticionesSupabaseBloqueadas": 20,
+  "rutasBloqueadas": [
+    "/rest/v1/dishes",
+    "/rest/v1/rpc/create_order",
+    "/rest/v1/rpc/create_reservation"
+  ],
+  "erroresDePagina": []
+}
