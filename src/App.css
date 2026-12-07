@@ -497,3 +497,45 @@
     transform: none;
   }
 }
+
+/* ---------- Carga de páginas descargadas aparte ---------- */
+
+.page-loading {
+  flex: 1;
+  /* Ocupa la pantalla para que el pie no aparezca y luego salte al llegar la página (CLS). */
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  margin: 0;
+  padding: 72px 24px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.page-loading p {
+  max-width: 47ch;
+  margin: 0;
+}
+
+.page-loading .site-primary-link {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Con buena conexión la página llega antes: el aviso solo aparece si tarda. */
+.page-loading[role='status'] {
+  animation: page-loading-appear 0.2s ease-out 0.4s both;
+}
+
+@keyframes page-loading-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* El aviso de error no reemplaza a una página que esté llegando: basta con el alto habitual. */
+.page-loading[role='alert'] {
+  min-height: 55svh;
+}

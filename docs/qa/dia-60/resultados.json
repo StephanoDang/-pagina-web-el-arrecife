@@ -1,0 +1,554 @@
+{
+  "red": {
+    "kbps": 1600,
+    "rttMs": 150
+  },
+  "dispositivos": {
+    "movil": {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "deviceScaleFactor": 2,
+      "isMobile": true,
+      "hasTouch": true
+    },
+    "escritorio": {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "deviceScaleFactor": 1
+    }
+  },
+  "resultados": [
+    {
+      "version": "antes",
+      "dispositivo": "movil",
+      "caso": "portada",
+      "cargaMs": 1522,
+      "alCargar": {
+        "html": {
+          "peticiones": 1,
+          "kB": 0
+        },
+        "js": {
+          "peticiones": 1,
+          "kB": 181
+        },
+        "css": {
+          "peticiones": 1,
+          "kB": 11
+        },
+        "imagen": {
+          "peticiones": 0,
+          "kB": 0
+        }
+      },
+      "trasEsperar6s": {
+        "html": {
+          "peticiones": 1,
+          "kB": 0
+        },
+        "js": {
+          "peticiones": 1,
+          "kB": 181
+        },
+        "css": {
+          "peticiones": 1,
+          "kB": 11
+        },
+        "imagen": {
+          "peticiones": 0,
+          "kB": 0
+        }
+      },
+      "lcpMs": 1628,
+      "erroresDePagina": [],
+      "medianas": {
+        "cargaMs": 1480,
+        "lcpMs": 1456
+      }
+    },
+    {
+      "version": "despues",
+      "dispositivo": "movil",
+      "caso": "portada",
+      "cargaMs": 1307,
+      "alCargar": {
+        "html": {
+          "peticiones": 1,
+          "kB": 0
+        },
+        "js": {
+          "peticiones": 1,
+          "kB": 154
+        },
+        "css": {
+          "peticiones": 1,
+          "kB": 4
+        },
+        "imagen": {
+          "peticiones": 0,
+          "kB": 0
+        }
+      },
+      "trasEsperar6s": {
+        "html": {
+          "peticiones": 1,
+          "kB": 0
+        },
+        "js": {
+          "peticiones": 5,
+          "kB": 177
+        },
+        "css": {
+          "peticiones": 4,
+          "kB": 10
+        },
+        "imagen": {
+          "peticiones": 0,
+          "kB": 0
+        }
+      },
+      "lcpMs": 1288,
+      "erroresDePagina": [],
+      "medianas": {
+        "cargaMs": 1299,
+        "lcpMs": 1284
+      }
+    },
+    {
+      "version": "antes",
+      "dispositivo": "movil",
+      "caso": "carta",
+      "primerPlatoVisibleMs": 1624,
+      "cronologia": [
+        "93–251 ms /carta (0 kB)",
+        "264–1407 ms /assets/index-bhZveexR.css (11 kB)",
+        "264–1407 ms /assets/index-D3IClodY.js (181 kB)"
+      ],
+      "cargaMs": 1625,
+      "lcpMs": 1548,
+      "sinDesplazar": {
+        "html": {
+          "peticiones": 1,
+          "kB": 0
+        },
+        "js": {
+          "peticiones": 1,
+          "kB": 181
+        },
+        "css": {
+          "peticiones": 1,
+          "kB": 11
+        },
+        "imagen": {
+          "peticiones": 0,
+          "kB": 0
+        }
+      },
+      "fotosPedidasSinDesplazar": {
+        "fotos": 4,
+        "kB": 3082
+      },
+      "trasRecorrer": {
+        "html": {
+          "peticiones": 1,
+          "kB": 0
+        },
+        "js": {
+          "peticiones": 1,
+          "kB": 181
+        },
+        "css": {
+          "peticiones": 1,
+          "kB": 11
+        },
+        "imagen": {
+          "peticiones": 0,
+          "kB": 0
+        }
+      },
+      "fotosPedidasAlRecorrer": {
+        "fotos": 173,
+        "kB": 133293
+      },
+      "anchosPedidos": {
+        "2400": 173
+      },
+      "cls": 0,
+      "desplazamientos": [],
+      "fotosEnPagina": 182,
+      "fotosCargadas": 0,
+      "anchoDescargadoSobreNecesario": null,
+      "erroresDePagina": [],
+      "medianas": {
+        "cargaMs": 1625,
+        "lcpMs": 1548,
+        "primerPlatoVisibleMs": 1624,
+        "cls": 0
+      }
+    },
+    {
+      "version": "despues",
+      "dispositivo": "movil",
+      "caso": "carta",
+      "primerPlatoVisibleMs": 1652,
+      "cronologia": [
+        "101–269 ms /carta (0 kB)",
+        "283–1250 ms /assets/index-ChOh5bRe.css (4 kB)",
+        "283–1250 ms /assets/index-CJk7-3nG.js (154 kB)",
+        "1307–1498 ms /assets/MenuPage-RAhzDzl8.js (4 kB)",
+        "1308–1498 ms /assets/MenuPage-BWCdzVMc.css (4 kB)"
+      ],
+      "cargaMs": 1652,
+      "lcpMs": 2824,
+      "sinDesplazar": {
+        "html": {
+          "peticiones": 1,
+          "kB": 0
+        },
+        "js": {
+          "peticiones": 5,
+          "kB": 177
+        },
+        "css": {
+          "peticiones": 4,
+          "kB": 10
+        },
+        "imagen": {
+          "peticiones": 4,
+          "kB": 185
+        }
+      },
+      "fotosPedidasSinDesplazar": {
+        "fotos": 4,
+        "kB": 185
+      },
+      "trasRecorrer": {
+        "html": {
+          "peticiones": 1,
+          "kB": 0
+        },
+        "js": {
+          "peticiones": 5,
+          "kB": 177
+        },
+        "css": {
+          "peticiones": 4,
+          "kB": 10
+        },
+        "imagen": {
+          "peticiones": 4,
+          "kB": 185
+        }
+      },
+      "fotosPedidasAlRecorrer": {
+        "fotos": 173,
+        "kB": 7998
+      },
+      "anchosPedidos": {
+        "960": 173
+      },
+      "cls": 0,
+      "desplazamientos": [],
+      "fotosEnPagina": 182,
+      "fotosCargadas": 4,
+      "anchoDescargadoSobreNecesario": 1.41,
+      "erroresDePagina": [],
+      "medianas": {
+        "cargaMs": 1652,
+        "lcpMs": 2784,
+        "primerPlatoVisibleMs": 1652,
+        "cls": 0
+      }
+    },
+    {
+      "version": "antes",
+      "dispositivo": "movil",
+      "caso": "navegacion",
+      "portadaACartaMs": 148,
+      "peticionesAlNavegar": [],
+      "erroresDePagina": [],
+      "medianas": {
+        "portadaACartaMs": 146
+      }
+    },
+    {
+      "version": "despues",
+      "dispositivo": "movil",
+      "caso": "navegacion",
+      "portadaACartaMs": 162,
+      "peticionesAlNavegar": [],
+      "erroresDePagina": [],
+      "medianas": {
+        "portadaACartaMs": 159
+      }
+    },
+    {
+      "version": "antes",
+      "dispositivo": "escritorio",
+      "caso": "portada",
+      "cargaMs": 1475,
+      "alCargar": {
+        "html": {
+          "peticiones": 1,
+          "kB": 0
+        },
+        "js": {
+          "peticiones": 1,
+          "kB": 181
+        },
+        "css": {
+          "peticiones": 1,
+          "kB": 11
+        },
+        "imagen": {
+          "peticiones": 0,
+          "kB": 0
+        }
+      },
+      "trasEsperar6s": {
+        "html": {
+          "peticiones": 1,
+          "kB": 0
+        },
+        "js": {
+          "peticiones": 1,
+          "kB": 181
+        },
+        "css": {
+          "peticiones": 1,
+          "kB": 11
+        },
+        "imagen": {
+          "peticiones": 0,
+          "kB": 0
+        }
+      },
+      "lcpMs": 1448,
+      "erroresDePagina": [],
+      "medianas": {
+        "cargaMs": 1469,
+        "lcpMs": 1444
+      }
+    },
+    {
+      "version": "despues",
+      "dispositivo": "escritorio",
+      "caso": "portada",
+      "cargaMs": 1295,
+      "alCargar": {
+        "html": {
+          "peticiones": 1,
+          "kB": 0
+        },
+        "js": {
+          "peticiones": 1,
+          "kB": 154
+        },
+        "css": {
+          "peticiones": 1,
+          "kB": 4
+        },
+        "imagen": {
+          "peticiones": 0,
+          "kB": 0
+        }
+      },
+      "trasEsperar6s": {
+        "html": {
+          "peticiones": 1,
+          "kB": 0
+        },
+        "js": {
+          "peticiones": 5,
+          "kB": 177
+        },
+        "css": {
+          "peticiones": 4,
+          "kB": 10
+        },
+        "imagen": {
+          "peticiones": 0,
+          "kB": 0
+        }
+      },
+      "lcpMs": 1272,
+      "erroresDePagina": [],
+      "medianas": {
+        "cargaMs": 1285,
+        "lcpMs": 1272
+      }
+    },
+    {
+      "version": "antes",
+      "dispositivo": "escritorio",
+      "caso": "carta",
+      "primerPlatoVisibleMs": 1618,
+      "cronologia": [
+        "94–254 ms /carta (0 kB)",
+        "269–1404 ms /assets/index-bhZveexR.css (11 kB)",
+        "269–1405 ms /assets/index-D3IClodY.js (181 kB)"
+      ],
+      "cargaMs": 1618,
+      "lcpMs": 1520,
+      "sinDesplazar": {
+        "html": {
+          "peticiones": 1,
+          "kB": 0
+        },
+        "js": {
+          "peticiones": 1,
+          "kB": 181
+        },
+        "css": {
+          "peticiones": 1,
+          "kB": 11
+        },
+        "imagen": {
+          "peticiones": 0,
+          "kB": 0
+        }
+      },
+      "fotosPedidasSinDesplazar": {
+        "fotos": 6,
+        "kB": 4623
+      },
+      "trasRecorrer": {
+        "html": {
+          "peticiones": 1,
+          "kB": 0
+        },
+        "js": {
+          "peticiones": 1,
+          "kB": 181
+        },
+        "css": {
+          "peticiones": 1,
+          "kB": 11
+        },
+        "imagen": {
+          "peticiones": 0,
+          "kB": 0
+        }
+      },
+      "fotosPedidasAlRecorrer": {
+        "fotos": 173,
+        "kB": 133293
+      },
+      "anchosPedidos": {
+        "2400": 173
+      },
+      "cls": 0,
+      "desplazamientos": [],
+      "fotosEnPagina": 182,
+      "fotosCargadas": 0,
+      "anchoDescargadoSobreNecesario": null,
+      "erroresDePagina": [],
+      "medianas": {
+        "cargaMs": 1644,
+        "lcpMs": 1536,
+        "primerPlatoVisibleMs": 1644,
+        "cls": 0
+      }
+    },
+    {
+      "version": "despues",
+      "dispositivo": "escritorio",
+      "caso": "carta",
+      "primerPlatoVisibleMs": 1669,
+      "cronologia": [
+        "108–274 ms /carta (0 kB)",
+        "287–1260 ms /assets/index-ChOh5bRe.css (4 kB)",
+        "286–1260 ms /assets/index-CJk7-3nG.js (154 kB)",
+        "1316–1509 ms /assets/MenuPage-RAhzDzl8.js (4 kB)",
+        "1316–1509 ms /assets/MenuPage-BWCdzVMc.css (4 kB)"
+      ],
+      "cargaMs": 1669,
+      "lcpMs": 2344,
+      "sinDesplazar": {
+        "html": {
+          "peticiones": 1,
+          "kB": 0
+        },
+        "js": {
+          "peticiones": 5,
+          "kB": 177
+        },
+        "css": {
+          "peticiones": 4,
+          "kB": 10
+        },
+        "imagen": {
+          "peticiones": 6,
+          "kB": 90
+        }
+      },
+      "fotosPedidasSinDesplazar": {
+        "fotos": 6,
+        "kB": 90
+      },
+      "trasRecorrer": {
+        "html": {
+          "peticiones": 1,
+          "kB": 0
+        },
+        "js": {
+          "peticiones": 5,
+          "kB": 177
+        },
+        "css": {
+          "peticiones": 4,
+          "kB": 10
+        },
+        "imagen": {
+          "peticiones": 6,
+          "kB": 90
+        }
+      },
+      "fotosPedidasAlRecorrer": {
+        "fotos": 173,
+        "kB": 2604
+      },
+      "anchosPedidos": {
+        "480": 173
+      },
+      "cls": 0,
+      "desplazamientos": [],
+      "fotosEnPagina": 182,
+      "fotosCargadas": 6,
+      "anchoDescargadoSobreNecesario": 1.02,
+      "erroresDePagina": [],
+      "medianas": {
+        "cargaMs": 1652,
+        "lcpMs": 2308,
+        "primerPlatoVisibleMs": 1652,
+        "cls": 0
+      }
+    },
+    {
+      "version": "antes",
+      "dispositivo": "escritorio",
+      "caso": "navegacion",
+      "portadaACartaMs": 147,
+      "peticionesAlNavegar": [],
+      "erroresDePagina": [],
+      "medianas": {
+        "portadaACartaMs": 147
+      }
+    },
+    {
+      "version": "despues",
+      "dispositivo": "escritorio",
+      "caso": "navegacion",
+      "portadaACartaMs": 172,
+      "peticionesAlNavegar": [],
+      "erroresDePagina": [],
+      "medianas": {
+        "portadaACartaMs": 167
+      }
+    }
+  ]
+}

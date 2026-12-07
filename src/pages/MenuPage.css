@@ -535,8 +535,11 @@
 .dish-image {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  /* Reserva el espacio con un tono neutro mientras llega la foto. */
+  background-color: #e8ebf0;
 }
 
 .dish-content {
