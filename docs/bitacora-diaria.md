@@ -880,7 +880,7 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 - [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
 - **Resultado y pruebas:** Se resolvió el hallazgo del día 57: ya se pueden añadir productos desde la carta. Cada presentación disponible tiene «Añadir» (solo «+» a ≤ 374 px) y la tarjeta muestra «N en tu carrito». El panel del carrito tiene −/+ de 44 px («−» desactivado en 1), «Eliminar» con el foco gestionado y «Continuar con el pedido». También se corrigió lo anotado el día 57: la línea decorativa del encabezado se oculta hasta 900 px, el texto del buscador cabe a 320 px («Plato, bebida o ingrediente») y «CEBICHES TRADICIONALES» ya no se parte a mitad de palabra. Los textos de 10–11 px pasan a 12 px. Script `docs/qa/dia-58/revisar-ui.mjs` (Playwright + Chrome) en 7 tamaños: 35/35 correctas y el flujo añadir → +/− → eliminar funciona en todos. En la primera pasada, 21 comprobaciones fallaban por los textos pequeños. `npm test` 153, lint y build correctos. [Informe y capturas](qa/dia-58/resultado.md).
-- **Commits / evidencia:** `src/components/DishCard.tsx`, `CartDrawer.tsx/.css`, `MenuIcon.tsx`, `src/pages/MenuPage.tsx/.css`, `docs/qa/dia-58/`. Cambios sin commit (sesión del 06/12 con Claude Code).
+- **Commits / evidencia:** `src/components/DishCard.tsx`, `CartDrawer.tsx/.css`, `MenuIcon.tsx`, `src/pages/MenuPage.tsx/.css`, `docs/qa/dia-58/`. Commit `cc9e819` (sesión del 06/12 con Claude Code).
 - **Pendientes y siguiente paso:** Prueba en teléfono físico. Si molesta, compactar el pie del carrito a 320 × 568 (hoy solo se ven 1–2 líneas a la vez).
 
 ### Día 59 — Sábado 05/12/2026 — QA
@@ -893,21 +893,21 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 - [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
 - **Resultado y pruebas:** (1) El carrito solo se recuperaba del borrador del pedido, así que lo añadido desde la carta se perdía al recargar. Ahora se guarda en LocalStorage (`src/data/cartStorage.ts`): se descartan solo las líneas inválidas, funciona aunque el almacenamiento esté bloqueado y se sincroniza entre pestañas. (2) En modo conectado, una reserva cuyo envío fallaba se perdía al recargar, y el reintento usaba un `request_id` nuevo, con riesgo de duplicarla. Ahora se guarda antes de enviar (`src/data/reservationPending.ts`): al recargar se rellena el formulario, se avisa de que no está confirmada y se reintenta con el mismo `request_id`; se borra al confirmarse la recepción. Los pedidos ya se recuperaban bien. 12 pruebas unitarias nuevas (153 en total). Script `docs/qa/dia-59/revisar-persistencia.mjs` con todas las peticiones a Supabase cortadas (no se envió nada real): 13/13. Cubre el carrito tras recargar, sin conexión y en dos pestañas, el pedido y la reserva con la red caída y tras recargar, y datos locales dañados. Lint y build correctos. [Informe y capturas](qa/dia-59/resultado.md).
-- **Commits / evidencia:** `src/data/cartStorage.ts`, `src/context/CartProvider.tsx`, `src/data/reservationPending.ts`, `src/pages/ReservationPage.tsx`, `tests/cart-storage.test.mjs`, `tests/reservation-pending.test.mjs`, `docs/qa/dia-59/`. Cambios sin commit (sesión del 06/12 con Claude Code).
+- **Commits / evidencia:** `src/data/cartStorage.ts`, `src/context/CartProvider.tsx`, `src/data/reservationPending.ts`, `src/pages/ReservationPage.tsx`, `tests/cart-storage.test.mjs`, `tests/reservation-pending.test.mjs`, `docs/qa/dia-59/`. Commit `cc9e819` (sesión del 06/12 con Claude Code).
 - **Pendientes y siguiente paso:** Con Supabase real, comprobar que el reintento devuelve el mismo pedido o reserva (`duplicate: true`). Añadir a la decisión de privacidad que la reserva pendiente guarda nombre y teléfono en el navegador hasta confirmarse. Siguiente: día 60 (optimización de imágenes y lazy loading).
 
 ### Día 60 — Lunes 07/12/2026 — QA
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 54 (Lunes 30/11/2026), conservados en su orden original.
-- **Estado:** Pendiente.
+- **Estado:** Completado con fotos y red simuladas; falta repetirlo con fotos reales.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 270/320 h.
-- [ ] Optimización de carga de imágenes (simuladas) y lazy loading.
-- [ ] Comparar carga antes y después de optimizar las imágenes.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- [x] Optimización de carga de imágenes (simuladas) y lazy loading. *(Fotos adaptables de Cloudinary con `srcset`/`sizes`, espacio reservado y páginas descargadas aparte.)*
+- [x] Comparar carga antes y después de optimizar las imágenes. *(Al recorrer la carta: 133 MB → 8 MB de fotos en móvil y → 2,6 MB en escritorio.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** Como aún no hay fotos, se simularon: los 173 platos con una URL de Cloudinary ficticia, a la que el script de QA responde como Cloudinary (original JPEG de 2400 px, ≈ 770 kB, o una WebP del ancho pedido). (1) `src/data/imageSources.ts`: para fotos de Cloudinary, la tarjeta ofrece versiones de 320 a 1280 px con `f_auto,q_auto,c_limit`, y `sizes` según el diseño. Además, `width`/`height`, `decoding="async"` y un fondo mientras llega. (2) La descarga inicial solo incluye la portada. La carta, el pedido, la reserva y el panel se descargan aparte, y las tres primeras se adelantan cuando el navegador queda libre. Si se entra directamente en una de ellas, se pide antes del primer render. (3) Aviso «Cargando…» y aviso recuperable si una página no se puede descargar. Medición con Playwright (`docs/qa/dia-60/medir-carga.mjs`, red de 1,6 Mbit/s, mediana de 3): portada con 181 → 154 kB de JS y 11 → 4 kB de CSS, y unos 190 ms más rápida. Abrir la carta pide 3,1 MB → 185 kB de fotos en móvil y 4,6 MB → 90 kB en escritorio; recorrerla entera, 133 MB → 8 MB y → 2,6 MB. Entrar directamente en la carta tarda lo mismo (+8 a +28 ms) y el CLS es 0. En la primera medición aparecieron dos problemas que se corrigieron antes de cerrar: CLS de 0,32, porque el pie saltaba tras «Cargando…», y 540 ms más en escritorio, por la espera mínima de React 19 tras mostrar un aviso. `revisar-fallo-de-carga.mjs`: 5/5. 5 pruebas unitarias nuevas (158 en total), lint y build correctos. [Informe](qa/dia-60/resultado.md).
+- **Commits / evidencia:** `src/data/imageSources.ts`, `src/components/DishCard.tsx`, `src/pages/lazyPages.ts`, `src/lazyPage.ts`, `src/components/PageLoader.tsx`, `src/App.tsx`, `src/main.tsx`, `tests/image-sources.test.mjs`, `docs/qa/dia-60/`. Cambios sin commit (sesión del 07/12 con Claude Code).
+- **Pendientes y siguiente paso:** Repetir con fotos reales en Cloudinary, cuando haya campo de foto en la base de datos. Cargar la primera foto del carrusel de la portada con prioridad alta cuando lleguen las fotos. Opcional: diferir el cliente de Supabase, porque la descarga inicial sigue pasando de 500 kB sin comprimir. Siguiente: día 61.
 
 ### Día 61 — Martes 08/12/2026 — QA
 

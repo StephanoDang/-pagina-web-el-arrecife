@@ -1,17 +1,14 @@
-import { Link, Route, Routes } from 'react-router'
-import { useState } from 'react'
+import { Link, Route, Routes, useLocation } from 'react-router'
+import { useEffect, useState } from 'react'
 import CartDrawer from './components/CartDrawer'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import HomePage from './pages/HomePage'
-import MenuPage from './pages/MenuPage'
-import OrderPage from './pages/OrderPage'
-import ReservationPage from './pages/ReservationPage'
 import MenuIcon from './components/MenuIcon'
-import AdminLayout from './pages/admin/AdminLayout'
-import AdminSection from './pages/admin/AdminSection'
-import AdminLoginPage from './pages/admin/AdminLoginPage'
+import PageLoader from './components/PageLoader'
 import RequireAdmin from './pages/admin/RequireAdmin'
+import { preloadWhenIdle } from './lazyPage'
+import { AdminLayout, AdminLoginPage, AdminSection, MenuPage, OrderPage, publicPages, ReservationPage } from './pages/lazyPages'
 import './App.css'
 
 const mainContentId = 'contenido'
@@ -29,37 +26,45 @@ function PlaceholderPage({ title, description }: { title: string; description?: 
 }
 
 function App() {
+  const { pathname } = useLocation()
   return (
-    <Routes>
-      <Route path="/admin/login" element={<AdminLoginPage />} />
-      <Route element={<RequireAdmin />}>
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminSection section="inicio" />} />
-          <Route path="pedidos" element={<AdminSection section="pedidos" />} />
-          <Route path="reservas" element={<AdminSection section="reservas" />} />
-          <Route path="carta" element={<AdminSection section="carta" />} />
-          <Route path="*" element={<AdminSection section="no-encontrado" />} />
+    <PageLoader resetKey={pathname}>
+      <Routes>
+        <Route path="/admin/login" element={<AdminLoginPage />} />
+        <Route element={<RequireAdmin />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminSection section="inicio" />} />
+            <Route path="pedidos" element={<AdminSection section="pedidos" />} />
+            <Route path="reservas" element={<AdminSection section="reservas" />} />
+            <Route path="carta" element={<AdminSection section="carta" />} />
+            <Route path="*" element={<AdminSection section="no-encontrado" />} />
+          </Route>
         </Route>
-      </Route>
-      <Route path="*" element={<PublicSite />} />
-    </Routes>
+        <Route path="*" element={<PublicSite />} />
+      </Routes>
+    </PageLoader>
   )
 }
 
 function PublicSite() {
   const [cartOpen, setCartOpen] = useState(false)
+  const { pathname } = useLocation()
+  // El público no visita el panel: solo se adelantan sus propias páginas.
+  useEffect(() => preloadWhenIdle(publicPages), [])
   return (
     <div className="site-shell">
       <a className="skip-link" href={`#${mainContentId}`}>Ir al contenido</a>
       <Header onOpenCart={() => setCartOpen(true)} cartOpen={cartOpen} />
       <main id={mainContentId} className="site-main" tabIndex={-1}>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/carta" element={<MenuPage />} />
-          <Route path="/pedidos" element={<OrderPage />} />
-          <Route path="/reservas" element={<ReservationPage />} />
-          <Route path="*" element={<PlaceholderPage title="Página no encontrada" description="No encontramos esta página. Revisa el enlace o vuelve a explorar nuestra carta." />} />
-        </Routes>
+        <PageLoader resetKey={pathname}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/carta" element={<MenuPage />} />
+            <Route path="/pedidos" element={<OrderPage />} />
+            <Route path="/reservas" element={<ReservationPage />} />
+            <Route path="*" element={<PlaceholderPage title="Página no encontrada" description="No encontramos esta página. Revisa el enlace o vuelve a explorar nuestra carta." />} />
+          </Routes>
+        </PageLoader>
       </main>
       <Footer />
       <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />

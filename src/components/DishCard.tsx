@@ -1,5 +1,6 @@
 import type { Dish, DishPresentation } from '../types/menu'
 import { useCart } from '../hooks/useCart'
+import { dishImageRatio, dishImageSizes, responsiveImage } from '../data/imageSources'
 import MenuIcon from './MenuIcon'
 
 const priceFormat = new Intl.NumberFormat('es-PE', {
@@ -40,7 +41,8 @@ export default function DishCard({ dish, categoryId, categoryName }: { dish: Dis
   return (
     <article className="dish-card" aria-labelledby={headingId}>
       {dish.image && (
-        <img className="dish-image" src={dish.image.src} alt={dish.image.alt} loading="lazy" />
+        <img className="dish-image" {...responsiveImage(dish.image.src)} sizes={dishImageSizes} alt={dish.image.alt}
+          width={dishImageRatio.width * 40} height={dishImageRatio.height * 40} loading="lazy" decoding="async" />
       )}
       <div className="dish-content">
         <p className="visually-hidden">{categoryName}</p>

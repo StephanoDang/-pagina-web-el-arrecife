@@ -1,6 +1,6 @@
 # Pendientes por hacer — El Arrecife
 
-Lista consolidada de asuntos que siguen abiertos en la bitácora al **06/12/2026**, preparada como traspaso de trabajo a Claude Code. Incluye pendientes vigentes de días ya transcurridos, tareas técnicas que aún se pueden resolver en el repositorio y decisiones/materiales que dependen de ti o del restaurante. Los objetivos con fecha futura siguen en el [calendario de la bitácora](bitacora-diaria.md).
+Lista consolidada de asuntos que siguen abiertos en la bitácora al **07/12/2026**, preparada como traspaso de trabajo a Claude Code. Incluye pendientes vigentes de días ya transcurridos, tareas técnicas que aún se pueden resolver en el repositorio y decisiones/materiales que dependen de ti o del restaurante. Los objetivos con fecha futura siguen en el [calendario de la bitácora](bitacora-diaria.md).
 
 ## Decisión del 23/11: backend propio
 
@@ -119,6 +119,9 @@ El código ya usa Supabase cuando hay credenciales y conserva el modo local sin 
 - [x] Encabezado de la carta en horizontal (500–900 px): la línea decorativa cruza el texto. *(06/12: oculta hasta 900 px.)*
 - [x] **Carrito perdido al recargar (06/12, día 59):** se guarda en LocalStorage y se sincroniza entre pestañas. Reserva conectada con red caída: ahora se recupera al recargar y se reintenta con el mismo `request_id`.
 - [ ] Con Supabase real: comprobar que reintentar un pedido o una reserva que sí llegó devuelve `duplicate: true` y no crea otra fila.
+- [x] **Imágenes y carga diferida (07/12, día 60):** fotos adaptables de Cloudinary (`srcset`/`sizes`, `f_auto,q_auto`) y páginas descargadas aparte. Medido con fotos simuladas en `docs/qa/dia-60/`.
+- [ ] Fotos reales de platos: añadir el campo de foto a `dishes` (hoy no existe) junto con la subida a Cloudinary, y repetir `docs/qa/dia-60/medir-carga.mjs` con ellas. En la portada, la primera foto del carrusel con `fetchpriority="high"` y el resto con `loading="lazy"`.
+- [ ] Opcional: diferir el cliente de Supabase para que la descarga inicial baje de 500 kB (hoy 542 kB sin comprimir, 159 kB con gzip).
 - [ ] Pie del panel del carrito a 320 × 568: solo deja ver 1–2 líneas; compactarlo si molesta en un teléfono real.
 
 - [ ] Revisar el carrito, formularios de pedido/reserva y panel administrativo en anchuras pequeñas, incluidos 320 px, teclado virtual y áreas seguras. Ya hubo pruebas en emulación, pero queda la validación en teléfono físico.
@@ -156,4 +159,5 @@ El código ya usa Supabase cuando hay credenciales y conserva el modo local sin 
 - **Días 55–56 (01–02/12):** el 01 fue visita a la empresa; los objetivos de integración se hicieron el 02 en modo local. La prueba con el servicio real queda en «Prioridad alta».
 - **Día 57 (03/12):** QA responsive de carta y checkout hecho en emulación (`docs/qa/dia-57/`); falta la prueba en teléfono físico, ya listada arriba.
 - **Días 58–59 (previstos para el 04 y el 05/12):** hechos el domingo 06/12 en emulación y con la red simulada (`docs/qa/dia-58/`, `docs/qa/dia-59/`).
-- **No se incluyen los objetivos de los días 60 en adelante:** siguen en la sección futura del calendario.
+- **Día 60 (07/12):** optimización de imágenes y lazy loading con fotos y red simuladas (`docs/qa/dia-60/`); falta repetirlo con fotos reales.
+- **No se incluyen los objetivos de los días 61 en adelante:** siguen en la sección futura del calendario.
