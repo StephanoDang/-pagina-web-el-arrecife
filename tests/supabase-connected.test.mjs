@@ -51,9 +51,19 @@ async function as(actor, fn) {
 const readMenu = () => db.query(menuQuery).then(({ rows }) => mapRemoteDishes(rows[0].rows, menuCategories))
 const limaDate = (offsetDays) => db.query(`select ((now() at time zone 'America/Lima')::date + $1::int)::text as day`, [offsetDays])
   .then(({ rows }) => rows[0].day)
-const reserve = (date, time, people, requestId = crypto.randomUUID(), name = 'Cliente Prueba') => db.query(
+// Teléfono distinto por defecto: el servidor admite una sola reserva pendiente por teléfono y fecha.
+const randomPhone = () => `9${String(Math.floor(Math.random() * 1e8)).padStart(8, '0')}`
+const reserve = (date, time, people, requestId = crypto.randomUUID(), name = 'Cliente Prueba', phone = randomPhone()) => db.query(
   'select public.create_reservation($1, $2, $3, $4::date, $5::time, $6) as result',
-  [requestId, name, '+51 900 000 000', date, time, people]).then(({ rows }) => rows[0].result)
+  [requestId, name, phone, date, time, people]).then(({ rows }) => rows[0].result)
+const withClientIp = async (ip, fn) => {
+  await db.query("select set_config('request.headers', $1, false)", [JSON.stringify(ip ? { 'x-forwarded-for': `${ip}, 10.0.0.1` } : {})])
+  try {
+    return await fn()
+  } finally {
+    await db.query("select set_config('request.headers', '', false)")
+  }
+}
 const saveDish = (code, create, name, category, price, description = '') => db.query(
   'select public.admin_save_dish($1, $2, $3, $4, $5, $6) as result', [code, create, name, description, category, price])
 
@@ -207,6 +217,38 @@ describe('reservas conectadas (día 51)', () => {
     await as(admin, () => db.query("update public.reservations set status = 'cancelled' where id = $1", [rows[0].id]))
     await as(anon, () => reserve(day, '12:30', 4)) // La cancelación libera plazas: 6 (12:00) + 4.
     await as(admin, () => db.query('update public.reservation_policy set capacity_people = null, visit_minutes = null'))
+  })
+
+  test('una sola reserva pendiente por teléfono y fecha, aunque se escriba distinto', async () => {
+    const date = await limaDate(5)
+    await as(anon, async () => {
+      await reserve(date, '12:00', 2, crypto.randomUUID(), 'Cliente', '+51 922 798 039')
+      await assert.rejects(reserve(date, '15:00', 4, crypto.randomUUID(), 'Otro nombre', '922798039'), /reservation_already_pending/)
+      await reserve(await limaDate(6), '12:00', 2, crypto.randomUUID(), 'Cliente', '922798039') // Otro día sí.
+    })
+    const { rows } = await db.query("select id from public.reservations where visit_date = $1::date and phone = '+51 922 798 039'", [date])
+    await as(admin, () => db.query("update public.reservations set status = 'cancelled' where id = $1", [rows[0].id]))
+    await as(anon, () => reserve(date, '15:00', 4, crypto.randomUUID(), 'Cliente', '922798039')) // Cancelada: ya no bloquea.
+  })
+
+  test('como máximo 5 reservas por IP en 24 h; la IP se guarda cifrada y se borra a las 48 h', async () => {
+    const date = await limaDate(7)
+    const ids = await withClientIp('203.0.113.7', () => as(anon, async () => {
+      const created = []
+      for (let index = 0; index < 5; index += 1) created.push((await reserve(date, '12:00', 2)).reservation_id)
+      await assert.rejects(reserve(date, '12:00', 2), /too_many_reservations/)
+      return created
+    }))
+    await withClientIp('203.0.113.8', () => as(anon, () => reserve(date, '12:00', 2))) // Otra IP sí.
+    await withClientIp(null, () => as(anon, () => reserve(date, '12:00', 2))) // Sin cabecera no se limita.
+    const { rows } = await db.query('select client_ip_hash from public.reservations where id = any($1::uuid[])', [ids])
+    assert.ok(rows.every((row) => /^[0-9a-f]{64}$/.test(row.client_ip_hash) && !row.client_ip_hash.includes('203')))
+    await as(anon, () => assert.rejects(db.query('select * from private.app_secrets'), /permission denied/))
+    // Pasadas 48 h el hash se borra y la IP vuelve a poder reservar.
+    await db.query("update public.reservations set created_at = now() - interval '49 hours' where id = any($1::uuid[])", [ids])
+    await withClientIp('203.0.113.7', () => as(anon, () => reserve(date, '12:00', 2)))
+    const purged = await db.query('select count(*)::int as total from public.reservations where id = any($1::uuid[]) and client_ip_hash is not null', [ids])
+    assert.equal(purged.rows[0].total, 0)
   })
 
   test('la política de reservas solo la ve y cambia el administrador', async () => {

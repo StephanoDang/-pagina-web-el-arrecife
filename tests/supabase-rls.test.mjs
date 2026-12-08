@@ -228,7 +228,8 @@ describe('RLS de reservas', () => {
     .then(({ rows }) => rows[0].day)
   const createReservation = (visitDate, time = '12:00', people = 4) => db.query(
     'select public.create_reservation($1, $2, $3, $4::date, $5::time, $6) as result',
-    [crypto.randomUUID(), 'Cliente Prueba', '900000000', visitDate, time, people]).then(({ rows }) => rows[0].result)
+    // Teléfono distinto en cada reserva: solo se admite una pendiente por teléfono y fecha.
+    [crypto.randomUUID(), 'Cliente Prueba', `9${String(Math.floor(Math.random() * 1e8)).padStart(8, '0')}`, visitDate, time, people]).then(({ rows }) => rows[0].result)
 
   test('el visitante no inserta ni lee reservas directamente; solo solicita por create_reservation', async () => {
     const tomorrow = await limaDate(1)

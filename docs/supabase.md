@@ -59,6 +59,14 @@ Usar un proyecto sin datos reales de clientes.
    - reservas solo mediante `public.create_reservation(request_id, name, phone, date, time, people)`: valida nombre, teléfono, personas, fecha (hoy en Lima hasta 365 días) y horario; ignora reintentos con el mismo `request_id`; serializa las solicitudes de un mismo día con un *advisory lock* y, si hay capacidad configurada, rechaza con `capacity_exceeded` la suma de personas de visitas que se solapan (cálculo conservador). Se retira la inserción pública directa;
    - `public.reservation_policy` (una fila, solo administradores): `opens_at`, `closes_at`, `max_people` y, vacíos por ahora, `capacity_people` y `visit_minutes`.
 
+## Límites contra reservas repetidas (07/12/2026)
+
+4. `202612070001_reservation_abuse_limits.sql` (redefine `public.create_reservation`):
+   - **Teléfono:** una sola reserva *pendiente* por teléfono y fecha de visita (se comparan los últimos 9 dígitos). Error `reservation_already_pending`. Una reserva confirmada o cancelada ya no bloquea.
+   - **IP:** como máximo 5 solicitudes por IP en 24 h (error `too_many_reservations`). Límite suave porque en Perú muchas personas comparten IP (CGNAT en datos móviles, WiFi compartido). La IP se toma de `cf-connecting-ip`, `x-forwarded-for` o `x-real-ip` en `request.headers`; se guarda solo como hash SHA-256 con sal secreta (`private.app_secrets`, no expuesto por la API) en `reservations.client_ip_hash` y se borra a las 48 h. Sin cabecera de IP no se aplica.
+   - Un reintento con el mismo `request_id` no cuenta como solicitud nueva.
+   - Verificado con PGlite en `tests/supabase-connected.test.mjs`. Pendiente comprobar en el proyecto real que Supabase entrega la IP del visitante en esas cabeceras.
+
 ### Carta inicial (seed)
 
 `supabase/seed.sql` se genera desde `src/data/menu.ts` con `npm run seed:generate` (35 categorías, 173 productos, 270 presentaciones). Es idempotente y no reactiva platos desactivados, pero **restablece nombres, descripciones y precios** de la carta original: ejecutarlo solo en la carga inicial o para un restablecimiento intencional. La prueba `tests/supabase-connected.test.mjs` falla si el archivo no está al día.

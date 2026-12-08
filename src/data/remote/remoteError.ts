@@ -34,6 +34,8 @@ const businessMessages: Record<string, string> = {
   invalid_visit_date: 'Elige hoy o una fecha futura, según la hora de Perú.',
   invalid_visit_time: 'Elige una hora futura dentro del horario de atención.',
   capacity_exceeded: 'No quedan plazas para ese horario. Elige otra hora o fecha.',
+  reservation_already_pending: 'Ya tienes una solicitud de reserva pendiente para ese día con este teléfono. El restaurante se comunicará contigo para confirmarla.',
+  too_many_reservations: 'Se enviaron demasiadas solicitudes de reserva desde esta conexión. Inténtalo mañana o llama al restaurante.',
   invalid_status_transition: 'Ese cambio de estado ya no es válido. Se actualizó la lista con el estado actual.',
   invalid_dish_name: 'Revisa el nombre del plato.',
   invalid_dish_description: 'La descripción es demasiado larga.',
