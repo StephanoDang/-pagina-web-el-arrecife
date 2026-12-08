@@ -5,6 +5,7 @@ import { useRemoteCollection } from './useRemoteCollection'
 import AdminSyncStatus from './components/AdminSyncStatus'
 import AdminTable, { type AdminTableColumn } from './components/AdminTable'
 import AdminButton from './components/AdminButton'
+import { formatReservationCode } from '../../data/publicCodes'
 import {
   filterAdminReservations,
   formatAdminReservationDate,
@@ -55,7 +56,7 @@ export default function AdminReservationManagementPage({ initialReservations = i
       if (!result.ok && result.error.kind === 'conflict') await fetchNow()
     }
     return [
-    { key: 'id', header: 'Código', render: (reservation) => <strong>{reservation.id}</strong> },
+    { key: 'id', header: 'Código', render: (reservation) => <strong title={reservation.id}>{formatReservationCode(reservation.id)}</strong> },
     { key: 'date', header: 'Fecha de visita', render: (reservation) => formatAdminReservationDate(reservation.date) },
     { key: 'time', header: 'Hora', render: (reservation) => reservation.time },
     { key: 'customer', header: 'Cliente', render: (reservation) => reservation.customerPhone

@@ -66,3 +66,13 @@ test('calcula subtotales de líneas y rechaza cantidades o importes inválidos',
   assert.equal(calculateAdminOrderItemSubtotal({ ...line, unitPriceInCents: -1 }), null)
   assert.equal(calculateAdminOrderItemSubtotal({ ...line, quantity: Number.MAX_SAFE_INTEGER }), null)
 })
+
+test('el panel muestra el mismo código corto que recibe el cliente', async () => {
+  const { formatOrderCode, formatReservationCode } = await import('../src/data/publicCodes.ts')
+  const uuid = '438d2917-fc91-4c8e-905b-95574c94f80d'
+  assert.equal(formatAdminOrderId(uuid), 'PED-438D2917')
+  assert.equal(formatOrderCode(uuid), 'PED-438D2917')
+  assert.equal(formatReservationCode(uuid), 'RES-438D2917')
+  assert.equal(formatReservationCode('RES-7'), 'RES-7')
+  assert.equal(formatReservationCode('7'), 'RES-7')
+})

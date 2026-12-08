@@ -5,6 +5,7 @@ import { useCart } from '../hooks/useCart'
 import { createOrderDraft, loadOrderDraft, ORDER_DRAFT_KEY } from '../data/orderDraft'
 import { supabase } from '../config/supabaseClient'
 import { useMenuDishes } from '../data/menuStore'
+import { formatOrderCode } from '../data/publicCodes'
 import { getOrderRequestId, ORDER_SUBMISSION_KEY, submitOrder, type SubmittedOrder } from '../data/remote/orderRemote'
 import type { RemoteError } from '../data/remote/remoteError'
 import type { CustomerDetails, OrderDraft } from '../data/orderDraft'
@@ -98,7 +99,7 @@ export default function OrderPage() {
         <div className="order-summary" role="status">
           <p>El restaurante recibió tu pedido. Está <strong>pendiente de revisión</strong>: el personal se comunicará contigo para confirmar la entrega o el recojo.</p>
           <dl className="order-summary-details">
-            <div><dt>Código</dt><dd>PED-{sentOrder.orderId.slice(0, 8).toUpperCase()}</dd></div>
+            <div><dt>Código</dt><dd>{formatOrderCode(sentOrder.orderId)}</dd></div>
             <div><dt>Recibido</dt><dd>{dateTimeFormat.format(new Date(sentOrder.receivedAt))}</dd></div>
             <div><dt>Total de productos</dt><dd>{priceFormat.format(sentOrder.productsTotalInCents / 100)} (IGV incluido)</dd></div>
           </dl>

@@ -1,3 +1,5 @@
+import { formatOrderCode } from '../../data/publicCodes.ts'
+
 export const adminOrderStatuses = ['pending', 'preparing', 'delivered'] as const
 export type AdminOrderStatus = typeof adminOrderStatuses[number]
 
@@ -36,8 +38,9 @@ export function sortAdminOrders(orders: readonly AdminOrder[]): AdminOrder[] {
   })
 }
 
+/** Mismo código corto que ve el cliente al enviar el pedido (PED-XXXXXXXX). */
 export function formatAdminOrderId(id: string): string {
-  return id.startsWith('PED-') ? id : `PED-${id}`
+  return formatOrderCode(id)
 }
 
 export function groupAdminOrdersByStatus(orders: readonly AdminOrder[]): Record<AdminOrderStatus, AdminOrder[]> {

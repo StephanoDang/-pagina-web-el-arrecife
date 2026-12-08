@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form'
 import { createReservationDraft, loadReservationDraft, saveReservationDraft } from '../data/reservationDraft'
 import { getRestaurantClock, reservationHours, reservationPartyPolicy, validateReservationDate, validateReservationTime, validateReservationPeople } from '../data/reservationValidation'
 import { supabase } from '../config/supabaseClient'
+import { formatReservationCode } from '../data/publicCodes'
 import { submitReservation, type SubmittedReservation } from '../data/remote/reservationRemote'
 import { clearPendingReservation, loadPendingReservation, savePendingReservation } from '../data/reservationPending'
 import type { RemoteError } from '../data/remote/remoteError'
@@ -197,7 +198,7 @@ export default function ReservationPage() {
           <h2 id="reservation-sent-title">Solicitud enviada</h2>
           <p>Estado: pendiente de confirmación por el restaurante.</p>
           <dl className="reservation-summary-details">
-            <div><dt>Código</dt><dd>RES-{sent.reservationId.slice(0, 8).toUpperCase()}</dd></div>
+            <div><dt>Código</dt><dd>{formatReservationCode(sent.reservationId)}</dd></div>
             <div><dt>Fecha</dt><dd>{new Intl.DateTimeFormat('es-PE', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${sent.date}T00:00:00Z`))}</dd></div>
             <div><dt>Hora</dt><dd>{sent.time} (hora de Perú)</dd></div>
             <div><dt>Personas</dt><dd>{sent.people}</dd></div>
