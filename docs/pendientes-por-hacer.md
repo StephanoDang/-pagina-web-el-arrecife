@@ -72,13 +72,14 @@ Las cuentas de producción deben pertenecer al jefe/empresa; el desarrollador pa
 
 ### Día 46 — Entorno de datos (20/11)
 
-- [ ] Con las credenciales locales, probar la conexión real a Supabase.
-- [ ] Aplicar las tres migraciones de `supabase/migrations/` en desarrollo, en orden.
-- [ ] Ejecutar `supabase/seed.sql` (carta). Las sedes aún no se cargan: no hacen falta para pedidos/reservas actuales.
+- [x] Con las credenciales locales, probar la conexión real a Supabase. *(07/12: proyecto `el-arrecife-web`, plan Free, East US, en la organización «El Arrecife de Mamafé»; URL y clave publishable en `.env.local`.)*
+- [x] Aplicar las tres migraciones de `supabase/migrations/` en desarrollo, en orden. *(07/12: desde el SQL Editor, las tres con «Success».)*
+- [x] Ejecutar `supabase/seed.sql` (carta). Las sedes aún no se cargan: no hacen falta para pedidos/reservas actuales. *(07/12: REST con la clave pública devuelve 35 categorías, 173 platos y 270 presentaciones.)*
+- [ ] Transferir la organización de Supabase al correo del restaurante (invitarlo como Owner y salir) antes de terminar las prácticas; el nuevo dueño cambia la contraseña de la base de datos.
 
 ### Día 47 — Autenticación administrativa (21/11)
 
-- [ ] Probar el inicio de sesión de una cuenta con rol `admin`.
+- [x] Probar el inicio de sesión de una cuenta con rol `admin`. *(07/12: cuenta creada en Authentication con `app_metadata.role = "admin"`; el usuario confirma que entra a `/admin`.)*
 - [ ] Confirmar que una cuenta autenticada sin el rol administrativo es rechazada y su sesión se cierra.
 - [ ] Confirmar renovación y expiración de sesión contra el proyecto Supabase real.
 
