@@ -20,8 +20,8 @@ function Footer() {
       </a>
       <div className="footer-top">
         <div className="header-brand">
-          <Link className="wordmark" to="/" aria-label="El Arrecife, ir al inicio">
-            <span className="wordmark-name">El Arrecife</span>
+          <Link className="wordmark" to="/">
+            <span className="wordmark-name">El Arrecife</span>{' '}
             <span className="wordmark-description">de Mamafé</span>
           </Link>
           <span className="header-badge">Comas</span>

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { menuDishes } from '../src/data/menu.ts'
-import { filterAdminDishes, getPageCount, paginateItems } from '../src/pages/admin/adminDishFilters.ts'
+import { filterAdminDishes, formatPageRange, getPageCount, paginateItems } from '../src/pages/admin/adminDishFilters.ts'
 import { setAdminDishAvailability } from '../src/pages/admin/adminDishState.ts'
 
 test('combina búsqueda y filtros de categoría y disponibilidad', () => {
@@ -22,4 +22,13 @@ test('la paginación calcula páginas y recorta elementos', () => {
   assert.deepEqual(paginateItems(items, 1, 20), items.slice(0, 20))
   assert.deepEqual(paginateItems(items, 3, 20), [41, 42, 43, 44, 45])
   assert.equal(getPageCount(0, 20), 1)
+})
+
+// Día 62: la última página mostraba «161–180 de 173».
+test('el rango visible no pasa del total y ajusta la página', () => {
+  assert.equal(formatPageRange(173, 9, 20), '161–173 de 173')
+  assert.equal(formatPageRange(173, 1, 20), '1–20 de 173')
+  assert.equal(formatPageRange(40, 2, 20), '21–40 de 40')
+  assert.equal(formatPageRange(5, 4, 20), '1–5 de 5')
+  assert.equal(formatPageRange(0, 1, 20), '0 resultados')
 })

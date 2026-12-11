@@ -1,0 +1,276 @@
+{
+  "fecha": "2026-12-11T19:19:08.163Z",
+  "base": "http://localhost:5199",
+  "tareas": [
+    {
+      "viewport": "escritorio",
+      "tarea": "Iniciar sesión",
+      "completada": true,
+      "acciones": 3,
+      "nota": "Vuelve a la sección pedida antes del login (/admin/pedidos)."
+    },
+    {
+      "viewport": "escritorio",
+      "tarea": "Pedido pendiente → en preparación → entregado",
+      "completada": true,
+      "acciones": 2,
+      "nota": "Estado en el servicio: delivered. Aviso: «PED-2B3C4D5E: Entregado.». Sin confirmación ni opción de deshacer."
+    },
+    {
+      "viewport": "escritorio",
+      "tarea": "Ver el detalle de un pedido con delivery",
+      "completada": true,
+      "acciones": 2,
+      "nota": "Muestra dirección, teléfono, productos y total."
+    },
+    {
+      "viewport": "escritorio",
+      "tarea": "Filtrar historial de pedidos por estado (tabla)",
+      "completada": true,
+      "acciones": 2,
+      "nota": "2 filas entregadas (esperadas 2)."
+    },
+    {
+      "viewport": "escritorio",
+      "tarea": "Confirmar una reserva pendiente",
+      "completada": true,
+      "acciones": 1,
+      "nota": "Estado en el servicio: confirmed."
+    },
+    {
+      "viewport": "escritorio",
+      "tarea": "Cancelar una reserva pendiente",
+      "completada": true,
+      "acciones": 2,
+      "nota": "Pide confirmación: «Confirmar cancelaciónX¿Quieres cancelar la reserva de Jorge Salazar para el 12 de diciembre de 2026 a las 14:30? No se puede deshacer desde el panel. ». Estado en el servicio: cancelled."
+    },
+    {
+      "viewport": "escritorio",
+      "tarea": "Filtrar reservas pendientes",
+      "completada": true,
+      "acciones": 1,
+      "nota": "Sin pendientes: «No hay reservas que coincidan con los filtros seleccionados.»."
+    },
+    {
+      "viewport": "escritorio",
+      "tarea": "Ir a la última página de la tabla de platos",
+      "completada": true,
+      "acciones": 8,
+      "nota": "Indicador «161–173 de 173» con 13 filas visibles; 8 clics en «Siguiente»."
+    },
+    {
+      "viewport": "escritorio",
+      "tarea": "Crear plato con precio inválido y corregirlo",
+      "completada": true,
+      "acciones": 7,
+      "nota": "Error mostrado: «Ingresa un precio mayor que cero con hasta dos decimales.»; foco tras el error en «admin-dish-price». Guardado con 2550 céntimos."
+    },
+    {
+      "viewport": "escritorio",
+      "tarea": "Buscar y editar el plato creado",
+      "completada": true,
+      "acciones": 4,
+      "nota": "Tras guardar, la búsqueda «prueba QA» muestra: Cebiche de prueba QA editadoCebiches Tra"
+    },
+    {
+      "viewport": "escritorio",
+      "tarea": "Desactivar y reactivar el plato",
+      "completada": true,
+      "acciones": 3,
+      "nota": "Pide confirmación para desactivar; reactivar es directo. Aviso: «Cebiche de prueba QA editado se reactivó en la carta compartida.»."
+    },
+    {
+      "viewport": "escritorio",
+      "tarea": "Cerrar sesión",
+      "completada": true,
+      "acciones": 1,
+      "nota": ""
+    },
+    {
+      "viewport": "escritorio",
+      "tarea": "Tras cerrar sesión, /admin pide login",
+      "completada": true,
+      "acciones": 0,
+      "nota": "http://localhost:5199/admin/login"
+    },
+    {
+      "viewport": "movil",
+      "tarea": "Iniciar sesión",
+      "completada": true,
+      "acciones": 3,
+      "nota": "Vuelve a la sección pedida antes del login (/admin/pedidos)."
+    },
+    {
+      "viewport": "movil",
+      "tarea": "Pedido pendiente → en preparación → entregado",
+      "completada": true,
+      "acciones": 2,
+      "nota": "Estado en el servicio: delivered. Aviso: «PED-2B3C4D5E: Entregado.». Sin confirmación ni opción de deshacer."
+    },
+    {
+      "viewport": "movil",
+      "tarea": "Ver el detalle de un pedido con delivery",
+      "completada": true,
+      "acciones": 2,
+      "nota": "Muestra dirección, teléfono, productos y total."
+    },
+    {
+      "viewport": "movil",
+      "tarea": "Filtrar historial de pedidos por estado (tabla)",
+      "completada": true,
+      "acciones": 2,
+      "nota": "2 filas entregadas (esperadas 2)."
+    },
+    {
+      "viewport": "movil",
+      "tarea": "Confirmar una reserva pendiente",
+      "completada": true,
+      "acciones": 1,
+      "nota": "Estado en el servicio: confirmed."
+    },
+    {
+      "viewport": "movil",
+      "tarea": "Cancelar una reserva pendiente",
+      "completada": true,
+      "acciones": 2,
+      "nota": "Pide confirmación: «Confirmar cancelaciónX¿Quieres cancelar la reserva de Jorge Salazar para el 12 de diciembre de 2026 a las 14:30? No se puede deshacer desde el panel. ». Estado en el servicio: cancelled."
+    },
+    {
+      "viewport": "movil",
+      "tarea": "Filtrar reservas pendientes",
+      "completada": true,
+      "acciones": 1,
+      "nota": "Sin pendientes: «No hay reservas que coincidan con los filtros seleccionados.»."
+    },
+    {
+      "viewport": "movil",
+      "tarea": "Ir a la última página de la tabla de platos",
+      "completada": true,
+      "acciones": 8,
+      "nota": "Indicador «161–173 de 173» con 13 filas visibles; 8 clics en «Siguiente»."
+    },
+    {
+      "viewport": "movil",
+      "tarea": "Crear plato con precio inválido y corregirlo",
+      "completada": true,
+      "acciones": 7,
+      "nota": "Error mostrado: «Ingresa un precio mayor que cero con hasta dos decimales.»; foco tras el error en «admin-dish-price». Guardado con 2550 céntimos."
+    },
+    {
+      "viewport": "movil",
+      "tarea": "Buscar y editar el plato creado",
+      "completada": true,
+      "acciones": 4,
+      "nota": "Tras guardar, la búsqueda «prueba QA» muestra: Cebiche de prueba QA editadoCebiches Tra"
+    },
+    {
+      "viewport": "movil",
+      "tarea": "Desactivar y reactivar el plato",
+      "completada": true,
+      "acciones": 3,
+      "nota": "Pide confirmación para desactivar; reactivar es directo. Aviso: «Cebiche de prueba QA editado se reactivó en la carta compartida.»."
+    },
+    {
+      "viewport": "movil",
+      "tarea": "Cerrar sesión",
+      "completada": true,
+      "acciones": 1,
+      "nota": ""
+    },
+    {
+      "viewport": "movil",
+      "tarea": "Tras cerrar sesión, /admin pide login",
+      "completada": true,
+      "acciones": 0,
+      "nota": "http://localhost:5199/admin/login"
+    }
+  ],
+  "medidas": [
+    {
+      "viewport": "escritorio",
+      "estado": "pedidos (tablero)",
+      "desbordaPagina": false,
+      "tablas": [],
+      "controlesPequenos": []
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "pedidos (tabla)",
+      "desbordaPagina": false,
+      "tablas": [
+        {
+          "visible": 902,
+          "contenido": 902
+        }
+      ],
+      "controlesPequenos": []
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "reservas",
+      "desbordaPagina": false,
+      "tablas": [
+        {
+          "visible": 902,
+          "contenido": 902
+        }
+      ],
+      "controlesPequenos": []
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "carta",
+      "desbordaPagina": false,
+      "tablas": [
+        {
+          "visible": 902,
+          "contenido": 902
+        }
+      ],
+      "controlesPequenos": []
+    },
+    {
+      "viewport": "movil",
+      "estado": "pedidos (tablero)",
+      "desbordaPagina": false,
+      "tablas": [],
+      "controlesPequenos": []
+    },
+    {
+      "viewport": "movil",
+      "estado": "pedidos (tabla)",
+      "desbordaPagina": false,
+      "tablas": [
+        {
+          "visible": 356,
+          "contenido": 562
+        }
+      ],
+      "controlesPequenos": []
+    },
+    {
+      "viewport": "movil",
+      "estado": "reservas",
+      "desbordaPagina": false,
+      "tablas": [
+        {
+          "visible": 356,
+          "contenido": 693
+        }
+      ],
+      "controlesPequenos": []
+    },
+    {
+      "viewport": "movil",
+      "estado": "carta",
+      "desbordaPagina": false,
+      "tablas": [
+        {
+          "visible": 356,
+          "contenido": 566
+        }
+      ],
+      "controlesPequenos": []
+    }
+  ]
+}

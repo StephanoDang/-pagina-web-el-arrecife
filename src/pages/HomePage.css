@@ -113,28 +113,28 @@
   inset: auto 0 0;
   display: flex;
   justify-content: center;
-  gap: var(--space-1);
-  padding: var(--space-3) 0;
+  padding: var(--space-1) 0;
 }
 
+/* Botón de 44 × 44 px (WCAG 2.5.8): el punto de 14 px se dibuja con ::before. */
 .home-hero-dot {
   position: relative;
-  width: 14px;
-  height: 14px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 1px solid var(--color-white);
+  border: 0;
   background: transparent;
   cursor: pointer;
 }
 
-/* Área táctil de 44px sin cambiar el tamaño visual del punto. */
 .home-hero-dot::before {
   content: '';
   position: absolute;
-  inset: -15px;
+  inset: 15px;
+  border: 1px solid var(--color-white);
 }
 
-.home-hero-dot[aria-current='true'] {
+.home-hero-dot[aria-current='true']::before {
   background: var(--color-white);
 }
 

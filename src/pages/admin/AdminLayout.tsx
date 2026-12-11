@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
+import { supabase } from '../../config/supabaseClient'
 import { useAuth } from '../../context/AuthContext'
 import './AdminLayout.css'
 
@@ -29,11 +30,11 @@ export default function AdminLayout() {
 
   return (
     <div className="admin-shell">
-      <Link className="admin-skip-link" to="#admin-main">Saltar al contenido</Link>
+      <a className="admin-skip-link" href="#admin-main">Saltar al contenido</a>
       <aside className="admin-sidebar" aria-label="Navegación administrativa">
-        <Link className="admin-brand" to="/admin" aria-label="El Arrecife, panel administrativo">
+        <Link className="admin-brand" to="/admin">
           <span className="admin-brand-mark" aria-hidden="true">A</span>
-          <span><strong>El Arrecife</strong><small>Panel administrativo</small></span>
+          <span><strong>El Arrecife</strong>{' '}<small>Panel administrativo</small></span>
         </Link>
 
         <p className="admin-nav-label">GESTIÓN</p>
@@ -53,7 +54,7 @@ export default function AdminLayout() {
 
         <div className="admin-sidebar-bottom">
           <span className="admin-status-dot" aria-hidden="true" />
-          <span>Entorno de demostración</span>
+          <span>{supabase ? 'Conectado al servicio' : 'Entorno de demostración'}</span>
         </div>
       </aside>
 

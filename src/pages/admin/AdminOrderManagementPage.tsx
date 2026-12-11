@@ -34,7 +34,7 @@ export default function AdminOrderManagementPage({ initialOrders = receivedOrder
     { key: 'customer', header: 'Cliente', render: (order) => order.customerName },
     { key: 'delivery', header: 'Entrega', render: (order) => order.deliveryMethod === 'delivery' ? 'Delivery' : 'Recojo en tienda' },
     { key: 'total', header: 'Total', render: (order) => currencyFormat.format(order.totalInCents / 100) },
-    { key: 'detail', header: 'Detalle', render: (order) => <AdminButton onClick={() => setSelectedOrder(order)} variant="secondary">Ver detalle</AdminButton> },
+    { key: 'detail', header: 'Detalle', render: (order) => <AdminButton aria-label={`Ver detalle ${formatAdminOrderId(order.id)}`} onClick={() => setSelectedOrder(order)} variant="secondary">Ver detalle</AdminButton> },
   ], [])
 
   async function advanceOrder(order: AdminOrder) {
@@ -138,7 +138,7 @@ export default function AdminOrderManagementPage({ initialOrders = receivedOrder
                           {order.status === 'pending' ? 'Iniciar preparación' : 'Marcar entregado'}
                         </AdminButton>
                       )}
-                      <AdminButton onClick={() => setSelectedOrder(order)} variant="secondary">Ver detalle</AdminButton>
+                      <AdminButton aria-label={`Ver detalle ${formatAdminOrderId(order.id)}`} onClick={() => setSelectedOrder(order)} variant="secondary">Ver detalle</AdminButton>
                     </li>
                   ))}
                 </ul>

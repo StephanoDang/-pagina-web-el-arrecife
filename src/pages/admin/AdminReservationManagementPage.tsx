@@ -5,6 +5,7 @@ import { useRemoteCollection } from './useRemoteCollection'
 import AdminSyncStatus from './components/AdminSyncStatus'
 import AdminTable, { type AdminTableColumn } from './components/AdminTable'
 import AdminButton from './components/AdminButton'
+import AdminModal from './components/AdminModal'
 import { formatReservationCode } from '../../data/publicCodes'
 import {
   filterAdminReservations,
@@ -32,30 +33,41 @@ export default function AdminReservationManagementPage({ initialReservations = i
   const [pendingId, setPendingId] = useState<string | null>(null)
   const [actionMessage, setActionMessage] = useState('')
   const [filters, setFilters] = useState<AdminReservationFilters>({ weekday: 'all', status: 'all' })
+  // Cancelar no se puede deshacer desde el panel: se pide confirmación, como al desactivar un plato.
+  const [reservationPendingCancel, setReservationPendingCancel] = useState<AdminReservation | null>(null)
   const reservations = useMemo(
     () => sortAdminReservations(filterAdminReservations(reservationState, filters)),
     [reservationState, filters],
   )
-  const columns = useMemo<AdminTableColumn<AdminReservation>[]>(() => {
-    async function changeStatus(reservation: AdminReservation, status: 'confirmed' | 'cancelled') {
-      if (!client) {
-        setReservationState((current) => updateAdminReservationStatus(current, reservation.id, status))
-        return
-      }
-      // Conectado: solo se muestra el nuevo estado cuando el servicio lo confirma.
-      setPendingId(reservation.id)
-      setActionMessage('')
-      const result = await updateRemoteReservationStatus(client, reservation, status)
-      if (result.ok) {
-        setReservationState((current) => updateAdminReservationStatus(current, reservation.id, status))
-        setActionMessage(`Reserva de ${reservation.customerName}: ${reservationStatusLabels[status].toLowerCase()}.`)
-      } else {
-        setActionMessage(`Reserva de ${reservation.customerName}: ${result.error.message}`)
-      }
-      setPendingId(null)
-      if (!result.ok && result.error.kind === 'conflict') await fetchNow()
+
+  async function changeStatus(reservation: AdminReservation, status: 'confirmed' | 'cancelled') {
+    if (!client) {
+      setReservationState((current) => updateAdminReservationStatus(current, reservation.id, status))
+      return
     }
-    return [
+    // Conectado: solo se muestra el nuevo estado cuando el servicio lo confirma.
+    setPendingId(reservation.id)
+    setActionMessage('')
+    const result = await updateRemoteReservationStatus(client, reservation, status)
+    if (result.ok) {
+      setReservationState((current) => updateAdminReservationStatus(current, reservation.id, status))
+      setActionMessage(`Reserva de ${reservation.customerName}: ${reservationStatusLabels[status].toLowerCase()}.`)
+    } else {
+      setActionMessage(`Reserva de ${reservation.customerName}: ${result.error.message}`)
+    }
+    setPendingId(null)
+    if (!result.ok && result.error.kind === 'conflict') await fetchNow()
+  }
+
+  function confirmCancellation() {
+    if (!reservationPendingCancel) return
+    const reservation = reservationPendingCancel
+    setReservationPendingCancel(null)
+    void changeStatus(reservation, 'cancelled')
+  }
+
+  // Sin memo: las acciones usan funciones que cambian en cada render.
+  const columns: AdminTableColumn<AdminReservation>[] = [
     { key: 'id', header: 'Código', render: (reservation) => <strong title={reservation.id}>{formatReservationCode(reservation.id)}</strong> },
     { key: 'date', header: 'Fecha de visita', render: (reservation) => formatAdminReservationDate(reservation.date) },
     { key: 'time', header: 'Hora', render: (reservation) => reservation.time },
@@ -65,12 +77,11 @@ export default function AdminReservationManagementPage({ initialReservations = i
     { key: 'status', header: 'Estado', render: (reservation) => reservationStatusLabels[reservation.status] },
     { key: 'actions', header: 'Acciones', render: (reservation) => reservation.status === 'pending' ? (
       <div className="admin-reservation-actions">
-        <AdminButton disabled={pendingId === reservation.id} onClick={() => { void changeStatus(reservation, 'confirmed') }}>Confirmar</AdminButton>
-        <AdminButton disabled={pendingId === reservation.id} variant="secondary" onClick={() => { void changeStatus(reservation, 'cancelled') }}>Cancelar</AdminButton>
+        <AdminButton aria-label={`Confirmar reserva de ${reservation.customerName}`} disabled={pendingId === reservation.id} onClick={() => { void changeStatus(reservation, 'confirmed') }}>Confirmar</AdminButton>
+        <AdminButton aria-label={`Cancelar reserva de ${reservation.customerName}`} disabled={pendingId === reservation.id} variant="secondary" onClick={() => setReservationPendingCancel(reservation)}>Cancelar</AdminButton>
       </div>
     ) : <span>Sin acciones disponibles</span> },
-    ]
-  }, [pendingId, setReservationState, fetchNow])
+  ]
 
   return (
     <section className="admin-reservations-page" aria-labelledby="admin-reservations-title">
@@ -131,6 +142,24 @@ export default function AdminReservationManagementPage({ initialReservations = i
         getRowKey={(reservation) => reservation.id}
         rows={reservations}
       />
+
+      <AdminModal
+        footer={(
+          <>
+            <AdminButton onClick={() => setReservationPendingCancel(null)} variant="secondary">Volver</AdminButton>
+            <AdminButton onClick={confirmCancellation} variant="danger">Cancelar reserva</AdminButton>
+          </>
+        )}
+        onClose={() => setReservationPendingCancel(null)}
+        open={reservationPendingCancel !== null}
+        title="Confirmar cancelación"
+      >
+        <p className="admin-reservation-confirmation">
+          ¿Quieres cancelar la reserva de <strong>{reservationPendingCancel?.customerName}</strong>
+          {reservationPendingCancel && <> para el {formatAdminReservationDate(reservationPendingCancel.date)} a las {reservationPendingCancel.time}</>}?
+          No se puede deshacer desde el panel. Avisa a la persona por teléfono si es necesario.
+        </p>
+      </AdminModal>
     </section>
   )
 }

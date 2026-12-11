@@ -1,0 +1,105 @@
+{
+  "antes": {
+    "admin-login-desktop": {
+      "puntuacion": 100,
+      "fallos": []
+    },
+    "admin-login-mobile": {
+      "puntuacion": 100,
+      "fallos": []
+    },
+    "carta-desktop": {
+      "puntuacion": 100,
+      "fallos": [
+        "label-content-name-mismatch"
+      ]
+    },
+    "carta-mobile": {
+      "puntuacion": 100,
+      "fallos": [
+        "label-content-name-mismatch"
+      ]
+    },
+    "inicio-desktop": {
+      "puntuacion": 96,
+      "fallos": [
+        "label-content-name-mismatch",
+        "target-size"
+      ]
+    },
+    "inicio-mobile": {
+      "puntuacion": 96,
+      "fallos": [
+        "label-content-name-mismatch",
+        "target-size"
+      ]
+    },
+    "pedidos-desktop": {
+      "puntuacion": 100,
+      "fallos": [
+        "label-content-name-mismatch"
+      ]
+    },
+    "pedidos-mobile": {
+      "puntuacion": 100,
+      "fallos": [
+        "label-content-name-mismatch"
+      ]
+    },
+    "reservas-desktop": {
+      "puntuacion": 100,
+      "fallos": [
+        "label-content-name-mismatch"
+      ]
+    },
+    "reservas-mobile": {
+      "puntuacion": 100,
+      "fallos": [
+        "label-content-name-mismatch"
+      ]
+    }
+  },
+  "despues": {
+    "admin-login-desktop": {
+      "puntuacion": 100,
+      "fallos": []
+    },
+    "admin-login-mobile": {
+      "puntuacion": 100,
+      "fallos": []
+    },
+    "carta-desktop": {
+      "puntuacion": 100,
+      "fallos": []
+    },
+    "carta-mobile": {
+      "puntuacion": 100,
+      "fallos": []
+    },
+    "inicio-desktop": {
+      "puntuacion": 100,
+      "fallos": []
+    },
+    "inicio-mobile": {
+      "puntuacion": 100,
+      "fallos": []
+    },
+    "pedidos-desktop": {
+      "puntuacion": 100,
+      "fallos": []
+    },
+    "pedidos-mobile": {
+      "puntuacion": 100,
+      "fallos": []
+    },
+    "reservas-desktop": {
+      "puntuacion": 100,
+      "fallos": []
+    },
+    "reservas-mobile": {
+      "puntuacion": 100,
+      "fallos": []
+    }
+  },
+  "version": "13.8.0"
+}

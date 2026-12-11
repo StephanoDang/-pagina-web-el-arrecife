@@ -1,4 +1,6 @@
 .admin-orders-page { display: grid; gap: 20px; }
+/* Hijos de la rejilla sin ancho mínimo automático: la tabla se desplaza dentro de su caja en móvil. */
+.admin-orders-page > * { min-width: 0; }
 .admin-orders-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .admin-orders-heading h2 { margin: 0; color: #021b34; font: 400 clamp(28px, 3vw, 38px)/1.15 var(--font-sans); letter-spacing: var(--tracking-title); text-transform: uppercase; }
 .admin-orders-heading > div > p:last-child { max-width: 62ch; margin: 10px 0 0; color: #5e6c7e; font-size: 14px; line-height: 1.6; }
@@ -21,7 +23,7 @@
 .admin-order-filter-row { display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)) auto; align-items: end; gap: 12px; margin-bottom: 14px; padding: 14px; border: 1px solid #e6e9ee; border-radius: 0; background: #fff; }
 .admin-order-filter-row > div { display: grid; gap: 6px; }
 .admin-order-filter-row label { color: #273a64; font-size: 12px; font-weight: 600; }
-.admin-order-filter-row input, .admin-order-filter-row select { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid #d5dae2; border-radius: 0; color: #021b34; background: #fff; font: inherit; font-size: 13px; }
+.admin-order-filter-row input, .admin-order-filter-row select { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid #d5dae2; border-radius: 0; color: #021b34; background: #fff; font: inherit; font-size: 13px; }
 .admin-order-filter-row :is(input, select):focus-visible { outline: 3px solid #9fb0c4; outline-offset: 2px; }
 .admin-order-filter-row > p { margin: 0 0 11px; color: #5e6c7e; font-size: 12px; white-space: nowrap; }
 .admin-order-detail { display: grid; gap: 18px; color: #273a64; }
@@ -41,7 +43,7 @@
 
 @media (max-width: 600px) {
   .admin-orders-heading { align-items: flex-start; flex-direction: column; }
-  .admin-order-filter-row { grid-template-columns: 1fr 1fr; }
+  .admin-order-filter-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-order-filter-row > div:last-of-type { grid-column: 1 / -1; }
   .admin-order-filter-row > p { grid-column: 1 / -1; margin: 0; }
   .admin-order-customer { grid-template-columns: 1fr; }

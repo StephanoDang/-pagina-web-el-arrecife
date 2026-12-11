@@ -13,15 +13,14 @@
 .admin-dish-filters { display: grid; grid-template-columns: minmax(220px, 1.5fr) repeat(2, minmax(180px, 1fr)); gap: 14px; padding: 16px; border: 1px solid #e6e9ee; border-radius: 0; background: #fff; }
 .admin-dish-filter { display: grid; gap: 7px; }
 .admin-dish-filter label { color: #273a64; font-size: 12px; font-weight: 600; }
-.admin-dish-filter input, .admin-dish-filter select { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #d5dae2; border-radius: 0; color: #021b34; background: #fff; font: inherit; font-size: 13px; }
+.admin-dish-filter input, .admin-dish-filter select { width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid #d5dae2; border-radius: 0; color: #021b34; background: #fff; font: inherit; font-size: 13px; }
 .admin-dish-filter :is(input, select):focus-visible { outline: 3px solid #9fb0c4; outline-offset: 2px; }
 .admin-dish-pagination { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #56657a; font-size: 12px; }
 .admin-dish-pagination > div { display: flex; align-items: center; gap: 12px; }
-.admin-dish-pagination .admin-button { min-height: 36px; }
 .admin-dish-field { display: grid; gap: 7px; }
 .admin-dish-field label { color: #273a64; font-size: 13px; font-weight: 600; }
 .admin-dish-field label span[aria-hidden="true"] { color: #a3342f; }
-.admin-dish-field label span:not([aria-hidden]) { color: #747a81; font-size: 11px; font-weight: 400; }
+.admin-dish-field label span:not([aria-hidden]) { color: #5d6670; font-size: 11px; font-weight: 400; }
 .admin-dish-field input, .admin-dish-field select, .admin-dish-field textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #d5dae2; border-radius: 0; color: #021b34; background: #fff; font: inherit; font-size: 14px; }
 .admin-dish-field textarea { min-height: 88px; resize: vertical; }
 .admin-dish-field :is(input, select, textarea):focus-visible { outline: 3px solid #9fb0c4; outline-offset: 2px; }

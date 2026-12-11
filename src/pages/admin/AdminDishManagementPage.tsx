@@ -10,7 +10,7 @@ import AdminModal from './components/AdminModal'
 import AdminTable, { type AdminTableColumn } from './components/AdminTable'
 import { parseAdminDishPrice, validateAdminDishForm, type AdminDishFormErrors, type AdminDishFormValues } from './adminDishForm'
 import { setAdminDishAvailability, updateAdminDish } from './adminDishState'
-import { filterAdminDishes, getPageCount, paginateItems, type AdminDishFilters } from './adminDishFilters'
+import { filterAdminDishes, formatPageRange, getPageCount, paginateItems, type AdminDishFilters } from './adminDishFilters'
 import './AdminDishManagementPage.css'
 
 const initialForm: AdminDishFormValues = { name: '', categoryId: '', price: '', description: '' }
@@ -65,10 +65,10 @@ export default function AdminDishManagementPage() {
       header: 'Acciones',
       render: (dish) => (
         <div className="admin-dish-actions">
-          <AdminButton onClick={() => startEditing(dish)}>Editar</AdminButton>
+          <AdminButton aria-label={`Editar ${dish.name}`} onClick={() => startEditing(dish)}>Editar</AdminButton>
           {dish.available
-            ? <AdminButton onClick={() => setDishPendingDeactivation(dish)} variant="danger">Desactivar</AdminButton>
-            : <AdminButton onClick={() => restoreDish(dish)}>Reactivar</AdminButton>}
+            ? <AdminButton aria-label={`Desactivar ${dish.name}`} onClick={() => setDishPendingDeactivation(dish)} variant="danger">Desactivar</AdminButton>
+            : <AdminButton aria-label={`Reactivar ${dish.name}`} onClick={() => restoreDish(dish)}>Reactivar</AdminButton>}
         </div>
       ),
     },
@@ -137,7 +137,13 @@ export default function AdminDishManagementPage() {
     if (saving) return
     const validationErrors = validateAdminDishForm(form, menuCategories)
     setErrors(validationErrors)
-    if (Object.keys(validationErrors).length > 0) return
+    const firstInvalid = (['name', 'categoryId', 'price'] as const).find((field) => validationErrors[field])
+    if (firstInvalid) {
+      // Llevar el foco al primer campo con error para corregirlo sin buscarlo.
+      const ids = { name: 'admin-dish-name', categoryId: 'admin-dish-category', price: 'admin-dish-price' }
+      document.getElementById(ids[firstInvalid])?.focus()
+      return
+    }
 
     const priceInCents = parseAdminDishPrice(form.price)
     if (priceInCents === null) return
@@ -238,7 +244,7 @@ export default function AdminDishManagementPage() {
         emptyMessage="No hay platos que coincidan con estos filtros. Prueba con otra búsqueda o categoría."
       />
       <nav className="admin-dish-pagination" aria-label="Paginación de platos">
-        <span role="status">{filteredDishes.length === 0 ? '0 resultados' : `${(Math.min(page, pageCount) - 1) * pageSize + 1}–${Math.min(page, pageCount) * pageSize} de ${filteredDishes.length}`}</span>
+        <span role="status">{formatPageRange(filteredDishes.length, page, pageSize)}</span>
         <div>
           <AdminButton onClick={() => setPage((current) => Math.max(1, current - 1))} variant="secondary" disabled={page <= 1}>Anterior</AdminButton>
           <span aria-current="page">Página {Math.min(page, pageCount)} de {pageCount}</span>

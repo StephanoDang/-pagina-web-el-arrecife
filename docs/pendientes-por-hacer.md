@@ -61,6 +61,7 @@ Las cuentas de producción deben pertenecer al jefe/empresa; el desarrollador pa
 - [ ] Sede confirmada (23/11): solo existe la de Av. El Maestro Peruano 570, Comas 15311 (la web ya está corregida). Falta corregir `docs/menu_arrecife_mamafe.md` y `docs/datos-carta.md`, que aún mencionan «Retablo».
 - [ ] Decidir plazo de conservación de pedidos/reservas, aviso de privacidad en formularios y responsable de los datos personales (ver [respaldo y operación](respaldo-y-operacion.md)). Tener en cuenta que el navegador del cliente guarda nombre, teléfono y dirección en el borrador del pedido, y nombre y teléfono en la reserva pendiente (06/12) hasta que se confirma la recepción.
 - [ ] Confirmar qué respaldos incluye el plan de Supabase que se contrate.
+- [ ] **Panel (11/12, día 62):** preguntar si «Iniciar preparación» y «Marcar entregado» deben pedir confirmación u ofrecer «Deshacer» (hoy no se pueden revertir); si el personal gestionará desde el teléfono (convendría una vista en tarjetas para reservas y platos); si el resumen debe mostrar cifras (pedidos pendientes, reservas de hoy), y si necesitan crear platos con varias presentaciones desde el panel (hoy se crean con una sola).
 
 ### Horas reales
 
@@ -125,6 +126,9 @@ El código ya usa Supabase cuando hay credenciales y conserva el modo local sin 
 - [ ] Fotos reales de platos: añadir el campo de foto a `dishes` (hoy no existe) junto con la subida a Cloudinary, y repetir `docs/qa/dia-60/medir-carga.mjs` con ellas. En la portada, la primera foto del carrusel con `fetchpriority="high"` y el resto con `loading="lazy"`.
 - [ ] Opcional: diferir el cliente de Supabase para que la descarga inicial baje de 500 kB (hoy 542 kB sin comprimir, 159 kB con gzip).
 - [ ] Pie del panel del carrito a 320 × 568: solo deja ver 1–2 líneas; compactarlo si molesta en un teléfono real.
+- [x] **Accesibilidad (11/12, día 61):** Lighthouse 100 en las cinco páginas (portada de 96 a 100) y axe sin violaciones en 34 estados, incluido el panel. Ver `docs/qa/dia-61/`.
+- [x] **Usabilidad del panel (11/12, día 62):** 8 problemas corregidos (paginación, confirmación al cancelar reservas, desbordamiento en móvil, foco tras errores, controles de 44 px y otros). Ver `docs/qa/dia-62/`.
+- [ ] Probar el panel con el personal del restaurante en su teléfono y con el proyecto real (el día 62 fue una revisión guiada por tareas con datos simulados).
 
 - [ ] Revisar el carrito, formularios de pedido/reserva y panel administrativo en anchuras pequeñas, incluidos 320 px, teclado virtual y áreas seguras. Ya hubo pruebas en emulación, pero queda la validación en teléfono físico.
 - [ ] Verificar zoom real al 200 %, navegación completa por teclado y lector de pantalla en páginas públicas y administración. Las comprobaciones automatizadas no sustituyen una pasada con lector de pantalla real.

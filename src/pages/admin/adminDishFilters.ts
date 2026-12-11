@@ -24,3 +24,10 @@ export function getPageCount(itemCount: number, pageSize: number): number {
 export function paginateItems<T>(items: T[], page: number, pageSize: number): T[] {
   return items.slice((page - 1) * pageSize, page * pageSize)
 }
+
+/** Texto del rango visible, p. ej. «161–173 de 173». La página se ajusta al total. */
+export function formatPageRange(itemCount: number, page: number, pageSize: number): string {
+  if (itemCount === 0) return '0 resultados'
+  const current = Math.min(Math.max(1, page), getPageCount(itemCount, pageSize))
+  return `${(current - 1) * pageSize + 1}–${Math.min(current * pageSize, itemCount)} de ${itemCount}`
+}

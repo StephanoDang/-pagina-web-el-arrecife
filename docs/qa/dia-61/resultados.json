@@ -1,0 +1,430 @@
+{
+  "fecha": "2026-12-11T19:19:47.495Z",
+  "base": "http://localhost:5199",
+  "estadosRevisados": 34,
+  "resumen": {},
+  "teclado": [
+    {
+      "prueba": "Web pública: primer Tab y enlace de salto",
+      "resultado": "a «Ir al contenido», foco visible: true; tras Enter, foco en #contenido",
+      "correcto": true
+    },
+    {
+      "prueba": "Web pública: 25 Tab por la carta con indicador de foco",
+      "resultado": "Todos con indicador",
+      "correcto": true
+    },
+    {
+      "prueba": "Panel: primer Tab y enlace «Saltar al contenido»",
+      "resultado": "a «Saltar al contenido», foco visible: true; tras Enter, foco en admin-main; URL /admin#admin-main",
+      "correcto": true
+    },
+    {
+      "prueba": "Panel: detalle de pedido con teclado",
+      "resultado": "foco dentro del modal: true; Escape cierra y el foco vuelve a «Ver detalle»",
+      "correcto": true
+    },
+    {
+      "prueba": "Panel: modal «Nuevo plato» con teclado",
+      "resultado": "Escape cierra y el foco vuelve a «Nuevo plato»",
+      "correcto": true
+    }
+  ],
+  "detalle": [
+    {
+      "viewport": "escritorio",
+      "estado": "inicio",
+      "violaciones": [],
+      "revisar": [
+        {
+          "id": "color-contrast",
+          "impacto": "serious",
+          "nodos": [
+            {
+              "selector": ".photo-slot-tone-0 > span",
+              "resumen": "Fix any of the following:   Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "selector": ".home-intro-inner > .photo-slot-portrait.photo-slot[role=\"img\"] > span",
+              "resumen": "Fix any of the following:   Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "selector": ".photo-slot-square > span",
+              "resumen": "Fix any of the following:   Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "selector": ".home-split-reverse > .photo-slot-portrait.photo-slot[role=\"img\"] > span",
+              "resumen": "Fix any of the following:   Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "carta",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "pedido vacío",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "reserva",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "página no encontrada",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "carrito abierto con producto",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "pedido con errores",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "reserva con errores",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "login con error",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "panel: resumen",
+      "violaciones": [],
+      "revisar": [
+        {
+          "id": "color-contrast",
+          "impacto": "serious",
+          "nodos": [
+            {
+              "selector": ".is-active > .admin-nav-icon[aria-hidden=\"true\"]",
+              "resumen": "Fix any of the following:   Element content is too short to determine if it is actual text content"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "panel: pedidos (tablero)",
+      "violaciones": [],
+      "revisar": [
+        {
+          "id": "color-contrast",
+          "impacto": "serious",
+          "nodos": [
+            {
+              "selector": ".is-active > .admin-nav-icon[aria-hidden=\"true\"]",
+              "resumen": "Fix any of the following:   Element content is too short to determine if it is actual text content"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "panel: pedidos (tabla)",
+      "violaciones": [],
+      "revisar": [
+        {
+          "id": "color-contrast",
+          "impacto": "serious",
+          "nodos": [
+            {
+              "selector": ".is-active > .admin-nav-icon[aria-hidden=\"true\"]",
+              "resumen": "Fix any of the following:   Element content is too short to determine if it is actual text content"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "panel: detalle de pedido",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "panel: reservas",
+      "violaciones": [],
+      "revisar": [
+        {
+          "id": "color-contrast",
+          "impacto": "serious",
+          "nodos": [
+            {
+              "selector": ".is-active > .admin-nav-icon[aria-hidden=\"true\"]",
+              "resumen": "Fix any of the following:   Element content is too short to determine if it is actual text content"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "panel: carta",
+      "violaciones": [],
+      "revisar": [
+        {
+          "id": "color-contrast",
+          "impacto": "serious",
+          "nodos": [
+            {
+              "selector": ".is-active > .admin-nav-icon[aria-hidden=\"true\"]",
+              "resumen": "Fix any of the following:   Element content is too short to determine if it is actual text content"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "panel: nuevo plato con errores",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "escritorio",
+      "estado": "panel: confirmar desactivación",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "movil",
+      "estado": "inicio",
+      "violaciones": [],
+      "revisar": [
+        {
+          "id": "color-contrast",
+          "impacto": "serious",
+          "nodos": [
+            {
+              "selector": ".photo-slot-tone-0 > span",
+              "resumen": "Fix any of the following:   Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "selector": ".home-intro-inner > .photo-slot-portrait.photo-slot[role=\"img\"] > span",
+              "resumen": "Fix any of the following:   Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "selector": ".photo-slot-square > span",
+              "resumen": "Fix any of the following:   Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "selector": ".home-split-reverse > .photo-slot-portrait.photo-slot[role=\"img\"] > span",
+              "resumen": "Fix any of the following:   Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": "movil",
+      "estado": "carta",
+      "violaciones": [],
+      "revisar": [
+        {
+          "id": "color-contrast",
+          "impacto": "serious",
+          "nodos": [
+            {
+              "selector": ".mobile-category-shortcuts > div:nth-child(4) > .category-button > span:nth-child(1)",
+              "resumen": "Fix any of the following:   Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "selector": "div:nth-child(5) > .category-button > span:nth-child(1)",
+              "resumen": "Fix any of the following:   Element's background color could not be determined because it's partially obscured by another element"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": "movil",
+      "estado": "pedido vacío",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "movil",
+      "estado": "reserva",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "movil",
+      "estado": "página no encontrada",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "movil",
+      "estado": "carrito abierto con producto",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "movil",
+      "estado": "pedido con errores",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "movil",
+      "estado": "reserva con errores",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "movil",
+      "estado": "login con error",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "movil",
+      "estado": "panel: resumen",
+      "violaciones": [],
+      "revisar": [
+        {
+          "id": "color-contrast",
+          "impacto": "serious",
+          "nodos": [
+            {
+              "selector": ".is-active > .admin-nav-icon[aria-hidden=\"true\"]",
+              "resumen": "Fix any of the following:   Element content is too short to determine if it is actual text content"
+            },
+            {
+              "selector": ".admin-nav-link[href$=\"carta\"][data-discover=\"true\"]",
+              "resumen": "Fix any of the following:   Element's background color could not be determined because it's partially obscured by another element"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": "movil",
+      "estado": "panel: pedidos (tablero)",
+      "violaciones": [],
+      "revisar": [
+        {
+          "id": "color-contrast",
+          "impacto": "serious",
+          "nodos": [
+            {
+              "selector": ".is-active > .admin-nav-icon[aria-hidden=\"true\"]",
+              "resumen": "Fix any of the following:   Element content is too short to determine if it is actual text content"
+            },
+            {
+              "selector": "a[href$=\"carta\"]",
+              "resumen": "Fix any of the following:   Element's background color could not be determined because it's partially obscured by another element"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": "movil",
+      "estado": "panel: pedidos (tabla)",
+      "violaciones": [],
+      "revisar": [
+        {
+          "id": "color-contrast",
+          "impacto": "serious",
+          "nodos": [
+            {
+              "selector": ".is-active > .admin-nav-icon[aria-hidden=\"true\"]",
+              "resumen": "Fix any of the following:   Element content is too short to determine if it is actual text content"
+            },
+            {
+              "selector": "a[href$=\"carta\"]",
+              "resumen": "Fix any of the following:   Element's background color could not be determined because it's partially obscured by another element"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": "movil",
+      "estado": "panel: detalle de pedido",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "movil",
+      "estado": "panel: reservas",
+      "violaciones": [],
+      "revisar": [
+        {
+          "id": "color-contrast",
+          "impacto": "serious",
+          "nodos": [
+            {
+              "selector": ".is-active > .admin-nav-icon[aria-hidden=\"true\"]",
+              "resumen": "Fix any of the following:   Element content is too short to determine if it is actual text content"
+            },
+            {
+              "selector": "a[href$=\"carta\"]",
+              "resumen": "Fix any of the following:   Element's background color could not be determined because it's partially obscured by another element"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": "movil",
+      "estado": "panel: carta",
+      "violaciones": [],
+      "revisar": [
+        {
+          "id": "color-contrast",
+          "impacto": "serious",
+          "nodos": [
+            {
+              "selector": ".is-active",
+              "resumen": "Fix any of the following:   Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "selector": ".is-active > .admin-nav-icon[aria-hidden=\"true\"]",
+              "resumen": "Fix any of the following:   Element content is too short to determine if it is actual text content"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": "movil",
+      "estado": "panel: nuevo plato con errores",
+      "violaciones": [],
+      "revisar": []
+    },
+    {
+      "viewport": "movil",
+      "estado": "panel: confirmar desactivación",
+      "violaciones": [],
+      "revisar": []
+    }
+  ]
+}

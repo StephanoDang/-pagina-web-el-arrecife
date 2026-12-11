@@ -3,12 +3,12 @@
 ## Plan actualizado
 
 - **Objetivo:** 320 horas previstas para desarrollar y poner en funcionamiento la web.
-- **Periodo reprogramado de objetivos:** lunes 28 de septiembre a viernes 18 de diciembre de 2026, como previsión de calendario; cierre real sujeto al avance y a las horas efectivas.
+- **Periodo reprogramado de objetivos:** lunes 28 de septiembre a lunes 21 de diciembre de 2026, como previsión de calendario; cierre real sujeto al avance y a las horas efectivas.
 - **Jornada:** 5 horas diarias, de lunes a sábado; domingos excluidos.
 - **Objetivos planificados:** se conservan los 64 bloques originales de 5 h (**320 horas de referencia**), ahora distribuidos en 70 registros de calendario. Dos registros son permisos sin trabajo y cuatro documentan actividades complementarias sin horas confirmadas; estas últimas no se suman retrospectivamente como bloques de 5 h.
-- **Feriados:** el jueves 08/10/2026 se excluye por indicación del usuario y no suma horas previstas. Los demás feriados conservan la planificación anterior hasta que se indique otro cambio. El pago y el reconocimiento de horas se registran conforme se confirmen.
+- **Feriados:** el jueves 08/10/2026 y los días martes 08/12 y miércoles 09/12/2026 se excluyen por indicación del usuario y no suman horas previstas. Los demás feriados conservan la planificación anterior hasta que se indique otro cambio. El pago y el reconocimiento de horas se registran conforme se confirmen.
 - **Entorno de trabajo:** WebStorm, Vite, React y TypeScript.
-- **Última actualización:** 03/12/2026. Este calendario sustituye las fechas del archivo `BitacoraActualizada.cvs.rtf` y las alternativas anteriores.
+- **Última actualización:** 11/12/2026. Este calendario sustituye las fechas del archivo `BitacoraActualizada.cvs.rtf` y las alternativas anteriores.
 
 ## Dónde quedé
 
@@ -63,6 +63,25 @@ El sábado 24/10 se asistió a la empresa para mostrar la web al jefe y conversa
 
 Los objetivos técnicos del sábado pasan al lunes 26/10 (día 24); los posteriores se desplazan una jornada de lunes a sábado, omitiendo domingos y conservando su orden y estado pendiente. El calendario pasa a 70 registros y el cierre previsto al viernes 18/12/2026. Se mantienen los 64 bloques y las 320 horas de referencia.
 
+## Reprogramación del 11/12/2026
+
+El martes 08/12 (Inmaculada Concepción) y el miércoles 09/12 (Batalla de Ayacucho) fueron feriados y no hubo jornada, según lo indicado por el usuario. Se tachan en el calendario y no suman horas previstas.
+
+Para cumplir las 320 horas de referencia, los objetivos de los días 61 a 70 se desplazan dos jornadas de lunes a sábado, omitiendo domingos y conservando su orden y estado pendiente. Se mantienen los 70 registros, los 64 bloques y las 320 horas; el cierre previsto pasa del viernes 18/12 al lunes 21/12/2026.
+
+| Nueva fecha | Registro | Objetivo |
+| --- | --- | --- |
+| Jueves 10/12 | Día 61 | Auditoría de accesibilidad. |
+| Viernes 11/12 | Día 62 | Usabilidad del Backoffice. |
+| Sábado 12/12 | Día 63 | Refactorización de componentes. |
+| Lunes 14/12 | Día 64 | Limpieza de console.logs y comentarios. |
+| Martes 15/12 | Día 65 | README técnico. |
+| Miércoles 16/12 | Día 66 | Diagramas de componentes y flujo de datos. |
+| Jueves 17/12 | Día 67 | Capturas de pantalla. |
+| Viernes 18/12 | Día 68 | Entorno de producción simulado. |
+| Sábado 19/12 | Día 69 | Despliegue de la versión 1.0. |
+| Lunes 21/12 | Día 70 | Cierre y revisión de horas. |
+
 ## Rutina y registro de las 5 horas
 
 Distribución prevista para las jornadas de desarrollo en WebStorm:
@@ -92,9 +111,10 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 | 8 | 42–47 | 16/11/2026 – 21/11/2026 | 30 | 205 |
 | 9 | 48–53 | 23/11/2026 – 28/11/2026 | 30 | 235 |
 | 10 | 54–59 | 30/11/2026 – 05/12/2026 | 30 | 265 |
-| 11 | 60–65 | 07/12/2026 – 12/12/2026 | 30 | 295 |
-| 12 | 66–70 | 14/12/2026 – 18/12/2026 | 25 | 320 |
-| **Total** | **70 registros; 64 bloques de objetivos** | **28/09/2026 – 18/12/2026** | **320** | **320** |
+| 11 | 60–63 (feriados 08 y 09/12) | 07/12/2026 – 12/12/2026 | 20 | 285 |
+| 12 | 64–69 | 14/12/2026 – 19/12/2026 | 30 | 315 |
+| 13 | 70 | 21/12/2026 | 5 | 320 |
+| **Total** | **70 registros; 64 bloques de objetivos** | **28/09/2026 – 21/12/2026** | **320** | **320** |
 
 ## Calendario y registro diario
 
@@ -910,35 +930,50 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 - **Pendientes y siguiente paso:** Repetir con fotos reales en Cloudinary, cuando haya campo de foto en la base de datos. Cargar la primera foto del carrusel de la portada con prioridad alta cuando lleguen las fotos. Opcional: diferir el cliente de Supabase, porque la descarga inicial sigue pasando de 500 kB sin comprimir. Siguiente: día 61.
 - **Actividad complementaria (07/12) — Proyecto Supabase real:** La carta mostraba «No se pudo actualizar la carta», que aparecía y desaparecía: `.env.local` tenía la URL de ejemplo (`your-project.supabase.co`, el host no existe) y la carta reintenta cada 60 s y al volver el foco a la ventana, pasando de error a «cargando». Se creó el proyecto `el-arrecife-web` (plan Free, East US) en la organización «El Arrecife de Mamafé», se configuraron la URL y la clave publishable en `.env.local` y se aplicaron las tres migraciones y `supabase/seed.sql` desde el SQL Editor. Verificación por REST con la clave pública: 35 categorías, 173 platos y 270 presentaciones; la consulta de la carta devuelve platos con categoría y precio; `orders` y `reservations` quedan bloqueados para usuarios anónimos. Se creó la cuenta administradora y el usuario confirma que la carta carga sin aviso y que el login a `/admin` funciona. Pendiente: probar pedidos, reservas y cambios de estado contra el proyecto real, y transferir la organización al restaurante antes del cierre. Primera reserva real (RES-438D2917) recibida y confirmada desde el panel; el panel mostraba el UUID completo en lugar del código que ve el cliente. Corregido con `src/data/publicCodes.ts`, que usan la confirmación al cliente y el panel (pedidos `PED-XXXXXXXX` y reservas `RES-XXXXXXXX`; el UUID completo queda en el `title` de la reserva). 1 prueba nueva (159 en total), lint y tipos correctos. Límites contra reservas de broma en `supabase/migrations/202612070001_reservation_abuse_limits.sql`: una sola reserva pendiente por teléfono y fecha, y como máximo 5 por IP en 24 h (IP guardada como hash con sal y borrada a las 48 h); mensajes en `remoteError.ts`. Se descartó «una reserva por IP al día» porque en Perú muchas personas comparten IP (CGNAT móvil, WiFi compartido). 2 pruebas nuevas con PGlite y ajuste de las existentes para usar teléfonos distintos (161 en total).
 
-### Día 61 — Martes 08/12/2026 — QA
+### ~~Martes 08/12/2026~~ — Feriado sin jornada
+
+- **Estado:** ~~Día 61 — QA (auditoría de accesibilidad)~~. Feriado (Inmaculada Concepción); jornada excluida por indicación del usuario.
+- **Horas previstas:** 0 h; no suma al acumulado previsto (se mantiene en 270/320 h).
+- **Reprogramación:** los objetivos del día 61 pasan al jueves 10/12/2026 y los posteriores se desplazan dos jornadas.
+
+### ~~Miércoles 09/12/2026~~ — Feriado sin jornada
+
+- **Estado:** ~~Día 62 — QA (usabilidad del Backoffice)~~. Feriado (Batalla de Ayacucho); jornada excluida por indicación del usuario.
+- **Horas previstas:** 0 h; no suma al acumulado previsto (se mantiene en 270/320 h).
+- **Reprogramación:** los objetivos del día 62 pasan al viernes 11/12/2026.
+
+### Día 61 — Jueves 10/12/2026 — QA
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 55 (Martes 01/12/2026), conservados en su orden original.
-- **Estado:** Pendiente.
+- **Reprogramación del 11/12:** desplazado dos jornadas por los feriados del martes 08 y miércoles 09/12; antes previsto para el martes 08/12/2026.
+- **Estado:** Completado el viernes 11/12 (no el 10/12) con pruebas automáticas y de teclado; falta probar con un lector de pantalla real y en un teléfono físico.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 275/320 h.
-- [ ] Auditoría de accesibilidad (Lighthouse) y corrección de contrastes/etiquetas.
-- [ ] Comprobar foco, nombres accesibles y contraste tras las correcciones.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- [x] Auditoría de accesibilidad (Lighthouse) y corrección de contrastes/etiquetas. *(Portada de 96 a 100; carta, pedido, reserva y login ya estaban en 100.)*
+- [x] Comprobar foco, nombres accesibles y contraste tras las correcciones. *(axe: 0 violaciones en 34 estados; teclado 5/5.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** Lighthouse 13.8 (Accesibilidad) en móvil y escritorio sobre la compilación de producción. La portada tenía 96 por los puntos del carrusel (14 × 14 px con áreas táctiles solapadas); ahora los botones miden 44 × 44 px y todas las páginas dan 100. Script `docs/qa/dia-61/auditar-accesibilidad.mjs` con axe-core 4.14 (el motor de Lighthouse), en 17 estados por tamaño que Lighthouse no alcanza: carrito con producto, formularios con errores y el panel completo. Para el panel se simula Supabase con datos ficticios, sin tocar el proyecto real. Corregido: (1) nombre del logo distinto del texto visible en la cabecera, el pie y el panel (WCAG 2.5.3); (2) contraste de las etiquetas superiores del panel (4,30 → 4,91:1) y de «(opcional)» (4,33 → 5,83:1); (3) contorno del buscador de la carta, casi invisible (10 % de opacidad); (4) «Saltar al contenido» del panel, que no movía el foco por ser un `Link` del router. Resultado: 0 violaciones; foco dentro de los modales y de vuelta al botón al cerrar. `npm test` 162, lint y build correctos. [Informe](qa/dia-61/resultado.md).
+- **Commits / evidencia:** `src/pages/HomePage.css`, `src/pages/MenuPage.css`, `src/components/Header.tsx`, `src/components/Footer.tsx`, `src/pages/admin/AdminLayout.tsx/.css`, `src/pages/admin/AdminDishManagementPage.css`, `docs/qa/dia-61/`. Cambios sin commit (sesión del 11/12 con Claude Code).
+- **Pendientes y siguiente paso:** Probar con NVDA o TalkBack y en un teléfono físico; repetir Lighthouse en la URL publicada (días 68–69). Siguiente: día 62.
 
-### Día 62 — Miércoles 09/12/2026 — QA
+### Día 62 — Viernes 11/12/2026 — QA
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 56 (Miércoles 02/12/2026), conservados en su orden original.
-- **Estado:** Pendiente.
+- **Reprogramación del 11/12:** desplazado dos jornadas por los feriados del martes 08 y miércoles 09/12; antes previsto para el miércoles 09/12/2026.
+- **Estado:** Completado el 11/12 con una revisión guiada por tareas y datos simulados; falta probarlo con el personal del restaurante.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 280/320 h.
-- [ ] Pruebas de usabilidad en el Backoffice (formularios y tablas).
-- [ ] Registrar problemas observados al crear platos y procesar pedidos.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- [x] Pruebas de usabilidad en el Backoffice (formularios y tablas). *(13 tareas en escritorio y móvil, todas completadas.)*
+- [x] Registrar problemas observados al crear platos y procesar pedidos. *(8 corregidos y 4 observaciones para decidir con el restaurante.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** Script `docs/qa/dia-62/revisar-usabilidad-panel.mjs` (Playwright + Chrome, 1280 × 800 y 390 × 844, Supabase simulado). Tareas: login, pedido pendiente → en preparación → entregado, detalle y filtros, confirmar y cancelar reservas, paginación, crear un plato con precio inválido y corregirlo, editarlo, desactivarlo y reactivarlo, y cerrar sesión. Corregido: (1) la última página de platos decía «161–180 de 173» (`formatPageRange`, con prueba); (2) «Cancelar» anulaba una reserva al primer toque sin poder deshacerlo; ahora pide confirmación con nombre, fecha y hora; (3) en móvil, la tabla de pedidos desbordaba la página; (4) tras un error de validación, el foco va al primer campo con error; (5) «p. m..» con doble punto; (6) la barra lateral decía «Entorno de demostración» estando conectada; (7) los botones repetidos ahora dicen a qué pedido, plato o cliente se refieren (lector de pantalla); (8) los controles del panel pasan a 44 px de alto como mínimo. Sin cambiar, para decidir con el restaurante: los pedidos no se pueden revertir de estado; el resumen no muestra cifras; un plato nuevo solo tiene una presentación; en móvil, las tablas de reservas y platos se desplazan en horizontal. Tras los cambios: 13/13 tareas, ningún control de menos de 44 px, axe sin violaciones, `npm test` 162, lint y build correctos. [Informe y capturas](qa/dia-62/resultado.md).
+- **Commits / evidencia:** `src/pages/admin/adminDishFilters.ts`, `AdminDishManagementPage.tsx/.css`, `AdminOrderManagementPage.tsx/.css`, `AdminReservationManagementPage.tsx/.css`, `AdminLayout.tsx/.css`, `components/AdminSyncStatus.tsx`, `components/AdminComponents.css`, `tests/admin-dish-filters.test.mjs`, `docs/qa/dia-62/`. Cambios sin commit (sesión del 11/12 con Claude Code).
+- **Pendientes y siguiente paso:** Probar el panel con el personal del restaurante, en su teléfono y con el proyecto real. Preguntar si quieren confirmación o «Deshacer» al cambiar el estado de un pedido, y si gestionarán desde el móvil (en ese caso, vista en tarjetas). Siguiente: día 63 (refactorización), sábado 12/12.
 
-### Día 63 — Jueves 10/12/2026 — Refactor
+### Día 63 — Sábado 12/12/2026 — Refactor
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 57 (Jueves 03/12/2026), conservados en su orden original.
+- **Reprogramación del 11/12:** desplazado dos jornadas por los feriados del martes 08 y miércoles 09/12; antes previsto para el jueves 10/12/2026.
 - **Estado:** Pendiente.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 285/320 h.
 - [ ] Refactorización de código: extracción de componentes complejos.
@@ -949,9 +984,10 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 - **Commits / evidencia:** —
 - **Pendientes y siguiente paso:** —
 
-### Día 64 — Viernes 11/12/2026 — Refactor
+### Día 64 — Lunes 14/12/2026 — Refactor
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 58 (Viernes 04/12/2026), conservados en su orden original.
+- **Reprogramación del 11/12:** desplazado dos jornadas por los feriados del martes 08 y miércoles 09/12; antes previsto para el viernes 11/12/2026.
 - **Estado:** Pendiente.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 290/320 h.
 - [ ] Limpieza de console.logs y comentarios residuales en el código.
@@ -962,9 +998,10 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 - **Commits / evidencia:** —
 - **Pendientes y siguiente paso:** —
 
-### Día 65 — Sábado 12/12/2026 — Documentación
+### Día 65 — Martes 15/12/2026 — Documentación
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 59 (Sábado 05/12/2026), conservados en su orden original.
+- **Reprogramación del 11/12:** desplazado dos jornadas por los feriados del martes 08 y miércoles 09/12; antes previsto para el sábado 12/12/2026.
 - **Estado:** Pendiente.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 295/320 h.
 - [ ] Redacción de README.md técnico detallando arquitectura y tecnologías.
@@ -975,9 +1012,10 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 - **Commits / evidencia:** —
 - **Pendientes y siguiente paso:** —
 
-### Día 66 — Lunes 14/12/2026 — Documentación
+### Día 66 — Miércoles 16/12/2026 — Documentación
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 60 (Lunes 07/12/2026), conservados en su orden original.
+- **Reprogramación del 11/12:** desplazado dos jornadas por los feriados del martes 08 y miércoles 09/12; antes previsto para el lunes 14/12/2026.
 - **Estado:** Pendiente.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 300/320 h.
 - [ ] Generación de diagramas de componentes y flujo de datos para el informe.
@@ -988,9 +1026,10 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 - **Commits / evidencia:** —
 - **Pendientes y siguiente paso:** —
 
-### Día 67 — Martes 15/12/2026 — Documentación
+### Día 67 — Jueves 17/12/2026 — Documentación
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 61 (Martes 08/12/2026), conservados en su orden original.
+- **Reprogramación del 11/12:** desplazado dos jornadas por los feriados del martes 08 y miércoles 09/12; antes previsto para el martes 15/12/2026.
 - **Estado:** Pendiente.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 305/320 h.
 - [ ] Toma de capturas de pantalla de la plataforma en funcionamiento (Mobile/Desktop).
@@ -1001,9 +1040,10 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 - **Commits / evidencia:** —
 - **Pendientes y siguiente paso:** —
 
-### Día 68 — Miércoles 16/12/2026 — Despliegue
+### Día 68 — Viernes 18/12/2026 — Despliegue
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 62 (Miércoles 09/12/2026), conservados en su orden original.
+- **Reprogramación del 11/12:** desplazado dos jornadas por los feriados del martes 08 y miércoles 09/12; antes previsto para el miércoles 16/12/2026.
 - **Estado:** Pendiente.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 310/320 h.
 - [ ] Configuración de entorno de producción simulado (Vercel/Netlify).
@@ -1014,9 +1054,10 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 - **Commits / evidencia:** —
 - **Pendientes y siguiente paso:** —
 
-### Día 69 — Jueves 17/12/2026 — Despliegue
+### Día 69 — Sábado 19/12/2026 — Despliegue
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 63 (Jueves 10/12/2026), conservados en su orden original.
+- **Reprogramación del 11/12:** desplazado dos jornadas por los feriados del martes 08 y miércoles 09/12; antes previsto para el jueves 17/12/2026.
 - **Estado:** Pendiente.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 315/320 h.
 - [ ] Despliegue de la versión 1.0 y pruebas en ambiente en vivo.
@@ -1027,9 +1068,10 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 - **Commits / evidencia:** —
 - **Pendientes y siguiente paso:** —
 
-### Día 70 — Viernes 18/12/2026 — Cierre
+### Día 70 — Lunes 21/12/2026 — Cierre
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 64 (Viernes 11/12/2026), conservados en su orden original.
+- **Reprogramación del 11/12:** desplazado dos jornadas por los feriados del martes 08 y miércoles 09/12; antes previsto para el viernes 18/12/2026.
 - **Estado:** Pendiente.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 320/320 h.
 - [ ] Revisión final de métricas de horas y consolidación del repositorio.
@@ -1046,4 +1088,4 @@ El plan empieza con datos de ejemplo, LocalStorage y acceso simulado para constr
 
 La entrega incluye carta pública, carrito, registro de pedidos, reservas, administración, pruebas, documentación y despliegue. Las reglas y contenidos del restaurante se confirmarán durante el desarrollo.
 
-Tras la reprogramación del 26/10, los 64 bloques de objetivos conservan 320 horas de referencia y terminan provisionalmente el 18/12/2026. Se excluyen el feriado del 08/10 y los permisos del 15 y 16/10; las actividades del 17, 19, 21 y 24/10 se conservan como registros complementarios sin asignarles horas no confirmadas. El cierre horario se calculará con las horas efectivas, incluidas esas actividades cuando se confirmen. La fecha prevista no acredita por sí misma haber trabajado 320 horas.
+Tras las reprogramaciones del 26/10 y del 11/12, los 64 bloques de objetivos conservan 320 horas de referencia y terminan provisionalmente el 21/12/2026. Se excluyen los feriados del 08/10, 08/12 y 09/12, y los permisos del 15 y 16/10; las actividades del 17, 19, 21 y 24/10 se conservan como registros complementarios sin asignarles horas no confirmadas. El cierre horario se calculará con las horas efectivas, incluidas esas actividades cuando se confirmen. La fecha prevista no acredita por sí misma haber trabajado 320 horas.
