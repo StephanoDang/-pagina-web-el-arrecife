@@ -56,7 +56,7 @@ Las cuentas de producción deben pertenecer al jefe/empresa; el desarrollador pa
 - [x] Confirmar horarios definitivos. *(30/11: todos los días, de 11:00 a 17:00; aplicado en `/reservas` y en `reservation_policy`.)*
 - [ ] Confirmar si la última hora de inicio de reserva debe adelantarse según la duración de la visita (hoy se acepta hasta las 16:59).
 - [ ] Aclarar proveedor, cotización y acuerdos para el hosting/despliegue; la bitácora no registra contratación.
-- [ ] **Diseño (23/11):** enviar el RUC para el pie de página; confirmar teléfono y correo para la sección «Nuestro local»; entregar fotos para los 5 espacios reservados de la portada (3 del carrusel, ambiente y plato) y el logo.
+- [ ] **Diseño (23/11):** enviar el RUC para el pie de página; confirmar teléfono y correo para la sección «Nuestro local»; entregar fotos para los espacios reservados que quedan en la portada (ambiente, plato y fachada o salón) y el logo. Las 3 del carrusel ya están (11/12).
 - [ ] Indicar el enlace del Libro de Reclamaciones virtual (obligatorio en Perú) para añadirlo al pie de página.
 - [ ] Sede confirmada (23/11): solo existe la de Av. El Maestro Peruano 570, Comas 15311 (la web ya está corregida). Falta corregir `docs/menu_arrecife_mamafe.md` y `docs/datos-carta.md`, que aún mencionan «Retablo».
 - [ ] Decidir plazo de conservación de pedidos/reservas, aviso de privacidad en formularios y responsable de los datos personales (ver [respaldo y operación](respaldo-y-operacion.md)). Tener en cuenta que el navegador del cliente guarda nombre, teléfono y dirección en el borrador del pedido, y nombre y teléfono en la reserva pendiente (06/12) hasta que se confirma la recepción.

@@ -5,14 +5,27 @@ import chevronRight from '../assets/icons/chevron-right.svg'
 import doubleChevron from '../assets/icons/double-chevron.svg'
 import separatorMark from '../assets/icons/separator-mark.svg'
 import locationIcon from '../assets/icons/location.svg'
+import heroTragos from '../assets/images/tragos.jpg'
+import heroPreparacion from '../assets/images/preparacion.jpg'
+import heroRestaurante from '../assets/images/restaurante.jpg'
 import { restaurantAddress, restaurantMapsUrl } from '../data/restaurant'
 import './HomePage.css'
 
-// Espacios reservados hasta que el restaurante entregue sus fotos.
+// Fotos del carrusel (verticales 1200 × 1600). Se muestran completas; en pantallas anchas,
+// una copia desenfocada de la misma foto rellena los lados.
 const heroSlides = [
-  'Foto principal: plato insignia de la casa',
-  'Foto principal: cebiche de la carta',
-  'Foto principal: salón del restaurante',
+  {
+    src: heroTragos,
+    alt: 'Botellas de licores sobre la barra de madera, con el letrero de bienvenida de El Arrecife al fondo',
+  },
+  {
+    src: heroPreparacion,
+    alt: 'Cocinero con mandil de El Arrecife sirviendo desde la sartén a un plato azul',
+  },
+  {
+    src: heroRestaurante,
+    alt: 'Salón de dos pisos con barandas de madera y cintas de colores colgadas del techo',
+  },
 ]
 
 const menuLinks = [
@@ -52,10 +65,12 @@ function HomeHero() {
     <section className="home-hero" aria-roledescription="carrusel" aria-label="Fotos de El Arrecife">
       <h1 className="visually-hidden">El Arrecife de Mamafé, cocina peruana y sabores del mar en Comas</h1>
       <div className="home-hero-track" style={{ transform: `translateX(-${current * 100}%)` }}>
-        {heroSlides.map((label, index) => (
-          <div className="home-hero-slide" key={label} aria-roledescription="diapositiva"
+        {heroSlides.map(({ src, alt }, index) => (
+          <div className="home-hero-slide" key={src} aria-roledescription="diapositiva"
             aria-label={`${index + 1} de ${heroSlides.length}`} aria-hidden={index !== current}>
-            <PhotoSlot label={label} className={`photo-slot-hero photo-slot-tone-${index}`} />
+            <div className="home-hero-backdrop" style={{ backgroundImage: `url(${src})` }} aria-hidden="true" />
+            <img className="home-hero-image" src={src} alt={alt} width="1200" height="1600"
+              {...(index === 0 ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} />
           </div>
         ))}
       </div>
@@ -68,8 +83,8 @@ function HomeHero() {
         <img src={chevronRight} alt="" width="45" height="82" />
       </button>
       <div className="home-hero-dots">
-        {heroSlides.map((label, index) => (
-          <button type="button" key={label} className="home-hero-dot" aria-label={`Ir a la diapositiva ${index + 1}`}
+        {heroSlides.map(({ src }, index) => (
+          <button type="button" key={src} className="home-hero-dot" aria-label={`Ir a la diapositiva ${index + 1}`}
             aria-current={index === current} onClick={() => setCurrent(index)} />
         ))}
       </div>
