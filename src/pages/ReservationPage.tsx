@@ -7,6 +7,7 @@ import { formatReservationCode } from '../data/publicCodes'
 import { submitReservation, type SubmittedReservation } from '../data/remote/reservationRemote'
 import { clearPendingReservation, loadPendingReservation, savePendingReservation } from '../data/reservationPending'
 import type { RemoteError } from '../data/remote/remoteError'
+import ReservationSummary from './reservation/ReservationSummary'
 import './ReservationPage.css'
 
 import type { ReservationDetails, ReservationDraft } from '../data/reservationDraft'
@@ -194,28 +195,26 @@ export default function ReservationPage() {
         {saveError && <p className="reservation-error" role="alert">{saveError}</p>}
       </form>
       {sent && (
-        <section className="reservation-summary" aria-labelledby="reservation-sent-title">
-          <h2 id="reservation-sent-title">Solicitud enviada</h2>
-          <p>Estado: pendiente de confirmación por el restaurante.</p>
-          <dl className="reservation-summary-details">
-            <div><dt>Código</dt><dd>{formatReservationCode(sent.reservationId)}</dd></div>
-            <div><dt>Fecha</dt><dd>{new Intl.DateTimeFormat('es-PE', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${sent.date}T00:00:00Z`))}</dd></div>
-            <div><dt>Hora</dt><dd>{sent.time} (hora de Perú)</dd></div>
-            <div><dt>Personas</dt><dd>{sent.people}</dd></div>
-          </dl>
-        </section>
+        <ReservationSummary
+          title="Solicitud enviada"
+          titleId="reservation-sent-title"
+          description="Estado: pendiente de confirmación por el restaurante."
+          reference={{ label: 'Código', value: formatReservationCode(sent.reservationId) }}
+          date={sent.date}
+          time={sent.time}
+          people={sent.people}
+        />
       )}
       {savedDraft && (
-        <section className="reservation-summary" aria-labelledby="reservation-summary-title">
-          <h2 id="reservation-summary-title">Resumen de la reserva</h2>
-          <p>Este registro está guardado solo en este navegador. El restaurante no lo ha recibido ni confirmado.</p>
-          <dl className="reservation-summary-details">
-            <div><dt>Identificador</dt><dd>{savedDraft.id}</dd></div>
-            <div><dt>Fecha</dt><dd>{new Intl.DateTimeFormat('es-PE', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${savedDraft.date}T00:00:00Z`))}</dd></div>
-            <div><dt>Hora</dt><dd>{savedDraft.time} (hora de Perú)</dd></div>
-            <div><dt>Personas</dt><dd>{savedDraft.people}</dd></div>
-          </dl>
-        </section>
+        <ReservationSummary
+          title="Resumen de la reserva"
+          titleId="reservation-summary-title"
+          description="Este registro está guardado solo en este navegador. El restaurante no lo ha recibido ni confirmado."
+          reference={{ label: 'Identificador', value: savedDraft.id }}
+          date={savedDraft.date}
+          time={savedDraft.time}
+          people={savedDraft.people}
+        />
       )}
     </section>
   )

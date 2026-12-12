@@ -8,9 +8,12 @@ import AdminSyncStatus from './components/AdminSyncStatus'
 import AdminButton from './components/AdminButton'
 import AdminModal from './components/AdminModal'
 import AdminTable, { type AdminTableColumn } from './components/AdminTable'
-import { parseAdminDishPrice, validateAdminDishForm, type AdminDishFormErrors, type AdminDishFormValues } from './adminDishForm'
+import AdminPagination from './components/AdminPagination'
+import AdminDishFilterBar from './AdminDishFilterBar'
+import AdminDishFormFields from './AdminDishFormFields'
+import { adminDishFieldIds, adminDishFormId, parseAdminDishPrice, validateAdminDishForm, type AdminDishFormErrors, type AdminDishFormValues } from './adminDishForm'
 import { setAdminDishAvailability, updateAdminDish } from './adminDishState'
-import { filterAdminDishes, formatPageRange, getPageCount, paginateItems, type AdminDishFilters } from './adminDishFilters'
+import { filterAdminDishes, getPageCount, paginateItems, type AdminDishFilters } from './adminDishFilters'
 import './AdminDishManagementPage.css'
 
 const initialForm: AdminDishFormValues = { name: '', categoryId: '', price: '', description: '' }
@@ -140,8 +143,7 @@ export default function AdminDishManagementPage() {
     const firstInvalid = (['name', 'categoryId', 'price'] as const).find((field) => validationErrors[field])
     if (firstInvalid) {
       // Llevar el foco al primer campo con error para corregirlo sin buscarlo.
-      const ids = { name: 'admin-dish-name', categoryId: 'admin-dish-category', price: 'admin-dish-price' }
-      document.getElementById(ids[firstInvalid])?.focus()
+      document.getElementById(adminDishFieldIds[firstInvalid])?.focus()
       return
     }
 
@@ -216,25 +218,7 @@ export default function AdminDishManagementPage() {
       )}
       {announcement && <p className="admin-dishes-announcement" role="status">{announcement}</p>}
 
-      <div className="admin-dish-filters" aria-label="Filtros de platos">
-        <div className="admin-dish-filter">
-          <label htmlFor="admin-dish-search">Buscar platos</label>
-          <input id="admin-dish-search" type="search" value={filters.query} onChange={(event) => updateFilter('query', event.target.value)} placeholder="Nombre o descripción" />
-        </div>
-        <div className="admin-dish-filter">
-          <label htmlFor="admin-dish-category-filter">Categoría</label>
-          <select id="admin-dish-category-filter" value={filters.categoryId} onChange={(event) => updateFilter('categoryId', event.target.value)}>
-            <option value="all">Todas las categorías</option>
-            {menuCategories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
-          </select>
-        </div>
-        <div className="admin-dish-filter">
-          <label htmlFor="admin-dish-availability-filter">Disponibilidad</label>
-          <select id="admin-dish-availability-filter" value={filters.availability} onChange={(event) => updateFilter('availability', event.target.value)}>
-            <option value="all">Todas</option><option value="available">Disponibles</option><option value="unavailable">Desactivados</option>
-          </select>
-        </div>
-      </div>
+      <AdminDishFilterBar categories={menuCategories} filters={filters} onChange={updateFilter} />
 
       <AdminTable
         caption={client ? 'Platos de la carta' : 'Platos de demostración'}
@@ -243,51 +227,29 @@ export default function AdminDishManagementPage() {
         rows={visibleDishes}
         emptyMessage="No hay platos que coincidan con estos filtros. Prueba con otra búsqueda o categoría."
       />
-      <nav className="admin-dish-pagination" aria-label="Paginación de platos">
-        <span role="status">{formatPageRange(filteredDishes.length, page, pageSize)}</span>
-        <div>
-          <AdminButton onClick={() => setPage((current) => Math.max(1, current - 1))} variant="secondary" disabled={page <= 1}>Anterior</AdminButton>
-          <span aria-current="page">Página {Math.min(page, pageCount)} de {pageCount}</span>
-          <AdminButton onClick={() => setPage((current) => Math.min(pageCount, current + 1))} variant="secondary" disabled={page >= pageCount}>Siguiente</AdminButton>
-        </div>
-      </nav>
+      <AdminPagination
+        className="admin-dish-pagination"
+        label="Paginación de platos"
+        onPageChange={setPage}
+        page={page}
+        pageSize={pageSize}
+        totalItems={filteredDishes.length}
+      />
 
       <AdminModal footer={(
         <>
           <AdminButton onClick={closeModal} variant="secondary">Cancelar</AdminButton>
-          <AdminButton form="admin-dish-form" type="submit" disabled={saving}>{saving ? 'Guardando…' : editingDishId ? 'Guardar cambios' : 'Guardar plato'}</AdminButton>
+          <AdminButton form={adminDishFormId} type="submit" disabled={saving}>{saving ? 'Guardando…' : editingDishId ? 'Guardar cambios' : 'Guardar plato'}</AdminButton>
         </>
       )} onClose={closeModal} open={isModalOpen} title={editingDishId ? 'Editar plato' : 'Nuevo plato'}>
-        <form className="admin-dish-form" id="admin-dish-form" noValidate onSubmit={(event) => { void handleSubmit(event) }}>
-          {saveError && <p className="admin-dish-field-error" role="alert">{saveError}</p>}
-          <div className="admin-dish-field">
-            <label htmlFor="admin-dish-name">Nombre del plato <span aria-hidden="true">*</span></label>
-            <input aria-describedby={errors.name ? 'admin-dish-name-error' : undefined} aria-invalid={Boolean(errors.name)} autoComplete="off" id="admin-dish-name" maxLength={80} onChange={(event) => updateField('name', event.target.value)} required value={form.name} />
-            {errors.name && <p className="admin-dish-field-error" id="admin-dish-name-error" role="alert">{errors.name}</p>}
-          </div>
-
-          <div className="admin-dish-field">
-            <label htmlFor="admin-dish-category">Categoría <span aria-hidden="true">*</span></label>
-            <select aria-describedby={errors.categoryId ? 'admin-dish-category-error' : undefined} aria-invalid={Boolean(errors.categoryId)} id="admin-dish-category" onChange={(event) => updateField('categoryId', event.target.value)} required value={form.categoryId}>
-              <option value="">Selecciona una categoría</option>
-              {menuCategories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
-            </select>
-            {errors.categoryId && <p className="admin-dish-field-error" id="admin-dish-category-error" role="alert">{errors.categoryId}</p>}
-          </div>
-
-          <div className="admin-dish-field">
-            <label htmlFor="admin-dish-price">Precio de la primera presentación (S/) <span aria-hidden="true">*</span></label>
-            <input aria-describedby={errors.price ? 'admin-dish-price-error' : 'admin-dish-price-hint'} aria-invalid={Boolean(errors.price)} id="admin-dish-price" inputMode="decimal" onChange={(event) => updateField('price', event.target.value)} placeholder="0.00" required value={form.price} />
-            {errors.price
-              ? <p className="admin-dish-field-error" id="admin-dish-price-error" role="alert">{errors.price}</p>
-              : <p className="admin-dish-field-hint" id="admin-dish-price-hint">Usa hasta dos decimales. También puedes escribir coma decimal. Las demás presentaciones se conservan.</p>}
-          </div>
-
-          <div className="admin-dish-field">
-            <label htmlFor="admin-dish-description">Descripción <span>(opcional)</span></label>
-            <textarea id="admin-dish-description" maxLength={240} onChange={(event) => updateField('description', event.target.value)} rows={3} value={form.description} />
-          </div>
-        </form>
+        <AdminDishFormFields
+          categories={menuCategories}
+          errors={errors}
+          onChange={updateField}
+          onSubmit={(event) => { void handleSubmit(event) }}
+          saveError={saveError}
+          values={form}
+        />
       </AdminModal>
 
       <AdminModal

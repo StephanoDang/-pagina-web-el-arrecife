@@ -5,21 +5,14 @@ import { useCart } from '../hooks/useCart'
 import { createOrderDraft, loadOrderDraft, ORDER_DRAFT_KEY } from '../data/orderDraft'
 import { supabase } from '../config/supabaseClient'
 import { useMenuDishes } from '../data/menuStore'
-import { formatOrderCode } from '../data/publicCodes'
 import { getOrderRequestId, ORDER_SUBMISSION_KEY, submitOrder, type SubmittedOrder } from '../data/remote/orderRemote'
-import type { RemoteError } from '../data/remote/remoteError'
 import type { CustomerDetails, OrderDraft } from '../data/orderDraft'
 import type { CartItem } from '../types/cart'
+import OrderReceived from './order/OrderReceived'
+import OrderReview, { type OrderSubmission } from './order/OrderReview'
 import './OrderPage.css'
 
-const priceFormat = new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN' })
-const dateTimeFormat = new Intl.DateTimeFormat('es-PE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Lima' })
 const client = supabase
-
-type Submission =
-  | { state: 'idle' }
-  | { state: 'sending' }
-  | { state: 'failed'; error: RemoteError }
 
 function removeStoredSubmission() {
   try {
@@ -34,7 +27,7 @@ export default function OrderPage() {
   const { items, clear } = useCart()
   // Vuelve a renderizar si la carta conectada cambia precios o disponibilidad.
   useMenuDishes()
-  const [submission, setSubmission] = useState<Submission>({ state: 'idle' })
+  const [submission, setSubmission] = useState<OrderSubmission>({ state: 'idle' })
   const [sentOrder, setSentOrder] = useState<SubmittedOrder | null>(null)
   const [recovery] = useState(() => {
     const result = loadOrderDraft()
@@ -91,24 +84,7 @@ export default function OrderPage() {
   const isDelivery = deliveryMethod === 'delivery'
   const clearAddressError = () => clearErrors('address')
 
-  if (sentOrder) {
-    return (
-      <section className="order-page site-container" aria-labelledby="order-sent-title">
-        <p className="order-eyebrow">Tu pedido</p>
-        <h1 id="order-sent-title" tabIndex={-1} ref={(node) => node?.focus()}>Pedido recibido</h1>
-        <div className="order-summary" role="status">
-          <p>El restaurante recibió tu pedido. Está <strong>pendiente de revisión</strong>: el personal se comunicará contigo para confirmar la entrega o el recojo.</p>
-          <dl className="order-summary-details">
-            <div><dt>Código</dt><dd>{formatOrderCode(sentOrder.orderId)}</dd></div>
-            <div><dt>Recibido</dt><dd>{dateTimeFormat.format(new Date(sentOrder.receivedAt))}</dd></div>
-            <div><dt>Total de productos</dt><dd>{priceFormat.format(sentOrder.productsTotalInCents / 100)} (IGV incluido)</dd></div>
-          </dl>
-          <p>El costo de delivery, si corresponde, aún no está incluido.</p>
-        </div>
-        <p className="order-intro"><Link to="/carta">Volver a la carta</Link></p>
-      </section>
-    )
-  }
+  if (sentOrder) return <OrderReceived order={sentOrder} />
 
   return (
     <section className="order-page site-container" aria-labelledby="order-title">
@@ -199,48 +175,12 @@ export default function OrderPage() {
       </form>
       {items.length === 0 && <p className="order-intro">Tu carrito está vacío. <Link to="/carta">Ver la carta</Link>.</p>}
       {currentReview && (
-        <section className="order-summary" aria-labelledby="order-summary-title">
-          <h2 id="order-summary-title">Resumen de la orden</h2>
-          <p>{client
-            ? 'Revisa los datos y envía el pedido. Al editar tus datos o el carrito, vuelve a generar el resumen.'
-            : 'Este borrador todavía no se ha enviado al restaurante. Al editar tus datos o el carrito, vuelve a generar el resumen.'}</p>
-          <dl className="order-summary-details">
-            <div><dt>Nombre</dt><dd>{currentReview.draft.customer.name}</dd></div>
-            <div><dt>Teléfono</dt><dd>{currentReview.draft.customer.phone}</dd></div>
-            <div><dt>Entrega</dt><dd>{currentReview.draft.customer.deliveryMethod === 'delivery' ? 'Delivery' : 'Recojo en tienda'}</dd></div>
-            {currentReview.draft.customer.address && <div><dt>Dirección</dt><dd>{currentReview.draft.customer.address}</dd></div>}
-          </dl>
-          <ul className="order-summary-items">
-            {currentReview.draft.items.map((item) => (
-              <li key={JSON.stringify([item.dishId, item.presentationId])}>
-                <strong>{item.name}</strong>
-                <span>{item.presentation} · Cantidad: {item.quantity}</span>
-                <span>{priceFormat.format(item.unitPriceInCents / 100)} por unidad</span>
-                <span>Subtotal: {priceFormat.format(item.subtotalInCents / 100)}</span>
-              </li>
-            ))}
-          </ul>
-          <p><strong>Total de productos: {priceFormat.format(currentReview.draft.productsTotalInCents / 100)}</strong></p>
-          <p>IGV incluido en los precios.</p>
-          <p>{currentReview.draft.customer.deliveryMethod === 'delivery'
-            ? 'Costo de delivery pendiente de confirmar; no incluido en el total de productos.'
-            : 'Consulta las condiciones de recojo con el restaurante.'}</p>
-          {client && (
-            <div className="order-send">
-              <button type="button" className="site-primary-link order-submit"
-                disabled={submission.state === 'sending'} aria-describedby="order-send-status"
-                onClick={() => { void sendOrder(currentReview.draft) }}>
-                {submission.state === 'sending' ? 'Enviando pedido…' : submission.state === 'failed' && submission.error.retryable ? 'Reintentar envío' : 'Enviar pedido al restaurante'}
-              </button>
-              <p id="order-send-status" className={submission.state === 'failed' ? 'order-error' : 'order-status'} role={submission.state === 'failed' ? 'alert' : 'status'}>
-                {submission.state === 'sending' && 'Enviando… No cierres esta página.'}
-                {submission.state === 'failed' && (submission.error.retryable
-                  ? `${submission.error.message} El pedido no está confirmado. Puedes reintentar: si ya llegó, no se duplicará.`
-                  : `${submission.error.message} El pedido no se envió.`)}
-              </p>
-            </div>
-          )}
-        </section>
+        <OrderReview
+          connected={Boolean(client)}
+          draft={currentReview.draft}
+          onSend={() => { void sendOrder(currentReview.draft) }}
+          submission={submission}
+        />
       )}
     </section>
   )

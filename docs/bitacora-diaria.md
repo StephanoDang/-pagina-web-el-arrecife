@@ -974,15 +974,15 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 57 (Jueves 03/12/2026), conservados en su orden original.
 - **Reprogramación del 11/12:** desplazado dos jornadas por los feriados del martes 08 y miércoles 09/12; antes previsto para el jueves 10/12/2026.
-- **Estado:** Pendiente.
+- **Estado:** Completado el 12/12; las rutas y funciones mantienen su comportamiento.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 285/320 h.
-- [ ] Refactorización de código: extracción de componentes complejos.
-- [ ] Comprobar que las rutas y funciones mantienen su comportamiento.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- [x] Refactorización de código: extracción de componentes complejos. *(7 componentes y módulos nuevos en platos, pedidos y reservas.)*
+- [x] Comprobar que las rutas y funciones mantienen su comportamiento. *(HTML idéntico antes y después, 162 pruebas, recorridos de los días 59 y 62, y envío con éxito.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** Se separaron en componentes las partes más largas de tres páginas, sin cambiar textos, estilos ni lógica. **Gestión de platos** (308 → 270 líneas): `AdminDishFormFields` (formulario del plato), `AdminDishFilterBar` (búsqueda y filtros) y `AdminPagination` (reutilizable en el panel); los ids de los campos pasan a `adminDishForm.ts`. **Pedido** (247 → 187): `order/OrderReceived` (pantalla «Pedido recibido»), `order/OrderReview` (resumen y botón de envío) y `order/orderFormat.ts` (formatos de precio y fecha). **Reserva**: los dos resúmenes casi iguales («Solicitud enviada» y «Resumen de la reserva») pasan a un solo `reservation/ReservationSummary`. Comprobación: (1) el HTML generado de las tres páginas (modo demostración) es idéntico antes y después; (2) `npm test` 162/162, lint, `tsc` y build correctos; (3) con la build y Supabase simulado, el recorrido del día 62 completa 26/26 tareas del panel sin controles de menos de 44 px, y el del día 59 13/13 (persistencia y errores de conexión); (4) prueba adicional de envío con éxito: resumen, «Pedido recibido» con código PED y foco en el título, y «Solicitud enviada» con código RES; 0 errores de página. Los scripts se ejecutaron en una copia temporal para no sobrescribir las capturas de los días 59 y 62.
+- **Commits / evidencia:** `src/pages/admin/AdminDishFormFields.tsx`, `AdminDishFilterBar.tsx`, `components/AdminPagination.tsx`, `adminDishForm.ts`, `AdminDishManagementPage.tsx`, `src/pages/order/`, `src/pages/reservation/`, `OrderPage.tsx`, `ReservationPage.tsx`. Cambios sin commit (sesión del 12/12 con Claude Code).
+- **Pendientes y siguiente paso:** Quedan como candidatas, si hiciera falta, los campos del formulario de reserva y del de datos de contacto (dependen de `react-hook-form` y conviene no tocarlos sin pruebas de interfaz). Siguiente: día 64 (limpieza de `console.log` y comentarios residuales), lunes 14/12.
 
 ### Día 64 — Lunes 14/12/2026 — Refactor
 

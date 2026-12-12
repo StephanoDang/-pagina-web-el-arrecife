@@ -36,3 +36,12 @@ export function validateAdminDishForm(values: AdminDishFormValues, categories: M
 
   return errors
 }
+
+export const adminDishFormId = 'admin-dish-form'
+
+/** Ids de los campos validados: el panel lleva el foco al primero que tenga error. */
+export const adminDishFieldIds = {
+  name: 'admin-dish-name',
+  categoryId: 'admin-dish-category',
+  price: 'admin-dish-price',
+} as const
