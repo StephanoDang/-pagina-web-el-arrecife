@@ -1,5 +1,5 @@
 // Datos confirmados del restaurante (23/11/2026). Hay una sola sede.
-// Pendientes: RUC, teléfono, correo y horario definitivo.
+// Pendientes: RUC, teléfono y correo (el horario se confirmó el 30/11, ver reservationValidation.ts).
 export const restaurantAddress = 'Av. El Maestro Peruano 570, Comas 15311'
 
 export const restaurantMapsUrl =

@@ -988,15 +988,15 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 58 (Viernes 04/12/2026), conservados en su orden original.
 - **Reprogramación del 11/12:** desplazado dos jornadas por los feriados del martes 08 y miércoles 09/12; antes previsto para el viernes 11/12/2026.
-- **Estado:** Pendiente.
+- **Estado:** Completado el domingo 13/12 (adelantado); sin cambios de comportamiento.
 - **Horas previstas:** 5 h. **Acumulado previsto:** 290/320 h.
-- [ ] Limpieza de console.logs y comentarios residuales en el código.
-- [ ] Conservar los mensajes de error útiles y retirar datos de depuración.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- [x] Limpieza de console.logs y comentarios residuales en el código. *(`src` ya no tenía ningún `console.*` ni `debugger`; 10 comentarios corregidos.)*
+- [x] Conservar los mensajes de error útiles y retirar datos de depuración. *(Los errores se siguen mostrando en pantalla; nueva regla de lint que impide volver a dejar `console.*` en `src`.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** Búsqueda en `src`, `scripts`, `tests` y `supabase`: ningún `console.*` ni `debugger` en el código de la web. Los dos `console.log` de `scripts/` (`export-menu-seed.mjs` y `generate-menu-seed.ts`) se conservan: son la salida de herramientas de línea de comandos. No había código comentado ni marcas TODO/FIXME. Comentarios corregidos: (1) `reservationValidation.ts` decía «las dos sedes» y «confirmar alcance por sede»; hay una sola sede; (2) `restaurant.ts` daba el horario como pendiente, confirmado el 30/11; (3) siete comentarios en inglés pasados al español (`menuStore.ts`, `adminOrders.ts`, `adminReservations.ts` y `CartDrawer.css`). No se modificó el comentario de la migración `202611300001` porque ya está aplicada en el proyecto real. `eslint.config.js`: reglas `no-console` y `no-debugger` como error en `src/**` (comprobado con un archivo de prueba temporal que la regla lo detecta). Los `console.*` que quedan en la build vienen de React y Supabase (avisos de librería; sus `console.log` solo se activan en modo depuración). `npm run lint`, `npm test` 162/162 y `npm run build` correctos.
+- **Commits / evidencia:** `eslint.config.js`, `src/data/reservationValidation.ts`, `src/data/restaurant.ts`, `src/data/menuStore.ts`, `src/pages/admin/adminOrders.ts`, `src/pages/admin/adminReservations.ts`, `src/components/CartDrawer.css`. Cambios sin commit (sesión del 13/12 con Claude Code).
+- **Pendientes y siguiente paso:** Siguiente: día 65 (README técnico con arquitectura y tecnologías, y verificar la instalación desde una copia limpia), martes 15/12.
 
 ### Día 65 — Martes 15/12/2026 — Documentación
 

@@ -17,7 +17,7 @@ export interface AdminReservationFilters {
   status: AdminReservationStatus | 'all'
 }
 
-/** Filters by the visit's local calendar date, stored as YYYY-MM-DD. */
+/** Filtra por el día de la semana de la fecha de visita, guardada como AAAA-MM-DD. */
 export function filterAdminReservations(
   reservations: readonly AdminReservation[],
   filters: AdminReservationFilters,
@@ -32,7 +32,7 @@ export function filterAdminReservations(
   })
 }
 
-/** Changes only pending reservations; repeated or terminal actions are ignored. */
+/** Solo cambia reservas pendientes; las acciones repetidas o sobre reservas cerradas se ignoran. */
 export function updateAdminReservationStatus(
   reservations: readonly AdminReservation[],
   id: string,
@@ -43,7 +43,7 @@ export function updateAdminReservationStatus(
   return reservations.map((item) => item.id === id ? { ...item, status } : item)
 }
 
-/** Earliest visit first; IDs keep reservations with identical schedules deterministic. */
+/** Visita más próxima primero; con la misma fecha y hora, el id fija un orden estable. */
 export function sortAdminReservations(reservations: readonly AdminReservation[]): AdminReservation[] {
   return [...reservations].sort((left, right) => {
     const scheduleDifference = `${left.date}T${left.time}`.localeCompare(`${right.date}T${right.time}`)

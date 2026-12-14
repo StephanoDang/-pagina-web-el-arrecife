@@ -5,7 +5,7 @@ export const reservationHours = {
   lastStart: '16:59', // Precisión de minutos; no iniciar una visita al cierre.
 } as const
 
-// Valores provisionales autorizados el 27/10; confirmar alcance por sede.
+// Valores provisionales autorizados el 27/10; pendientes de validar con el restaurante.
 // El aforo de referencia no equivale a plazas disponibles en tiempo real.
 export const reservationPartyPolicy: { maxPerReservation: number | null; capacity: number } = {
   maxPerReservation: 10,
@@ -30,7 +30,7 @@ export function validateReservationPeople(
   return true
 }
 
-// Las dos sedes están en Perú. No depender de la zona horaria del visitante.
+// El restaurante está en Perú: se usa su hora, no la zona horaria del visitante.
 export function getRestaurantClock(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Lima', year: 'numeric', month: '2-digit', day: '2-digit',

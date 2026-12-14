@@ -214,7 +214,7 @@
 .cart-drawer-footer .site-primary-link { width: 100%; }
 .cart-close:active, .cart-trigger:active { transform: scale(0.97); }
 
-/* On short viewports, scroll the whole drawer so every section stays reachable. */
+/* En pantallas bajas se desplaza el panel completo para que cada sección siga accesible. */
 @media (max-height: 480px) {
   .cart-drawer-content { height: auto; }
   .cart-drawer-body { flex: none; overflow-y: visible; }

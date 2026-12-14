@@ -19,4 +19,12 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // La web no deja mensajes de depuración en la consola; los errores se muestran en pantalla.
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {
+      'no-console': 'error',
+      'no-debugger': 'error',
+    },
+  },
 ])

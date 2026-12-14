@@ -148,7 +148,7 @@ export function setMenuDishes(update: Dish[] | ((current: Dish[]) => Dish[])) {
   try {
     if (typeof window !== 'undefined') window.localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(next))
   } catch {
-    // Keep the current session usable when browser storage is unavailable.
+    // Sin almacenamiento disponible, los cambios se mantienen solo en esta sesión.
   }
   notify()
 }

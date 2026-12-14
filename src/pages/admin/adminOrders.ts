@@ -29,7 +29,7 @@ export interface AdminOrderItem {
   unitPriceInCents: number
 }
 
-/** Newest received orders first; IDs provide deterministic ordering for matching timestamps. */
+/** Pedidos más recientes primero; con la misma hora, el id fija un orden estable. */
 export function sortAdminOrders(orders: readonly AdminOrder[]): AdminOrder[] {
   return [...orders].sort((left, right) => {
     const dateDifference = Date.parse(right.receivedAt) - Date.parse(left.receivedAt)
@@ -51,7 +51,7 @@ export function groupAdminOrdersByStatus(orders: readonly AdminOrder[]): Record<
   }
 }
 
-/** Advances an order by exactly one step; invalid, duplicate, backward, or skipped transitions are no-ops. */
+/** Avanza un pedido un solo paso; los cambios inválidos, repetidos, hacia atrás o que saltan un paso no hacen nada. */
 export function transitionAdminOrderStatus(
   orders: AdminOrder[], orderId: string, nextStatus: AdminOrderStatus,
 ): AdminOrder[] {
