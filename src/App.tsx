@@ -8,7 +8,7 @@ import MenuIcon from './components/MenuIcon'
 import PageLoader from './components/PageLoader'
 import RequireAdmin from './pages/admin/RequireAdmin'
 import { preloadWhenIdle } from './lazyPage'
-import { AdminLayout, AdminLoginPage, AdminSection, MenuPage, OrderPage, publicPages, ReservationPage } from './pages/lazyPages'
+import { AdminLayout, AdminLoginPage, AdminSection, EventsPage, MenuPage, OrderPage, publicPages, ReservationPage } from './pages/lazyPages'
 import './App.css'
 
 const mainContentId = 'contenido'
@@ -37,6 +37,7 @@ function App() {
             <Route path="pedidos" element={<AdminSection section="pedidos" />} />
             <Route path="reservas" element={<AdminSection section="reservas" />} />
             <Route path="carta" element={<AdminSection section="carta" />} />
+            <Route path="eventos" element={<AdminSection section="eventos" />} />
             <Route path="*" element={<AdminSection section="no-encontrado" />} />
           </Route>
         </Route>
@@ -62,6 +63,7 @@ function PublicSite() {
             <Route path="/carta" element={<MenuPage />} />
             <Route path="/pedidos" element={<OrderPage />} />
             <Route path="/reservas" element={<ReservationPage />} />
+            <Route path="/eventos" element={<EventsPage />} />
             <Route path="*" element={<PlaceholderPage title="Página no encontrada" description="No encontramos esta página. Revisa el enlace o vuelve a explorar nuestra carta." />} />
           </Routes>
         </PageLoader>

@@ -5,17 +5,21 @@ import facebookIcon from '../assets/icons/facebook.png'
 import locationIcon from '../assets/icons/location.svg'
 import { restaurantAddress, restaurantMapsUrl, socialLinks } from '../data/restaurant'
 
+/** Contenedor de la app en index.html: «Volver arriba» salta a él. */
+const appRootId = 'root'
+
 const siteLinks = [
   { to: '/', label: 'Inicio' },
   { to: '/carta', label: 'La carta' },
   { to: '/pedidos', label: 'Pedidos' },
+  { to: '/eventos', label: 'Eventos' },
   { to: '/reservas', label: 'Reservas' },
 ]
 
 function Footer() {
   return (
     <footer className="site-footer">
-      <a className="footer-go-up" href="#root" aria-label="Volver arriba">
+      <a className="footer-go-up" href={`#${appRootId}`} aria-label="Volver arriba">
         <img src={arrowUp} alt="" width="30" height="30" />
       </a>
       <div className="footer-top">

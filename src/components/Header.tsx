@@ -7,6 +7,7 @@ const navigation = [
   { to: '/', label: 'Inicio' },
   { to: '/carta', label: 'Carta' },
   { to: '/pedidos', label: 'Pedidos' },
+  { to: '/eventos', label: 'Eventos' },
 ]
 
 function Header({ onOpenCart, cartOpen }: { onOpenCart: () => void; cartOpen: boolean }) {

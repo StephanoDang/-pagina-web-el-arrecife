@@ -17,7 +17,7 @@ Sin URL y clave pública válidas el formulario no inicia sesión. La protecció
 
 ## Migraciones y verificación local (23/11/2026)
 
-Las migraciones de `supabase/migrations/` se aplican en orden de nombre:
+Las migraciones de `supabase/migrations/` se aplican en orden de nombre (lista completa en las secciones de abajo, hasta la 5.ª del 14/12):
 
 1. `202611230001_shared_data_and_rls.sql`: tablas, restricciones, índices y RLS iniciales.
 2. `202611230002_catalog_codes_and_order_rpc.sql`: correcciones de la auditoría:
@@ -66,6 +66,15 @@ Usar un proyecto sin datos reales de clientes.
    - **IP:** como máximo 5 solicitudes por IP en 24 h (error `too_many_reservations`). Límite suave porque en Perú muchas personas comparten IP (CGNAT en datos móviles, WiFi compartido). La IP se toma de `cf-connecting-ip`, `x-forwarded-for` o `x-real-ip` en `request.headers`; se guarda solo como hash SHA-256 con sal secreta (`private.app_secrets`, no expuesto por la API) en `reservations.client_ip_hash` y se borra a las 48 h. Sin cabecera de IP no se aplica.
    - Un reintento con el mismo `request_id` no cuenta como solicitud nueva.
    - Verificado con PGlite en `tests/supabase-connected.test.mjs`. Pendiente comprobar en el proyecto real que Supabase entrega la IP del visitante en esas cabeceras.
+
+## Eventos con afiche (14/12/2026)
+
+5. `202612140001_events.sql`:
+   - tabla `public.events` (nombre, texto corto, ruta del afiche, botón opcional `/reservas`, `/carta` o `/pedidos`, fechas `starts_on`–`ends_on` incluidas, `active`); la base de datos rechaza fechas invertidas, eventos de más de un año y rutas de afiche con otro formato;
+   - el público solo lee eventos activos dentro de sus fechas, según el día de Lima; solo el administrador crea, edita y borra;
+   - bucket público `event-images` de Storage (máximo 5 MB; JPG, PNG o WebP): cualquiera ve los afiches, solo el administrador sube y borra. Este bloque se salta en PGlite, que no tiene el esquema `storage`.
+   - Al abrir la portada, la web muestra el evento vigente que empezó más tarde en una ventana con su afiche, una vez por visita (`sessionStorage`). Antes de subirlo, el panel reduce el afiche a 1600 px y lo convierte a WebP.
+   - Verificado con PGlite (`tests/supabase-rls.test.mjs`) y en el navegador con Supabase simulado (`docs/qa/dia-64/`). **Pendiente:** aplicar la migración en el proyecto real y comprobar la subida de un afiche.
 
 ### Carta inicial (seed)
 

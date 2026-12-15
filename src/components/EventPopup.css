@@ -1,0 +1,178 @@
+/* Ventana del evento vigente (portada). El afiche se ve completo, sin recortes. */
+
+.event-popup {
+  /* Más de la mitad de la pantalla en escritorio; en móvil, el ancho completo menos los márgenes. */
+  width: min(calc(100% - 32px), max(62vw, 520px), 1100px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+  color: var(--color-midnight);
+  background: transparent;
+  box-shadow: 0 30px 80px #021b3466;
+  overscroll-behavior: contain;
+}
+
+.event-popup::backdrop {
+  background: #021b34cc;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.event-popup[open] {
+  animation: event-popup-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.event-popup[open]::backdrop {
+  animation: event-popup-fade 260ms ease-out;
+}
+
+.event-popup-panel {
+  /* Valor por defecto; EventPopup.tsx lo fija con el mismo tiempo que usa para cerrar. */
+  --event-popup-duration: 7s;
+  position: relative;
+  background: var(--color-white);
+}
+
+/* Barra que se vacía mientras corre el cierre automático. */
+.event-popup-timer {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 4px;
+  background: var(--color-bondi);
+  transform-origin: left;
+  animation: event-popup-timer var(--event-popup-duration) linear forwards;
+}
+
+.event-popup-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72dvh;
+  object-fit: contain;
+  background: var(--color-midnight);
+}
+
+.event-popup-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #ffffff59;
+  border-radius: 50%;
+  color: var(--color-white);
+  background: #021b34cc;
+  font: 300 30px/1 var(--font-sans);
+  cursor: pointer;
+}
+
+.event-popup-close:focus-visible,
+.event-popup-cta:focus-visible {
+  outline: 3px solid var(--color-bondi);
+  outline-offset: 3px;
+}
+
+/* Información a la izquierda y botón a la derecha; en móvil, uno debajo del otro. */
+.event-popup-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: 20px 22px 22px;
+}
+
+.event-popup-info {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 8px;
+  min-width: 0;
+}
+
+.event-popup-dates {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  letter-spacing: var(--tracking-nav);
+  text-transform: uppercase;
+}
+
+.event-popup-body h2 {
+  margin: 0;
+  font: 400 22px/1.25 var(--font-sans);
+  letter-spacing: var(--tracking-title);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.event-popup-description {
+  margin: 0;
+  color: var(--color-cloud-burst);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.event-popup-cta {
+  flex: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .event-popup-close:hover {
+    background: var(--color-midnight);
+  }
+
+  .event-popup-cta:hover {
+    background: var(--color-san-juan);
+  }
+}
+
+@media (min-width: 900px) {
+  .event-popup-body {
+    padding: 22px 28px 26px;
+  }
+
+  .event-popup-body h2 {
+    font-size: 26px;
+  }
+
+  .event-popup-description {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .event-popup-body {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 18px 18px;
+  }
+
+  .event-popup-body h2 {
+    font-size: 19px;
+  }
+}
+
+@keyframes event-popup-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+}
+
+@keyframes event-popup-timer {
+  to { transform: scaleX(0); }
+}
+
+@keyframes event-popup-fade {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-popup[open],
+  .event-popup[open]::backdrop {
+    animation: none;
+  }
+}

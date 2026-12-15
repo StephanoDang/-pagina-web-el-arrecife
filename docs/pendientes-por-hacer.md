@@ -14,7 +14,7 @@ Supabase se reemplaza por una API en ASP.NET Core (.NET 10) en Render, con Postg
 - [ ] Subida de fotos a Cloudinary.
 - [ ] Conectar la web a la API, con estados de carga, error y reintento, y «despertar» la API al abrir la página.
 - [ ] Retirar `@supabase/supabase-js`, la configuración y las migraciones de Supabase cuando la API las reemplace.
-- [ ] Confirmar la aprobación del jefe del plan de costos (dominio, Cloudflare Pages, Zoho) y decidir si se agregan «eventos» al alcance.
+- [ ] Confirmar la aprobación del jefe del plan de costos (dominio, Cloudflare Pages, Zoho). *(«Eventos» se agregó al alcance el 14/12 por decisión del usuario: ventana con afiche en la portada gestionada desde el panel.)*
 
 ### Propiedad de las cuentas (23/11)
 
@@ -62,6 +62,12 @@ Las cuentas de producción deben pertenecer al jefe/empresa; el desarrollador pa
 - [ ] Decidir plazo de conservación de pedidos/reservas, aviso de privacidad en formularios y responsable de los datos personales (ver [respaldo y operación](respaldo-y-operacion.md)). Tener en cuenta que el navegador del cliente guarda nombre, teléfono y dirección en el borrador del pedido, y nombre y teléfono en la reserva pendiente (06/12) hasta que se confirma la recepción.
 - [ ] Confirmar qué respaldos incluye el plan de Supabase que se contrate.
 - [ ] **Panel (11/12, día 62):** preguntar si «Iniciar preparación» y «Marcar entregado» deben pedir confirmación u ofrecer «Deshacer» (hoy no se pueden revertir); si el personal gestionará desde el teléfono (convendría una vista en tarjetas para reservas y platos); si el resumen debe mostrar cifras (pedidos pendientes, reservas de hoy), y si necesitan crear platos con varias presentaciones desde el panel (hoy se crean con una sola).
+
+### Eventos (14/12)
+
+- [x] **Usuario:** aplicar `supabase/migrations/202612140001_events.sql` en el SQL Editor del proyecto real y comprobar en **Storage** que existe el bucket `event-images`. *(Hecho el 15/12.)*
+- [x] Crear un evento de prueba desde `/admin/eventos` con un afiche real, abrir la portada en una ventana privada y verificar que sale la ventana. *(Hecho el 15/12 con el evento «CVICHE NUEVO»; queda por eliminarlo cuando termine la prueba.)*
+- [ ] Preguntar al restaurante si quiere afiches verticales (4:5, como Instagram) y quién los diseñará; la ventana los muestra completos en cualquier proporción.
 
 ### Horas reales
 

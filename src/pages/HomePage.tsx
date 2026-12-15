@@ -8,6 +8,7 @@ import locationIcon from '../assets/icons/location.svg'
 import heroTragos from '../assets/images/tragos.jpg'
 import heroPreparacion from '../assets/images/preparacion.jpg'
 import heroRestaurante from '../assets/images/restaurante.jpg'
+import EventPopup from '../components/EventPopup'
 import { restaurantAddress, restaurantMapsUrl } from '../data/restaurant'
 import './HomePage.css'
 
@@ -95,6 +96,7 @@ function HomeHero() {
 export default function HomePage() {
   return (
     <div className="home-page">
+      <EventPopup />
       <HomeHero />
 
       <section className="home-intro" aria-labelledby="home-intro-title">

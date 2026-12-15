@@ -261,3 +261,41 @@ describe('RLS de reservas', () => {
     }
   })
 })
+
+describe('RLS de eventos', () => {
+  const today = "(now() at time zone 'America/Lima')::date"
+  const insertEvents = `insert into public.events (title, image_path, starts_on, ends_on, active) values
+    ('Vigente', '2026-12/vigente.webp', ${today}, ${today}, true),
+    ('Oculto', '2026-12/oculto.webp', ${today}, ${today}, false),
+    ('Pasado', '2026-12/pasado.webp', ${today} - 3, ${today} - 1, true),
+    ('Futuro', '2026-12/futuro.webp', ${today} + 1, ${today} + 2, true)`
+
+  test('solo el administrador crea eventos; el visitante y el personal sin rol no', async () => {
+    await as(anon, () => assert.rejects(db.query(insertEvents), /permission denied/))
+    for (const actor of [staffWithoutRole, spoofedAdmin]) {
+      await as(actor, () => assert.rejects(db.query(insertEvents), /row-level security/))
+    }
+    await as(admin, async () => {
+      await db.query(insertEvents)
+      const { rows } = await db.query('select count(*)::int as total from public.events')
+      assert.equal(rows[0].total, 4)
+    })
+  })
+
+  test('el visitante solo ve eventos activos dentro de sus fechas', async () => {
+    await as(anon, async () => {
+      const { rows } = await db.query('select title from public.events')
+      assert.deepEqual(rows.map((row) => row.title), ['Vigente'])
+      const result = await db.query("update public.events set title = 'X'").catch((error) => error)
+      assert.match(String(result.message ?? ''), /permission denied/)
+    })
+  })
+
+  test('la base de datos rechaza fechas invertidas y rutas de afiche inválidas', async () => {
+    await as(admin, async () => {
+      await assert.rejects(db.query(`insert into public.events (title, image_path, starts_on, ends_on) values ('Mal', '2026-12/a.webp', ${today}, ${today} - 1)`), /check constraint/)
+      await assert.rejects(db.query(`insert into public.events (title, image_path, starts_on, ends_on) values ('Mal', '../a.exe', ${today}, ${today})`), /check constraint/)
+      await assert.rejects(db.query(`insert into public.events (title, image_path, starts_on, ends_on, link_path) values ('Mal', '2026-12/a.webp', ${today}, ${today}, 'https://x.y')`), /check constraint/)
+    })
+  })
+})

@@ -3,11 +3,14 @@ import { supabase } from '../../config/supabaseClient'
 import { useAuth } from '../../context/AuthContext'
 import './AdminLayout.css'
 
+const adminMainId = 'admin-main'
+
 const sections = [
   { to: '/admin', label: 'Resumen', icon: 'R', end: true },
   { to: '/admin/pedidos', label: 'Pedidos', icon: 'P' },
   { to: '/admin/reservas', label: 'Reservas', icon: 'A' },
   { to: '/admin/carta', label: 'Carta', icon: 'C' },
+  { to: '/admin/eventos', label: 'Eventos', icon: 'E' },
 ]
 
 const sectionNames: Record<string, string> = {
@@ -15,6 +18,7 @@ const sectionNames: Record<string, string> = {
   '/admin/pedidos': 'Pedidos',
   '/admin/reservas': 'Reservas',
   '/admin/carta': 'Carta',
+  '/admin/eventos': 'Eventos',
 }
 
 export default function AdminLayout() {
@@ -30,7 +34,7 @@ export default function AdminLayout() {
 
   return (
     <div className="admin-shell">
-      <a className="admin-skip-link" href="#admin-main">Saltar al contenido</a>
+      <a className="admin-skip-link" href={`#${adminMainId}`}>Saltar al contenido</a>
       <aside className="admin-sidebar" aria-label="Navegación administrativa">
         <Link className="admin-brand" to="/admin">
           <span className="admin-brand-mark" aria-hidden="true">A</span>
@@ -69,7 +73,7 @@ export default function AdminLayout() {
             <button className="admin-logout-button" type="button" onClick={handleSignOut}>Cerrar sesión</button>
           </div>
         </header>
-        <main className="admin-main" id="admin-main" tabIndex={-1}>
+        <main className="admin-main" id={adminMainId} tabIndex={-1}>
           <Outlet />
         </main>
       </div>
