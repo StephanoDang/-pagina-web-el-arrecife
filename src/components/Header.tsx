@@ -2,11 +2,13 @@ import { Link, NavLink } from 'react-router'
 import { useCart } from '../hooks/useCart'
 import MenuIcon from './MenuIcon'
 import separatorMark from '../assets/icons/separator-mark.svg'
+import logo from '../assets/images/logo/logo-160.png'
 
 const navigation = [
   { to: '/', label: 'Inicio' },
   { to: '/carta', label: 'Carta' },
   { to: '/pedidos', label: 'Pedidos' },
+  { to: '/promociones', label: 'Promociones' },
   { to: '/eventos', label: 'Eventos' },
 ]
 
@@ -17,9 +19,8 @@ function Header({ onOpenCart, cartOpen }: { onOpenCart: () => void; cartOpen: bo
     <header className="site-header">
       <div className="header-content">
         <div className="header-brand">
-          <Link className="wordmark" to="/">
-            <span className="wordmark-name">El Arrecife</span>{' '}
-            <span className="wordmark-description">de Mamafé</span>
+          <Link className="header-logo" to="/">
+            <img src={logo} alt="El Arrecife de Mamafé, inicio" width="160" height="160" />
           </Link>
           <span className="header-badge">Comas</span>
         </div>

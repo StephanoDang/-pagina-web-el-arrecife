@@ -2,13 +2,14 @@ import { Link } from 'react-router'
 import AdminDishManagementPage from './AdminDishManagementPage'
 import AdminEventManagementPage from './AdminEventManagementPage'
 import AdminOrderManagementPage from './AdminOrderManagementPage'
+import AdminPromotionManagementPage from './AdminPromotionManagementPage'
 import AdminReservationManagementPage from './AdminReservationManagementPage'
 
 const sectionContent = {
   inicio: {
     eyebrow: 'PANEL DE CONTROL',
     title: 'Todo el restaurante, desde un solo lugar.',
-    description: 'Aquí podrás revisar la actividad y acceder rápidamente a los pedidos, las reservas, la carta y los eventos.',
+    description: 'Aquí podrás revisar la actividad y acceder rápidamente a los pedidos, las reservas, la carta, los eventos y las promociones.',
   },
   pedidos: {
     eyebrow: 'VENTAS',
@@ -30,6 +31,11 @@ const sectionContent = {
     title: 'Eventos',
     description: 'Afiches de eventos que se muestran al abrir la página de inicio.',
   },
+  promociones: {
+    eyebrow: 'CONTENIDO',
+    title: 'Promociones',
+    description: 'Promociones con imagen y precio que se muestran en la web.',
+  },
   'no-encontrado': {
     eyebrow: 'PÁGINA NO ENCONTRADA',
     title: 'No encontramos esta sección.',
@@ -44,6 +50,7 @@ export default function AdminSection({ section }: { section: AdminSectionKey }) 
   if (section === 'pedidos') return <AdminOrderManagementPage />
   if (section === 'reservas') return <AdminReservationManagementPage />
   if (section === 'eventos') return <AdminEventManagementPage />
+  if (section === 'promociones') return <AdminPromotionManagementPage />
 
   const content = sectionContent[section]
 
@@ -58,6 +65,7 @@ export default function AdminSection({ section }: { section: AdminSectionKey }) 
           <Link to="/admin/reservas"><span aria-hidden="true">↗</span> Revisar reservas</Link>
           <Link to="/admin/carta"><span aria-hidden="true">↗</span> Administrar carta</Link>
           <Link to="/admin/eventos"><span aria-hidden="true">↗</span> Publicar un evento</Link>
+          <Link to="/admin/promociones"><span aria-hidden="true">↗</span> Publicar una promoción</Link>
         </div>
       )}
     </section>

@@ -299,3 +299,44 @@ describe('RLS de eventos', () => {
     })
   })
 })
+
+describe('RLS de promociones', () => {
+  const today = "(now() at time zone 'America/Lima')::date"
+  const insertPromotions = `insert into public.promotions (title, price, image_path, starts_on, ends_on, active) values
+    ('Vigente', 45.50, '2026-12/vigente.webp', ${today}, ${today}, true),
+    ('Sin precio', null, '2026-12/sin-precio.webp', ${today}, ${today} + 3, true),
+    ('Oculta', 20, '2026-12/oculta.webp', ${today}, ${today}, false),
+    ('Pasada', 20, '2026-12/pasada.webp', ${today} - 3, ${today} - 1, true),
+    ('Futura', 20, '2026-12/futura.webp', ${today} + 1, ${today} + 2, true)`
+
+  test('solo el administrador crea promociones; el visitante y el personal sin rol no', async () => {
+    await as(anon, () => assert.rejects(db.query(insertPromotions), /permission denied/))
+    for (const actor of [staffWithoutRole, spoofedAdmin]) {
+      await as(actor, () => assert.rejects(db.query(insertPromotions), /row-level security/))
+    }
+    await as(admin, async () => {
+      await db.query(insertPromotions)
+      const { rows } = await db.query('select count(*)::int as total from public.promotions')
+      assert.equal(rows[0].total, 5)
+    })
+  })
+
+  test('el visitante solo ve promociones activas dentro de sus fechas y no puede cambiarlas', async () => {
+    await as(anon, async () => {
+      const { rows } = await db.query('select title, price from public.promotions order by title')
+      assert.deepEqual(rows.map((row) => [row.title, row.price === null ? null : Number(row.price)]), [['Sin precio', null], ['Vigente', 45.5]])
+      const result = await db.query("update public.promotions set price = 1").catch((error) => error)
+      assert.match(String(result.message ?? ''), /permission denied/)
+    })
+  })
+
+  test('la base de datos rechaza precios inválidos, fechas invertidas y rutas de imagen inválidas', async () => {
+    await as(admin, async () => {
+      for (const price of ['0', '-5', '10000']) {
+        await assert.rejects(db.query(`insert into public.promotions (title, price, image_path, starts_on, ends_on) values ('Mal', ${price}, '2026-12/a.webp', ${today}, ${today})`), /check constraint/)
+      }
+      await assert.rejects(db.query(`insert into public.promotions (title, image_path, starts_on, ends_on) values ('Mal', '2026-12/a.webp', ${today}, ${today} - 1)`), /check constraint/)
+      await assert.rejects(db.query(`insert into public.promotions (title, image_path, starts_on, ends_on) values ('Mal', '../a.exe', ${today}, ${today})`), /check constraint/)
+    })
+  })
+})

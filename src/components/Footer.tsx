@@ -12,6 +12,7 @@ const siteLinks = [
   { to: '/', label: 'Inicio' },
   { to: '/carta', label: 'La carta' },
   { to: '/pedidos', label: 'Pedidos' },
+  { to: '/promociones', label: 'Promociones' },
   { to: '/eventos', label: 'Eventos' },
   { to: '/reservas', label: 'Reservas' },
 ]

@@ -11,6 +11,7 @@ const sections = [
   { to: '/admin/reservas', label: 'Reservas', icon: 'A' },
   { to: '/admin/carta', label: 'Carta', icon: 'C' },
   { to: '/admin/eventos', label: 'Eventos', icon: 'E' },
+  { to: '/admin/promociones', label: 'Promociones', icon: '%' },
 ]
 
 const sectionNames: Record<string, string> = {
@@ -19,6 +20,7 @@ const sectionNames: Record<string, string> = {
   '/admin/reservas': 'Reservas',
   '/admin/carta': 'Carta',
   '/admin/eventos': 'Eventos',
+  '/admin/promociones': 'Promociones',
 }
 
 export default function AdminLayout() {

@@ -53,6 +53,25 @@
   margin-right: auto;
 }
 
+.header-logo {
+  display: block;
+  flex: none;
+  border-radius: 50%;
+}
+
+.header-logo img {
+  display: block;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--color-white);
+}
+
+.header-logo:focus-visible {
+  outline: 3px solid var(--color-bondi);
+  outline-offset: 4px;
+}
+
 .wordmark {
   display: flex;
   flex-direction: column;
@@ -384,7 +403,9 @@
 
 /* ---------- Móvil ---------- */
 
-@media (max-width: 700px) {
+/* Encabezado en dos filas (logo, «Reservar» y carrito arriba; menú debajo): con cinco
+   opciones, el menú en una sola fila ya no cabe por debajo de ~860 px. */
+@media (max-width: 860px) {
   .header-content {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
@@ -400,6 +421,11 @@
 
   .wordmark {
     font-size: 24px;
+  }
+
+  .header-logo img {
+    width: 56px;
+    height: 56px;
   }
 
   .wordmark-description {
@@ -440,19 +466,24 @@
     grid-row: 1;
   }
 
+  /* Cinco opciones en una fila; si una pantalla muy estrecha no las acoge, se desliza. */
   .nav-list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .nav-link {
     justify-content: center;
-    width: 100%;
     padding-inline: 4px;
-    font-size: 13px;
-    letter-spacing: 1.5px;
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
   }
+}
 
+@media (max-width: 700px) {
   .site-footer {
     padding-inline: 16px;
   }
@@ -470,6 +501,12 @@
 
 /* Móviles estrechos (320–374 px): la marca y «Reservar» no caben juntos con el tamaño anterior. */
 @media (max-width: 374px) {
+  .nav-link {
+    padding-inline: 2px;
+    font-size: 11px;
+    letter-spacing: 0.3px;
+  }
+
   .header-content {
     column-gap: 8px;
   }

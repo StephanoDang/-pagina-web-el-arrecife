@@ -1,0 +1,20 @@
+/* Página pública de promociones. */
+
+.promotions-page { max-width: 1200px; padding-block: clamp(32px, 6vw, 64px); }
+.promotions-eyebrow { margin: 0 0 12px; color: #56657a; font-size: 0.875rem; }
+.promotions-page h1 { margin: 0; color: var(--site-ink); font-size: clamp(1.75rem, 4vw, 2.2rem); font-weight: 400; letter-spacing: var(--tracking-title); text-transform: uppercase; }
+.promotions-intro { margin: 16px 0 36px; color: #56657a; line-height: 1.6; }
+.promotions-status { margin: 0; color: var(--site-ink); }
+.promotions-message { display: grid; justify-items: start; gap: 16px; padding: 20px; background: #e8ebf0; color: var(--site-ink); line-height: 1.6; }
+.promotions-message p { margin: 0; }
+.promotions-message.is-error { background: #f8ece9; color: #8b352e; }
+.promotions-message .site-primary-link { font: inherit; font-size: 14px; border: 0; cursor: pointer; }
+
+.promotions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
+.promotions-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+
+.site-primary-link.is-outline { border: 1px solid var(--site-ink); color: var(--site-ink); background: transparent; }
+
+@media (max-width: 600px) {
+  .promotions-actions .site-primary-link { flex: 1 1 100%; }
+}

@@ -67,6 +67,7 @@ Las cuentas de producción deben pertenecer al jefe/empresa; el desarrollador pa
 
 - [x] **Usuario:** aplicar `supabase/migrations/202612140001_events.sql` en el SQL Editor del proyecto real y comprobar en **Storage** que existe el bucket `event-images`. *(Hecho el 15/12.)*
 - [x] Crear un evento de prueba desde `/admin/eventos` con un afiche real, abrir la portada en una ventana privada y verificar que sale la ventana. *(Hecho el 15/12 con el evento «CVICHE NUEVO»; queda por eliminarlo cuando termine la prueba.)*
+- [ ] **Usuario:** aplicar `supabase/migrations/202612150001_promotions.sql` en el SQL Editor del proyecto real, comprobar en **Storage** que existe el bucket `promotion-images` y crear una promoción de prueba desde `/admin/promociones`.
 - [ ] Preguntar al restaurante si quiere afiches verticales (4:5, como Instagram) y quién los diseñará; la ventana los muestra completos en cualquier proporción.
 
 ### Horas reales

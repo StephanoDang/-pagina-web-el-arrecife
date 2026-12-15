@@ -8,8 +8,18 @@ import locationIcon from '../assets/icons/location.svg'
 import heroTragos from '../assets/images/tragos.jpg'
 import heroPreparacion from '../assets/images/preparacion.jpg'
 import heroRestaurante from '../assets/images/restaurante.jpg'
+import comensalesFamilia from '../assets/images/portada/comensales-familia.jpg'
+import comensalesMesa from '../assets/images/portada/comensales-mesa-redonda.jpg'
+import comensalesGrupo from '../assets/images/portada/comensales-grupo.jpg'
+import fachada from '../assets/images/portada/fachada.jpg'
+import platoSeco from '../assets/images/portada/plato-seco.jpg'
+import platoArroz from '../assets/images/portada/plato-arroz-con-mariscos.jpg'
+import platoGuiso from '../assets/images/portada/plato-guiso-con-frejoles.jpg'
+import platoCausa from '../assets/images/portada/plato-causa-con-lomo.jpg'
 import EventPopup from '../components/EventPopup'
-import { restaurantAddress, restaurantMapsUrl } from '../data/restaurant'
+import PhotoRotator, { type RotatorPhoto } from '../components/PhotoRotator'
+import HomePromotions from '../components/HomePromotions'
+import { restaurantAddress, restaurantMapEmbedUrl, restaurantMapsUrl } from '../data/restaurant'
 import './HomePage.css'
 
 // Fotos del carrusel (verticales 1200 × 1600). Se muestran completas; en pantallas anchas,
@@ -35,13 +45,22 @@ const menuLinks = [
   { to: '/carta?categoria=bebidas', label: 'Bebidas' },
 ]
 
-function PhotoSlot({ label, className = '' }: { label: string; className?: string }) {
-  return (
-    <div className={`photo-slot ${className}`} role="img" aria-label={`Espacio reservado para foto. ${label}`}>
-      <span aria-hidden="true">{label}</span>
-    </div>
-  )
-}
+const guestPhotos: RotatorPhoto[] = [
+  { src: comensalesFamilia, alt: 'Familia sonriendo alrededor de una mesa larga con platos y jarras de chicha morada' },
+  { src: comensalesMesa, alt: 'Cuatro amigos en una mesa redonda con chicharrón de pescado y chicha morada' },
+  { src: comensalesGrupo, alt: 'Grupo grande celebrando en una mesa larga del salón, con el logo de El Arrecife en la pared' },
+]
+
+const dishPhotos: RotatorPhoto[] = [
+  { src: platoArroz, alt: 'Arroz con mariscos cubierto de salsa blanca, queso rallado y conchas de abanico' },
+  { src: platoSeco, alt: 'Plato criollo en salsa con sarza de cebolla, servido en una fuente azul' },
+  { src: platoCausa, alt: 'Causa de papa amarilla con palta, coronada con lomo saltado' },
+  { src: platoGuiso, alt: 'Guiso criollo con frejoles, arroz blanco y sarza de cebolla' },
+]
+
+const facadePhotos: RotatorPhoto[] = [
+  { src: fachada, alt: 'Fachada de El Arrecife de Mamafé en Av. El Maestro Peruano 570, con su letrero iluminado y balcones' },
+]
 
 function SectionSeparator() {
   return (
@@ -108,14 +127,16 @@ export default function HomePage() {
               <p>Cebiches, jaleas, arroces y los clásicos criollos de nuestra carta. Algo para cada antojo.</p>
             </div>
           </div>
-          <PhotoSlot label="Foto del ambiente o de los comensales" className="photo-slot-portrait" />
+          <PhotoRotator photos={guestPhotos} label="Fotos de nuestros comensales" className="photo-frame-guests" intervalMs={10_000} />
         </div>
       </section>
+
+      <HomePromotions />
 
       <section className="home-band home-menu" aria-labelledby="home-menu-title">
         <SectionSeparator />
         <div className="home-split">
-          <PhotoSlot label="Foto de un plato de la carta" className="photo-slot-square" />
+          <PhotoRotator photos={dishPhotos} label="Fotos de platos de la carta" className="photo-slot-square" intervalMs={5_000} />
           <div className="home-presentation">
             <h2 className="home-title" id="home-menu-title">La carta</h2>
             <p className="home-copy">Platos del mar, cocina peruana, piqueos para compartir y bebidas para brindar.</p>
@@ -144,7 +165,16 @@ export default function HomePage() {
               <li><ArrowLink to="/pedidos">Hacer un pedido</ArrowLink></li>
             </ul>
           </div>
-          <PhotoSlot label="Foto de la fachada o del salón" className="photo-slot-portrait" />
+          <PhotoRotator photos={facadePhotos} label="Fachada del restaurante" className="photo-slot-portrait" />
+        </div>
+        <div className="home-map">
+          {/* Se carga solo cuando la persona llega a esta sección. */}
+          <iframe src={restaurantMapEmbedUrl} title={`Mapa de Google con la ubicación de El Arrecife: ${restaurantAddress}`}
+            loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          <a className="home-arrow-link home-map-link" href={restaurantMapsUrl} target="_blank" rel="noreferrer">
+            Abrir en Google Maps<span className="visually-hidden"> (se abre en una pestaña nueva)</span>
+            <img src={doubleChevron} alt="" width="20" height="17" />
+          </a>
         </div>
       </section>
     </div>

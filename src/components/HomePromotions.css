@@ -1,0 +1,40 @@
+/* Franja de promociones en la portada (entre la introducción y la carta). */
+
+.home-promotions {
+  padding: var(--space-5) var(--home-gutter, 24px);
+  background: #e8ebf0;
+}
+
+.home-promotions-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  width: min(100%, 1200px);
+  margin: 0 auto 32px;
+}
+
+.home-promotions-heading .home-title {
+  color: var(--site-ink);
+}
+
+.home-promotions-all {
+  color: var(--site-ink);
+  font-size: 14px;
+  letter-spacing: var(--tracking-nav);
+  text-transform: uppercase;
+  text-underline-offset: 6px;
+}
+
+.home-promotions-list {
+  display: grid;
+  /* Hasta 3 por fila en escritorio (3 × 330 px + huecos caben en 1088 px a 1280 de ancho). */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 330px));
+  justify-content: center;
+  gap: 24px;
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}

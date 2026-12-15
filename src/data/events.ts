@@ -81,8 +81,8 @@ export function pickCurrentEvent(events: readonly SiteEvent[], today: string): S
     .sort((left, right) => right.startsOn.localeCompare(left.startsOn) || left.endsOn.localeCompare(right.endsOn))[0] ?? null
 }
 
-/** Panel: primero lo que está en la web, luego lo programado y al final lo pasado u oculto. */
-export function sortAdminEvents(events: readonly SiteEvent[], today: string): SiteEvent[] {
+/** Panel (eventos y promociones): primero lo que está en la web, luego lo programado y al final lo pasado u oculto. */
+export function sortAdminEvents<T extends Pick<SiteEvent, 'active' | 'startsOn' | 'endsOn'>>(events: readonly T[], today: string): T[] {
   const rank: Record<EventStatus, number> = { visible: 0, scheduled: 1, ended: 2, hidden: 3 }
   return [...events].sort((left, right) => rank[getEventStatus(left, today)] - rank[getEventStatus(right, today)]
     || right.startsOn.localeCompare(left.startsOn))

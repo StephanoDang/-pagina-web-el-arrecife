@@ -25,31 +25,17 @@
   text-transform: uppercase;
 }
 
-/* Espacio reservado para fotos */
-.photo-slot {
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background:
-    repeating-linear-gradient(135deg, #ffffff08 0 12px, transparent 12px 24px),
-    var(--color-san-juan);
-  color: #ffffffb3;
-  font-size: 12px;
-  letter-spacing: 2px;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.photo-slot span {
-  max-width: 24ch;
-  padding: 10px 14px;
-  border: 1px dashed #ffffff66;
-}
-
+/* Marcos de las fotos de la portada (ver PhotoRotator). */
 .photo-slot-portrait {
   width: min(100%, 440px);
   aspect-ratio: 440 / 550;
   flex-shrink: 0;
+}
+.photo-frame-guests {
+  /* Más grande que los otros marcos: dos de las tres fotos de comensales son horizontales. */
+  flex: 0 1 640px;
+  min-width: 0;
+  aspect-ratio: 6 / 5;
 }
 
 .photo-slot-square {
@@ -166,7 +152,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(var(--space-3), 11.5vw, 221px);
+  /* Hueco menor que en las bandas: deja más ancho a la foto de comensales. */
+  gap: clamp(var(--space-3), 6vw, 120px);
 }
 
 .home-intro-copy {
@@ -190,16 +177,6 @@
   letter-spacing: 0.21px;
 }
 
-.home-intro .photo-slot {
-  background-color: #d9dee6;
-  background-image: repeating-linear-gradient(135deg, #021b340a 0 12px, transparent 12px 24px);
-  color: #263864b3;
-}
-
-.home-intro .photo-slot span {
-  border-color: #26386466;
-}
-
 /* Bandas oscuras con foto y texto */
 .home-band {
   display: grid;
@@ -213,8 +190,22 @@
   background: var(--color-san-juan);
 }
 
-.home-location .photo-slot {
-  background-color: var(--color-cloud-burst);
+/* Mapa del local, debajo de la dirección y la fachada. */
+.home-map {
+  width: min(100%, 1400px);
+  margin-inline: auto;
+}
+
+.home-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 38vw, 460px);
+  border: 0;
+  background: var(--color-cloud-burst);
+}
+
+.home-map-link {
+  margin-top: 16px;
 }
 
 .section-separator {
@@ -343,8 +334,15 @@
   }
 
   .photo-slot-portrait,
-  .photo-slot-square {
+  .photo-slot-square,
+  .photo-frame-guests {
     margin-inline: auto;
+  }
+
+  /* En columna, «flex-basis» mediría la altura: aquí el marco usa un ancho fijo. */
+  .photo-frame-guests {
+    flex: none;
+    width: min(100%, 640px);
   }
 
   .home-intro,
