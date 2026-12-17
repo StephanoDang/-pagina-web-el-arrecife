@@ -1,9 +1,11 @@
 import { Link } from 'react-router'
+import { useAuth } from '../../context/AuthContext'
 import AdminDishManagementPage from './AdminDishManagementPage'
 import AdminEventManagementPage from './AdminEventManagementPage'
 import AdminOrderManagementPage from './AdminOrderManagementPage'
 import AdminPromotionManagementPage from './AdminPromotionManagementPage'
 import AdminReservationManagementPage from './AdminReservationManagementPage'
+import AdminTeamPage from './AdminTeamPage'
 
 const sectionContent = {
   inicio: {
@@ -36,6 +38,11 @@ const sectionContent = {
     title: 'Promociones',
     description: 'Promociones con imagen y precio que se muestran en la web.',
   },
+  equipo: {
+    eyebrow: 'GERENCIA',
+    title: 'Equipo',
+    description: 'Cuentas del equipo.',
+  },
   'no-encontrado': {
     eyebrow: 'PÁGINA NO ENCONTRADA',
     title: 'No encontramos esta sección.',
@@ -46,11 +53,13 @@ const sectionContent = {
 type AdminSectionKey = keyof typeof sectionContent
 
 export default function AdminSection({ section }: { section: AdminSectionKey }) {
+  const { role } = useAuth()
   if (section === 'carta') return <AdminDishManagementPage />
   if (section === 'pedidos') return <AdminOrderManagementPage />
   if (section === 'reservas') return <AdminReservationManagementPage />
   if (section === 'eventos') return <AdminEventManagementPage />
   if (section === 'promociones') return <AdminPromotionManagementPage />
+  if (section === 'equipo') return <AdminTeamPage />
 
   const content = sectionContent[section]
 
@@ -63,9 +72,10 @@ export default function AdminSection({ section }: { section: AdminSectionKey }) 
         <div className="admin-quick-links" aria-label="Accesos rápidos">
           <Link to="/admin/pedidos"><span aria-hidden="true">↗</span> Revisar pedidos</Link>
           <Link to="/admin/reservas"><span aria-hidden="true">↗</span> Revisar reservas</Link>
-          <Link to="/admin/carta"><span aria-hidden="true">↗</span> Administrar carta</Link>
+          <Link to="/admin/carta"><span aria-hidden="true">↗</span> {role === 'manager' ? 'Administrar carta' : 'Marcar platos agotados'}</Link>
           <Link to="/admin/eventos"><span aria-hidden="true">↗</span> Publicar un evento</Link>
           <Link to="/admin/promociones"><span aria-hidden="true">↗</span> Publicar una promoción</Link>
+          {role === 'manager' && <Link to="/admin/equipo"><span aria-hidden="true">↗</span> Revisar solicitudes del equipo</Link>}
         </div>
       )}
     </section>

@@ -8,7 +8,7 @@ import MenuIcon from './components/MenuIcon'
 import PageLoader from './components/PageLoader'
 import RequireAdmin from './pages/admin/RequireAdmin'
 import { preloadWhenIdle } from './lazyPage'
-import { AdminLayout, AdminLoginPage, AdminSection, EventsPage, MenuPage, OrderPage, PromotionsPage, publicPages, ReservationPage } from './pages/lazyPages'
+import { AdminLayout, AdminLoginPage, AdminNewPasswordPage, AdminPasswordResetPage, AdminSection, AdminSignupPage, EventsPage, MenuPage, OrderPage, PromotionsPage, publicPages, ReservationPage } from './pages/lazyPages'
 import './App.css'
 
 const mainContentId = 'contenido'
@@ -31,6 +31,9 @@ function App() {
     <PageLoader resetKey={pathname}>
       <Routes>
         <Route path="/admin/login" element={<AdminLoginPage />} />
+        <Route path="/admin/registro" element={<AdminSignupPage />} />
+        <Route path="/admin/recuperar" element={<AdminPasswordResetPage />} />
+        <Route path="/admin/nueva-contrasena" element={<AdminNewPasswordPage />} />
         <Route element={<RequireAdmin />}>
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminSection section="inicio" />} />
@@ -39,6 +42,7 @@ function App() {
             <Route path="carta" element={<AdminSection section="carta" />} />
             <Route path="eventos" element={<AdminSection section="eventos" />} />
             <Route path="promociones" element={<AdminSection section="promociones" />} />
+            <Route path="equipo" element={<AdminSection section="equipo" />} />
             <Route path="*" element={<AdminSection section="no-encontrado" />} />
           </Route>
         </Route>

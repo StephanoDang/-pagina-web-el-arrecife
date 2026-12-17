@@ -94,6 +94,8 @@ flowchart TB
   main --> router["BrowserRouter"] --> cart["CartProvider<br/>(carrito + LocalStorage)"] --> authp["AuthProvider<br/>(sesión y rol admin)"] --> app["App<br/>PageLoader + Routes"]
 
   app --> login["/admin/login<br/>AdminLoginPage"]
+  app --> signup["/admin/registro<br/>AdminSignupPage"]
+  app --> pwd["/admin/recuperar y /admin/nueva-contrasena<br/>AdminPasswordPages"]
   app --> guard["RequireAdmin"]
   guard --> layout["AdminLayout<br/>menú lateral y barra superior"]
   layout --> section["AdminSection"]
@@ -103,7 +105,8 @@ flowchart TB
   section --> sCarta["carta → AdminDishManagementPage<br/>└ AdminDishFilterBar, AdminDishFormFields"]
   section --> sEventos["eventos → AdminEventManagementPage"]
   section --> sPromos["promociones → AdminPromotionManagementPage"]
-  sPedidos & sReservas & sCarta & sEventos & sPromos -.-> adminUi["components/: AdminTable, AdminModal,<br/>AdminButton, AdminPagination, AdminSyncStatus"]
+  section --> sEquipo["equipo → AdminTeamPage<br/>(solo gerente)"]
+  sPedidos & sReservas & sCarta & sEventos & sPromos & sEquipo -.-> adminUi["components/: AdminTable, AdminModal,<br/>AdminButton, AdminPagination, AdminSyncStatus"]
 
   app --> site["PublicSite"]
   site --> header["Header (logo, menú, botón carrito)"]
@@ -223,19 +226,22 @@ sequenceDiagram
 
 ## 7. Panel administrativo
 
-Ocultar las rutas en React no protege los datos: la protección real son las políticas RLS, que solo dejan leer pedidos y reservas a un token con `app_metadata.role = "admin"`. Los disparadores solo permiten cambiar el estado siguiendo las transiciones válidas.
+Ocultar las rutas en React no protege los datos: la protección real son las políticas RLS. Desde el 17/12 hay dos tipos de cuenta, guardados en la tabla `staff_members`: **gerente** (todo, incluida la carta con sus precios y la sección «Equipo») y **trabajador** (pedidos, reservas, eventos y promociones; en la carta solo cambia la disponibilidad). Toda cuenta nueva queda pendiente hasta que un gerente la aprueba. Los disparadores solo permiten cambiar el estado siguiendo las transiciones válidas.
 
 ```mermaid
 flowchart TB
+  nuevo(["Persona nueva"]) --> signupP["AdminSignupPage<br/>nombre, teléfono, correo,<br/>contraseña y tipo pedido"]
+  signupP -- "auth.signUp" --> trgNew["disparador handle_new_staff_signup<br/>staff_members: status = pending"]
+  trgNew --> equipo["AdminTeamPage (gerente)<br/>set_staff_access: aprobar como<br/>gerente o trabajador, rechazar, desactivar;<br/>delete_staff_member: eliminar"]
   user(["Personal"]) --> loginP["AdminLoginPage<br/>correo y contraseña"]
-  loginP --> authp["AuthProvider<br/>signInWithPassword + getUser"]
-  authp --> role{"¿app_metadata.role<br/>= admin?"}
-  role -- "no" --> out["cierra la sesión<br/>y muestra error"]
-  role -- "sí" --> guard["RequireAdmin → AdminLayout"]
+  loginP --> authp["AuthProvider<br/>signInWithPassword +<br/>rpc current_staff_access"]
+  authp --> role{"¿cuenta aprobada?"}
+  role -- "no: pendiente,<br/>rechazada o desactivada" --> out["cierra la sesión<br/>y explica el motivo"]
+  role -- "sí: gerente o trabajador" --> guard["RequireAdmin → AdminLayout<br/>(menú según el tipo de cuenta)"]
   guard --> lista["Página de la sección<br/>(pedidos, reservas, eventos, promociones)"]
   lista --> hook["useRemoteCollection<br/>carga inicial, cada 30 s y al volver a la pestaña;<br/>conserva la lista si falla"]
   hook --> rem["adminRemote.ts · eventRemote.ts · promotionRemote.ts"]
-  rem -- "GET con token" --> rls{"RLS<br/>is_restaurant_admin()"}
+  rem -- "GET con token" --> rls{"RLS<br/>is_restaurant_admin() / is_restaurant_manager()<br/>(current_staff_role)"}
   rls --> tablas[("orders, order_items,<br/>reservations, events, promotions")]
   lista -- "cambiar estado" --> patch["PATCH ... where id = x and status = actual"]
   patch --> trg["disparadores<br/>enforce_order_status_transition<br/>enforce_reservation_status_transition"]
@@ -301,7 +307,7 @@ flowchart LR
 
 ## 9. Modelo de datos
 
-Tablas de `supabase/migrations/`. Los importes se guardan en céntimos (enteros) salvo el precio opcional de las promociones. `restaurant_locations` existe pero no se usa: hay una sola sede.
+Tablas de `supabase/migrations/` (12, incluida `staff_members`, cuyo `user_id` es el de Authentication). Los importes se guardan en céntimos (enteros) salvo el precio opcional de las promociones. `restaurant_locations` existe pero no se usa: hay una sola sede.
 
 ```mermaid
 erDiagram
@@ -313,6 +319,7 @@ erDiagram
   dish_presentations |o--o{ order_items : "referencia (opcional)"
   restaurant_locations |o--o{ orders : "sin uso"
   restaurant_locations |o--o{ reservations : "sin uso"
+  staff_members |o--o{ staff_members : "revisada por"
 
   menu_categories {
     uuid id PK
@@ -403,6 +410,16 @@ erDiagram
     date ends_on
     bool active
   }
+  staff_members {
+    uuid user_id PK
+    text email
+    text full_name
+    text phone
+    text requested_role
+    text role
+    text status
+    uuid reviewed_by FK
+  }
   restaurant_locations {
     uuid id PK
     text address
@@ -417,7 +434,7 @@ erDiagram
 | Entrada y rutas | `src/main.tsx`, `src/App.tsx`, `src/lazyPage.ts`, `src/pages/lazyPages.ts` |
 | Configuración de Supabase | `src/config/supabase.ts`, `src/config/supabaseClient.ts` |
 | Carrito | `src/context/CartContext.ts`, `src/context/CartProvider.tsx`, `src/hooks/useCart.ts`, `src/data/addCartItem.ts`, `src/data/cartItems.ts`, `src/data/cartStorage.ts`, `src/data/cartTotals.ts`, `src/types/cart.ts`, `src/components/CartDrawer.tsx` |
-| Sesión del panel | `src/context/AuthContext.ts`, `src/context/AuthProvider.tsx`, `src/context/adminAccess.ts`, `src/pages/admin/RequireAdmin.tsx`, `src/pages/admin/AdminLoginPage.tsx`, `src/pages/admin/AdminLayout.tsx`, `src/pages/admin/AdminSection.tsx` |
+| Sesión del panel y cuentas del equipo | `src/context/AuthContext.ts`, `src/context/AuthProvider.tsx`, `src/context/adminAccess.ts`, `src/context/authRedirect.ts`, `src/data/staff.ts`, `src/data/remote/staffRemote.ts`, `src/pages/admin/AdminSignupPage.tsx`, `src/pages/admin/AdminPasswordPages.tsx`, `src/pages/admin/AdminTeamPage.tsx`, `src/pages/admin/RequireAdmin.tsx`, `src/pages/admin/AdminLoginPage.tsx`, `src/pages/admin/AdminLayout.tsx`, `src/pages/admin/AdminSection.tsx` |
 | Carta | `src/data/menu.ts`, `src/data/menuStore.ts`, `src/data/validateMenu.ts`, `src/data/filterMenu.ts`, `src/data/imageSources.ts`, `src/data/remote/menuRemote.ts`, `src/types/menu.ts`, `src/pages/MenuPage.tsx`, `src/components/MenuCategories.tsx`, `src/components/DishCard.tsx`, `src/components/MenuIcon.tsx` |
 | Pedidos | `src/data/orderDraft.ts`, `src/data/publicCodes.ts`, `src/data/remote/orderRemote.ts`, `src/pages/OrderPage.tsx`, `src/pages/order/OrderReview.tsx`, `src/pages/order/OrderReceived.tsx`, `src/pages/order/orderFormat.ts` |
 | Reservas | `src/data/reservationDraft.ts`, `src/data/reservationPending.ts`, `src/data/reservationValidation.ts`, `src/data/remote/reservationRemote.ts`, `src/pages/ReservationPage.tsx`, `src/pages/reservation/ReservationSummary.tsx` |
@@ -428,7 +445,7 @@ erDiagram
 | Eventos | `src/data/events.ts`, `src/data/eventImage.ts`, `src/data/remote/eventRemote.ts`, `src/components/EventPopup.tsx`, `src/pages/EventsPage.tsx`, `src/pages/admin/AdminEventManagementPage.tsx` |
 | Promociones | `src/data/promotions.ts`, `src/data/remote/promotionRemote.ts`, `src/hooks/usePublicPromotions.ts`, `src/components/HomePromotions.tsx`, `src/components/PromotionCard.tsx`, `src/pages/PromotionsPage.tsx`, `src/pages/admin/AdminPromotionManagementPage.tsx` |
 | Portada y marco del sitio | `src/pages/HomePage.tsx`, `src/components/PhotoRotator.tsx`, `src/components/Header.tsx`, `src/components/Footer.tsx`, `src/components/PageLoader.tsx`, `src/data/restaurant.ts` |
-| Base de datos | `supabase/migrations/202611230001_shared_data_and_rls.sql`, `supabase/migrations/202611230002_catalog_codes_and_order_rpc.sql`, `supabase/migrations/202611300001_connected_operations.sql`, `supabase/migrations/202612070001_reservation_abuse_limits.sql`, `supabase/migrations/202612140001_events.sql`, `supabase/migrations/202612150001_promotions.sql`, `supabase/seed.sql` |
+| Base de datos | `supabase/migrations/202611230001_shared_data_and_rls.sql`, `supabase/migrations/202611230002_catalog_codes_and_order_rpc.sql`, `supabase/migrations/202611300001_connected_operations.sql`, `supabase/migrations/202612070001_reservation_abuse_limits.sql`, `supabase/migrations/202612140001_events.sql`, `supabase/migrations/202612150001_promotions.sql`, `supabase/migrations/202612170001_staff_accounts.sql`, `supabase/migrations/202612180001_staff_delete.sql`, `supabase/seed.sql` |
 
 ### Diferencias encontradas al contrastar
 

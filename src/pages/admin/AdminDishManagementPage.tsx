@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useContext, useEffect, useMemo, useState, type FormEvent } from 'react'
 import type { Dish } from '../../types/menu'
 import { menuCategories } from '../../data/menu'
 import { refreshMenu, setMenuDishes, useMenuDishes, useMenuSyncState } from '../../data/menuStore'
 import { supabase } from '../../config/supabaseClient'
+import { AuthContext } from '../../context/AuthContext'
 import { createDishCode, saveRemoteDish, setRemoteDishAvailability } from '../../data/remote/menuRemote'
 import AdminSyncStatus from './components/AdminSyncStatus'
 import AdminButton from './components/AdminButton'
@@ -38,6 +39,8 @@ export default function AdminDishManagementPage() {
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState('')
   const syncState = useMenuSyncState()
+  // El trabajador solo marca platos disponibles o agotados; precios y datos, el gerente.
+  const canEdit = useContext(AuthContext)?.role !== 'staff'
 
   // El administrador ve también los platos desactivados: recargar con su sesión.
   useEffect(() => { void refreshMenu() }, [])
@@ -68,7 +71,7 @@ export default function AdminDishManagementPage() {
       header: 'Acciones',
       render: (dish) => (
         <div className="admin-dish-actions">
-          <AdminButton aria-label={`Editar ${dish.name}`} onClick={() => startEditing(dish)}>Editar</AdminButton>
+          {canEdit && <AdminButton aria-label={`Editar ${dish.name}`} onClick={() => startEditing(dish)}>Editar</AdminButton>}
           {dish.available
             ? <AdminButton aria-label={`Desactivar ${dish.name}`} onClick={() => setDishPendingDeactivation(dish)} variant="danger">Desactivar</AdminButton>
             : <AdminButton aria-label={`Reactivar ${dish.name}`} onClick={() => restoreDish(dish)}>Reactivar</AdminButton>}
@@ -203,8 +206,9 @@ export default function AdminDishManagementPage() {
           <h2 id="admin-dishes-title">Gestión de platos</h2>
           <p>{client ? 'Administra los platos de la carta compartida. Los cambios se ven en la carta pública de todos los dispositivos.' : 'Administra los platos de la carta. Los cambios se conservan en LocalStorage de este navegador.'}</p>
         </div>
-        <AdminButton onClick={() => { setForm(initialForm); setEditingDishId(null); setIsModalOpen(true) }}>Nuevo plato</AdminButton>
+        {canEdit && <AdminButton onClick={() => { setForm(initialForm); setEditingDishId(null); setIsModalOpen(true) }}>Nuevo plato</AdminButton>}
       </header>
+      {!canEdit && <p className="admin-dishes-role-note">Tu cuenta es de <strong>trabajador</strong>: puedes desactivar un plato cuando se agote y reactivarlo después. Los precios, nombres y platos nuevos los cambia el gerente.</p>}
 
       {syncState.mode === 'remote' ? (
         <AdminSyncStatus
@@ -236,7 +240,7 @@ export default function AdminDishManagementPage() {
         totalItems={filteredDishes.length}
       />
 
-      <AdminModal footer={(
+      {canEdit && <AdminModal footer={(
         <>
           <AdminButton onClick={closeModal} variant="secondary">Cancelar</AdminButton>
           <AdminButton form={adminDishFormId} type="submit" disabled={saving}>{saving ? 'Guardando…' : editingDishId ? 'Guardar cambios' : 'Guardar plato'}</AdminButton>
@@ -250,7 +254,7 @@ export default function AdminDishManagementPage() {
           saveError={saveError}
           values={form}
         />
-      </AdminModal>
+      </AdminModal>}
 
       <AdminModal
         footer={(

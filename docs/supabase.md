@@ -11,6 +11,8 @@ No se guardan credenciales reales en Git. La conexión real, las migraciones y l
 
 ## Autenticación administrativa
 
+> **Desde el 17/12:** las cuentas se crean desde la web (`/admin/registro`) y las aprueba el gerente en la sección «Equipo»; ver [Cuentas del equipo](#cuentas-del-equipo-17122026). El rol `admin` de `app_metadata` sigue sirviendo para la primera cuenta de gerente.
+
 El panel usa Supabase Auth con correo y contraseña. En Supabase, crea/invita las cuentas del personal y asigna `app_metadata.role = "admin"` a cada administrador desde un entorno confiable (por ejemplo, Dashboard o servidor con `service_role`). Nunca asignes el rol desde el navegador ni guardes `service_role` en variables `VITE_*`. El panel valida el rol y expulsa sesiones de usuarios autenticados que no lo tengan; Supabase renueva los tokens y elimina la sesión de esta pestaña al cerrar sesión.
 
 Sin URL y clave pública válidas el formulario no inicia sesión. La protección real de datos requiere además aplicar la migración RLS de `../supabase/migrations/202611230001_shared_data_and_rls.sql`; las rutas de React solo controlan la interfaz y no sustituyen RLS.
@@ -75,6 +77,23 @@ Usar un proyecto sin datos reales de clientes.
    - bucket público `event-images` de Storage (máximo 5 MB; JPG, PNG o WebP): cualquiera ve los afiches, solo el administrador sube y borra. Este bloque se salta en PGlite, que no tiene el esquema `storage`.
    - Al abrir la portada, la web muestra el evento vigente que empezó más tarde en una ventana con su afiche, una vez por visita (`sessionStorage`). Antes de subirlo, el panel reduce el afiche a 1600 px y lo convierte a WebP.
    - Verificado con PGlite (`tests/supabase-rls.test.mjs`) y en el navegador con Supabase simulado (`docs/qa/dia-64/`). **Pendiente:** aplicar la migración en el proyecto real y comprobar la subida de un afiche.
+
+## Cuentas del equipo (17/12/2026)
+
+Migración `202612170001_staff_accounts.sql` (pegar entera en el SQL Editor del proyecto real, después de las anteriores):
+   - tabla `public.staff_members` (nombre, teléfono, tipo pedido, tipo aprobado, estado `pending`/`approved`/`rejected`/`disabled`, quién y cuándo la revisó). Un disparador en `auth.users` crea la fila **pendiente** al registrarse; el tipo que elige la persona es solo una solicitud;
+   - las cuentas que ya tenían `app_metadata.role = "admin"` pasan a **gerente aprobado** (la cuenta actual del panel no pierde acceso);
+   - `is_restaurant_admin()` pasa a significar «miembro aprobado» (gerente o trabajador) y se añade `is_restaurant_manager()`. La carta (platos, presentaciones/precios, categorías), las sedes y la política de reservas solo las cambia el gerente; el trabajador lee todo y solo puede cambiar `dishes.available` (lo vigila el disparador `dishes_staff_update`). `admin_save_dish` exige gerente;
+   - funciones `current_staff_access()` (estado de la propia cuenta, para el login) y `set_staff_access(usuario, estado, tipo)` (solo gerente; nunca sobre su propia cuenta, así siempre queda un gerente).
+   - Verificado con PGlite en `tests/staff-accounts.test.mjs` (8 pruebas, con un `auth.users` mínimo) y en el navegador con Supabase simulado (`docs/qa/dia-67/revisar-cuentas.mjs`, 31/31).
+
+Migración `202612180001_staff_delete.sql` (botón «Eliminar» de «Equipo»): función `delete_staff_member(usuario)`, solo para el gerente, nunca sobre su propia cuenta y solo con cuentas ya **rechazadas o desactivadas**. Borra el usuario de Authentication (su fila de `staff_members` se va con él); pedidos, reservas, eventos y promociones no cambian. Si la persona vuelve a registrarse con el mismo correo, queda pendiente otra vez. Verificado en `tests/staff-accounts.test.mjs` (3 pruebas más).
+
+**Ajustes en el panel de Supabase (Authentication), necesarios para el registro:**
+
+- **Sign In / Providers → Email:** «Allow new users to sign up» activado. Dejar «Confirm email» activado (recomendado): la persona confirma su correo y además espera la aprobación del gerente.
+- **URL Configuration:** «Site URL» = dirección pública de la web (la del despliegue; mientras no haya, `http://localhost:5173`). Es la dirección por defecto de los enlaces de los correos; en «Redirect URLs» añadir `http://localhost:5173/admin/**` (desarrollo) y la dirección pública con `/admin/**`. Los enlaces de los correos vuelven a `/admin/login` (confirmación) y `/admin/nueva-contrasena` (recuperar contraseña).
+- El correo integrado de Supabase envía muy pocos mensajes por hora (para pruebas). Para uso real conviene configurar un SMTP propio (por ejemplo, el correo Zoho del restaurante) en **Authentication → Emails → SMTP Settings**.
 
 ### Carta inicial (seed)
 

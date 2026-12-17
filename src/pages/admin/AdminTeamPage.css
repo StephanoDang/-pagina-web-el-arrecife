@@ -1,0 +1,28 @@
+.admin-team-page { display: grid; gap: 20px; }
+.admin-team-block { display: grid; gap: 12px; }
+.admin-team-block h3 { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; color: #021b34; font: 600 16px var(--font-sans); }
+.admin-team-count { display: inline-grid; min-width: 26px; height: 26px; place-items: center; padding: 0 6px; color: #273a64; background: #e6e9ee; font-size: 13px; }
+.admin-team-empty { margin: 0; padding: 16px; border: 1px dashed #cfd6df; color: #5e6c7e; background: #fff; font-size: 14px; line-height: 1.5; }
+.admin-team-error { margin: 0; padding: 12px 14px; border: 1px solid #efc9c6; color: #a3342f; background: #fdf3f2; font-size: 13px; line-height: 1.5; }
+.admin-team-requests { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.admin-team-request { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px; border: 1px solid #e6e9ee; border-left: 4px solid #c4952b; background: #fff; }
+.admin-team-request-info { display: grid; gap: 3px; color: #273a64; font-size: 14px; }
+.admin-team-request-info strong { color: #021b34; font-size: 16px; }
+.admin-team-request-actions, .admin-team-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.admin-team-label { color: #273a64; font-size: 13px; font-weight: 600; }
+.admin-team-select { min-height: 44px; padding: 0 10px; border: 1px solid #d5dae2; border-radius: 0; color: #021b34; background: #fff; font: inherit; font-size: 14px; }
+.admin-team-select:focus-visible { outline: 3px solid #9fb0c4; outline-offset: 2px; }
+.admin-team-muted { color: #5e6c7e; font-size: 13px; }
+.admin-team-you { color: #5e6c7e; font-weight: 400; }
+.admin-team-contact { color: #273a64; font-size: 13px; line-height: 1.5; white-space: nowrap; }
+.admin-team-page td strong { white-space: nowrap; }
+.admin-team-status { display: inline-block; padding: 3px 8px; font-size: 12px; font-weight: 600; }
+.admin-team-status.is-rejected { color: #a3342f; background: #fdf3f2; }
+.admin-team-status.is-disabled { color: #5e6c7e; background: #eef0f3; }
+
+@media (max-width: 600px) {
+  .admin-team-request { align-items: stretch; flex-direction: column; }
+  .admin-team-request-actions .admin-team-select { flex: 1 1 140px; }
+}
+.admin-team-feedback:empty { display: none; }
+.admin-team-feedback:focus { outline: none; }

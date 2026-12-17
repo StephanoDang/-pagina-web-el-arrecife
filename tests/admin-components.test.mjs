@@ -103,6 +103,16 @@ test('Carta integra la gestión de ejemplo, edición y acciones de disponibilida
   assert.match(html, /Cancelar/)
 })
 
+test('Carta para un trabajador: solo disponibilidad, sin crear ni editar platos', async () => {
+  const { AuthContext } = await vite.ssrLoadModule('/src/context/AuthContext.ts')
+  const staff = { isAuthenticated: true, isLoading: false, role: 'staff', staffName: 'Luis', userId: 'u1', signIn: async () => 'signed-in', signUp: async () => ({ ok: true, needsConfirmation: true }), requestPasswordReset: async () => 'sent', signOut: async () => {} }
+  const html = renderToStaticMarkup(React.createElement(AuthContext.Provider, { value: staff }, React.createElement(AdminDishManagementPage)))
+  assert.match(html, /Tu cuenta es de <strong>trabajador<\/strong>/)
+  assert.doesNotMatch(html, /Nuevo plato/)
+  assert.doesNotMatch(html, />Editar</)
+  assert.match(html, /Desactivar/)
+})
+
 test('Pedidos presenta la tabla entrante y el estado vacío sin confundir borradores con órdenes', () => {
   const html = renderToStaticMarkup(React.createElement(AdminOrderManagementPage))
   assert.match(html, /Órdenes entrantes/)

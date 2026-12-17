@@ -9,6 +9,9 @@ export const PromotionsPage = lazyPage(() => import('./PromotionsPage'))
 export const AdminLayout = lazyPage(() => import('./admin/AdminLayout'))
 export const AdminSection = lazyPage(() => import('./admin/AdminSection'))
 export const AdminLoginPage = lazyPage(() => import('./admin/AdminLoginPage'))
+export const AdminSignupPage = lazyPage(() => import('./admin/AdminSignupPage'))
+export const AdminPasswordResetPage = lazyPage(() => import('./admin/AdminPasswordPages').then((m) => ({ default: m.AdminPasswordResetPage })))
+export const AdminNewPasswordPage = lazyPage(() => import('./admin/AdminPasswordPages').then((m) => ({ default: m.AdminNewPasswordPage })))
 
 /** Páginas públicas que se adelantan cuando el navegador queda libre. */
 export const publicPages = [MenuPage, OrderPage, ReservationPage, EventsPage, PromotionsPage] as const
@@ -25,6 +28,9 @@ export function preloadPageFor(pathname: string): Promise<unknown> {
   if (path === '/eventos') return EventsPage.preload()
   if (path === '/promociones') return PromotionsPage.preload()
   if (path === '/admin/login') return AdminLoginPage.preload()
+  if (path === '/admin/registro') return AdminSignupPage.preload()
+  if (path === '/admin/recuperar') return AdminPasswordResetPage.preload()
+  if (path === '/admin/nueva-contrasena') return AdminNewPasswordPage.preload()
   if (path === '/admin' || path.startsWith('/admin/')) return Promise.all([AdminLayout.preload(), AdminSection.preload()])
   return Promise.resolve()
 }

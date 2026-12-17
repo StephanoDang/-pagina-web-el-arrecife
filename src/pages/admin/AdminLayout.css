@@ -198,3 +198,29 @@
 @media (prefers-reduced-motion: reduce) {
   .admin-nav-link { transition: none; }
 }
+
+/* Crear cuenta y recuperar contraseña (17/12) */
+.admin-signup-card { width: min(100%, 560px); }
+.admin-login-notice { padding: 10px 12px; color: #32613e !important; background: #eef6f0; font-size: 13px; }
+.admin-login-forgot, .admin-login-alt a { color: #2b466b; font-size: 13px; text-underline-offset: 4px; }
+.admin-login-forgot { justify-self: end; display: inline-flex; min-height: 32px; align-items: center; }
+.admin-login-alt { font-size: 14px; }
+.admin-login-link-button { display: inline-grid; place-items: center; padding: 0 20px; text-decoration: none; }
+.admin-login-form input[aria-invalid="true"] { border-color: #a3342f; }
+.admin-field-error, .admin-field-hint { margin: -3px 0 4px !important; font-size: 12px; line-height: 1.45; }
+.admin-field-error { color: #a3342f !important; }
+.admin-field-hint { color: #5e6c7e; }
+.admin-check { display: flex; min-height: 40px; align-items: center; gap: 8px; color: #273a64; font-size: 13px; font-weight: 400 !important; cursor: pointer; }
+.admin-check input { width: 18px !important; min-height: 18px !important; margin: 0; }
+.admin-role-options { display: grid; gap: 10px; min-width: 0; margin: 8px 0 4px; padding: 0; border: 0; }
+.admin-role-options legend { margin-bottom: 8px; padding: 0; color: #273a64; font-size: 13px; font-weight: 600; }
+.admin-role-option { display: flex !important; align-items: flex-start; gap: 12px; padding: 14px; border: 1px solid #d5dae2; background: #fff; cursor: pointer; }
+.admin-role-option.is-selected { border-color: #2b466b; box-shadow: inset 0 0 0 1px #2b466b; background: #f5f8fc; }
+.admin-role-option input { width: 18px !important; min-height: 18px !important; margin: 2px 0 0; flex: none; }
+.admin-role-option span { display: grid; gap: 4px; }
+.admin-role-option strong { color: #021b34; font-size: 15px; }
+.admin-role-option small { color: #5e6c7e; font-size: 13px; font-weight: 400; line-height: 1.5; }
+.admin-role-option:has(input:focus-visible) { outline: 3px solid #9fb0c4; outline-offset: 2px; }
+.admin-topbar-role { display: grid; justify-items: end; color: var(--admin-muted); font-size: 12px; line-height: 1.3; }
+.admin-topbar-role strong { color: var(--admin-ink); font-size: 13px; }
+.admin-dishes-role-note { margin: 0; padding: 12px 14px; border: 1px solid #d5e0ee; color: #273a64; background: #f2f6fb; font-size: 13px; line-height: 1.5; }

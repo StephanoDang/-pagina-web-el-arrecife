@@ -72,6 +72,16 @@ Las cuentas de producción deben pertenecer al jefe/empresa; el desarrollador pa
 - [x] **Usuario:** aplicar `supabase/migrations/202612150001_promotions.sql` en el SQL Editor del proyecto real, comprobar en **Storage** que existe el bucket `promotion-images` y crear una promoción de prueba desde `/admin/promociones`. *(Hecho el 15/12.)*
 - [ ] Preguntar al restaurante si quiere afiches verticales (4:5, como Instagram) y quién los diseñará; la ventana los muestra completos en cualquier proporción.
 
+### Cuentas del equipo (17/12)
+
+- [ ] **Usuario:** pegar `supabase/migrations/202612170001_staff_accounts.sql` en el SQL Editor del proyecto real. Después, en **Table Editor → staff_members**, comprobar que la cuenta actual del panel aparece como `manager` / `approved`.
+- [ ] **Usuario:** en Supabase → Authentication: activar «Allow new users to sign up» (dejar «Confirm email» activado) y en **URL Configuration** añadir `http://localhost:5173/admin/**` en «Redirect URLs» (y la dirección pública cuando se publique la web). Ver [Supabase](supabase.md#cuentas-del-equipo-17122026).
+- [ ] **Usuario:** pegar `supabase/migrations/202612180001_staff_delete.sql` en el SQL Editor (botón «Eliminar» de «Equipo»).
+- [ ] **Usuario:** cuando la web esté publicada, poner su dirección en «Site URL» y añadir `https://<dirección>/admin/**` en «Redirect URLs» (sin quitar la de localhost mientras se desarrolle). Comprobar que el hosting envía `/admin/...` a `index.html` (si no, los enlaces de los correos darían 404).
+- [ ] Prueba real: crear una cuenta de trabajador con otro correo, confirmar el correo, aprobarla desde «Equipo» y comprobar que puede marcar un plato agotado pero no editar precios; luego desactivarla, comprobar que ya no entra y eliminarla desde «Equipo» (debe desaparecer también de Authentication → Users).
+- [ ] Configurar un SMTP propio (por ejemplo, Zoho del restaurante) antes de usarlo de verdad: el correo integrado de Supabase envía muy pocos mensajes por hora.
+- [ ] Confirmar con el restaurante si un trabajador debe poder marcar platos como agotados (hoy sí puede; los precios y datos de los platos solo los cambia el gerente).
+
 ### Documentación del informe (16–17/12)
 
 - [ ] Exportar como imagen (GitHub, vista previa de VS Code o mermaid.live) los diagramas de `docs/diagramas/diagramas.md` que se usen en el informe. No se generaron PNG/SVG en la sesión del 17/12.

@@ -1,0 +1,181 @@
+{
+  "fecha": "2026-12-17T20:43:36.027Z",
+  "resultados": [
+    {
+      "name": "escritorio: el formulario vacío marca los 6 campos y enfoca el primero",
+      "ok": true,
+      "detail": "6 errores, foco en staff-name"
+    },
+    {
+      "name": "escritorio: avisa si las contraseñas no coinciden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: se envía nombre, teléfono y tipo pedido como solicitud",
+      "ok": true,
+      "detail": "{\"email\":\"ana.nueva@example.com\",\"data\":{\"full_name\":\"Ana Torres\",\"phone\":\"987 654 321\",\"requested_role\":\"manager\"}}"
+    },
+    {
+      "name": "escritorio: la pantalla final dice que falta confirmar el correo y la aprobación del gerente",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movil: el formulario vacío marca los 6 campos y enfoca el primero",
+      "ok": true,
+      "detail": "6 errores, foco en staff-name"
+    },
+    {
+      "name": "movil: avisa si las contraseñas no coinciden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movil: se envía nombre, teléfono y tipo pedido como solicitud",
+      "ok": true,
+      "detail": "{\"email\":\"ana.nueva@example.com\",\"data\":{\"full_name\":\"Ana Torres\",\"phone\":\"987 654 321\",\"requested_role\":\"manager\"}}"
+    },
+    {
+      "name": "movil: la pantalla final dice que falta confirmar el correo y la aprobación del gerente",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "una cuenta pendiente no entra y ve el aviso de aprobación",
+      "ok": true,
+      "detail": "Tu cuenta está pendiente de aprobación. El gerente debe aceptarla en la sección «Equipo» antes de que puedas entrar."
+    },
+    {
+      "name": "escritorio: el gerente ve «Equipo» en el menú",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: 2 solicitudes pendientes, 2 cuentas con acceso y 1 sin acceso",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: el gerente no puede cambiar su propia cuenta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: el tipo propuesto es el que pidió la persona",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: se aprueba con el tipo elegido por el gerente y se rechaza la otra",
+      "ok": true,
+      "detail": "[{\"p_user_id\":\"11111111-0000-4000-8000-000000000002\",\"p_status\":\"approved\",\"p_role\":\"staff\"},{\"p_user_id\":\"11111111-0000-4000-8000-000000000003\",\"p_status\":\"rejected\",\"p_role\":null}]"
+    },
+    {
+      "name": "escritorio: ya no quedan solicitudes pendientes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: las cuentas con acceso no tienen «Eliminar»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: elimina la cuenta rechazada y desaparece de la lista",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movil: el gerente ve «Equipo» en el menú",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movil: 2 solicitudes pendientes, 2 cuentas con acceso y 1 sin acceso",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movil: el gerente no puede cambiar su propia cuenta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movil: el tipo propuesto es el que pidió la persona",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movil: se aprueba con el tipo elegido por el gerente y se rechaza la otra",
+      "ok": true,
+      "detail": "[{\"p_user_id\":\"11111111-0000-4000-8000-000000000002\",\"p_status\":\"approved\",\"p_role\":\"staff\"},{\"p_user_id\":\"11111111-0000-4000-8000-000000000003\",\"p_status\":\"rejected\",\"p_role\":null}]"
+    },
+    {
+      "name": "movil: ya no quedan solicitudes pendientes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movil: las cuentas con acceso no tienen «Eliminar»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movil: elimina la cuenta rechazada y desaparece de la lista",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: el trabajador no ve «Equipo» y su cabecera dice Trabajador",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: en la carta no hay «Nuevo plato» ni «Editar», pero sí «Desactivar»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: si entra a /admin/equipo ve «Solo para el gerente»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movil: el trabajador no ve «Equipo» y su cabecera dice Trabajador",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movil: en la carta no hay «Nuevo plato» ni «Editar», pero sí «Desactivar»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movil: si entra a /admin/equipo ve «Solo para el gerente»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pide el enlace de recuperación al correo indicado",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "el token desaparece de la barra de direcciones",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guarda la nueva contraseña",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "un enlace vencido muestra cómo pedir otro",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errores": []
+}

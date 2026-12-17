@@ -45,6 +45,13 @@ const businessMessages: Record<string, string> = {
   duplicate_dish_code: 'Ya existe un plato con ese código. Vuelve a intentarlo.',
   dish_not_found: 'El plato ya no existe en el servicio. Actualiza la lista.',
   stale_status: 'Otra persona cambió este registro. Se actualizó la lista con el estado actual.',
+  manager_only: 'Solo el gerente puede hacer este cambio. Tu cuenta de trabajador puede marcar platos como disponibles o agotados.',
+  cannot_change_own_access: 'No puedes cambiar el acceso de tu propia cuenta. Pide a otro gerente que lo haga.',
+  invalid_role: 'Elige si la cuenta será de gerente o de trabajador.',
+  invalid_status: 'Ese cambio de acceso no es válido.',
+  staff_not_found: 'Esa cuenta ya no existe. Se actualizó la lista.',
+  staff_must_be_disabled: 'Primero desactiva la cuenta; después podrás eliminarla.',
+  staff_delete_blocked: 'El servicio no permitió eliminar esta cuenta. Déjala desactivada: no puede entrar al panel.',
 }
 
 const networkPattern = /fetch|network|timeout|timed out|abort|ECONN|ENOTFOUND|offline/i

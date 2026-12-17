@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { supabase } from '../../config/supabaseClient'
 import { useAuth } from '../../context/AuthContext'
+import { staffRoleLabels } from '../../data/staff'
 import './AdminLayout.css'
 
 const adminMainId = 'admin-main'
@@ -12,6 +13,7 @@ const sections = [
   { to: '/admin/carta', label: 'Carta', icon: 'C' },
   { to: '/admin/eventos', label: 'Eventos', icon: 'E' },
   { to: '/admin/promociones', label: 'Promociones', icon: '%' },
+  { to: '/admin/equipo', label: 'Equipo', icon: 'Q', managerOnly: true },
 ]
 
 const sectionNames: Record<string, string> = {
@@ -21,12 +23,13 @@ const sectionNames: Record<string, string> = {
   '/admin/carta': 'Carta',
   '/admin/eventos': 'Eventos',
   '/admin/promociones': 'Promociones',
+  '/admin/equipo': 'Equipo',
 }
 
 export default function AdminLayout() {
   const location = useLocation()
   const navigate = useNavigate()
-  const { signOut } = useAuth()
+  const { signOut, role, staffName } = useAuth()
   const currentSection = sectionNames[location.pathname] ?? 'Administración'
 
   function handleSignOut() {
@@ -45,7 +48,7 @@ export default function AdminLayout() {
 
         <p className="admin-nav-label">GESTIÓN</p>
         <nav className="admin-nav" aria-label="Secciones">
-          {sections.map((section) => (
+          {sections.filter((section) => !section.managerOnly || role === 'manager').map((section) => (
             <NavLink
               key={section.to}
               to={section.to}
@@ -71,7 +74,10 @@ export default function AdminLayout() {
             <h1>{currentSection}</h1>
           </div>
           <div className="admin-topbar-actions">
-            <span className="admin-topbar-badge">Sesión autenticada</span>
+            <span className="admin-topbar-role">
+              <strong>{role ? staffRoleLabels[role] : 'Sesión autenticada'}</strong>
+              {staffName && <span>{staffName}</span>}
+            </span>
             <button className="admin-logout-button" type="button" onClick={handleSignOut}>Cerrar sesión</button>
           </div>
         </header>
