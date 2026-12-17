@@ -1012,7 +1012,8 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 - **Resultado y pruebas:** —
 - **Commits / evidencia:** —
 - **Pendientes y siguiente paso:** —
-- **Trabajo adicional del 15/12 — Eventos (pedido por el usuario):** migración `202612140001_events.sql` aplicada en el proyecto real (el panel mostraba «El servicio no respondió como se esperaba» porque faltaba la tabla `events`). Ventana de la portada: más grande (62 % del ancho, máx. 1100 px), fondo desenfocado (8 px), botón a la derecha de la información y cierre automático a los 7 s con barra de tiempo. Nueva página pública `/eventos` (eventos vigentes con afiche completo) enlazada en el menú principal y el pie; en móvil el menú pasa a 4 columnas. QA con Supabase simulado (`docs/qa/dia-65/revisar-pagina-eventos.mjs`): la ventana se cierra sola, el enlace «Eventos» queda activo y el menú no se desborda en 1280 px ni 390 px; sin errores en consola. Lint, `npm test` 175/175 y build correctos. Cambios sin commit (sesión con Claude Code).
+- **Trabajo adicional del 15/12 — Eventos (pedido por el usuario):** migración `202612140001_events.sql` aplicada en el proyecto real (el panel mostraba «El servicio no respondió como se esperaba» porque faltaba la tabla `events`). Ventana de la portada: más grande (62 % del ancho, máx. 1100 px), fondo desenfocado (8 px), botón a la derecha de la información y cierre automático a los 7 s con barra de tiempo. Nueva página pública `/eventos` (eventos vigentes con afiche completo) enlazada en el menú principal y el pie; en móvil el menú pasa a 4 columnas. QA con Supabase simulado (`docs/qa/dia-65/revisar-pagina-eventos.mjs`): la ventana se cierra sola, el enlace «Eventos» queda activo y el menú no se desborda en 1280 px ni 390 px; sin errores en consola. Lint, `npm test` 175/175 y build correctos. Cambios sin commit (sesión con Claude Code).
+
 - **Trabajo adicional del 15/12 — Promociones, fotos y logo (pedido por el usuario):** nueva sección del panel `/admin/promociones` (imagen, título, texto, precio opcional en soles, fechas, mostrar/ocultar, eliminar), página pública `/promociones` enlazada en el menú y el pie, y franja «Promociones» en la portada (hasta 3; se oculta si no hay vigentes). Migración `202612150001_promotions.sql` (tabla `promotions` con RLS, precio `numeric(8,2)` entre 0 y 10 000, bucket `promotion-images`). Fotos entregadas por el restaurante: optimizadas con `scripts/optimize-photos.mjs` (Chrome vía Playwright, 115–200 KB) en `src/assets/images/portada/`; reemplazan los tres espacios reservados de la portada con galerías que se alternan solas (comensales cada 10 s, platos cada 5 s) (comensales, platos y fachada; cada foto entera y en su proporción dentro de un marco invisible del color de la sección, con los puntos justo debajo; QA en `docs/qa/dia-65/revisar-galerias.mjs`; sin avance automático con «reducir movimiento»). `platos (1).jpeg` no se usó: es la misma foto que `comensales_3.jpeg` en menor calidad. Logo: reemplaza el texto de la marca en el encabezado (76 px; 56 px en móvil) y es el icono de la pestaña y del acceso directo (`public/favicon.png`, `public/apple-touch-icon.png`). Con cinco opciones, el encabezado pasa a dos filas por debajo de 860 px. Pruebas: `tests/promotions.test.mjs` (8) y 3 de RLS; `npm test` 186/186, lint y build correctos. QA con Supabase simulado (`docs/qa/dia-65/revisar-promociones.mjs`): crear promoción desde el panel (rechaza precio 0; guarda 35,90 como 35.9), franja y página en escritorio y móvil sin imágenes rotas, encabezado sin desbordes de 320 a 1440 px; sin errores en consola. Pendiente: aplicar la migración en el proyecto real.
 - **Ajustes del 15/12 — Ubicación:** el enlace de la dirección abría una búsqueda que mostraba también otra sede con el mismo nombre; ahora abre la ficha del local en Google Maps (`cid` en `src/data/restaurant.ts`). «Nuestro local» muestra un mapa de Google insertado (sin clave de API, centrado en las coordenadas de la ficha, carga diferida) con el enlace «Abrir en Google Maps» debajo. La foto de comensales es más grande (marco 6:5, ~554 px de ancho a 1280 px; antes 440). QA en `docs/qa/dia-65/revisar-mapa.mjs` (el mapa se sustituye por una página local; sin desbordes en 1280, 900 y 390 px). Pendiente: confirmar en el navegador que el enlace y el mapa muestran el local correcto.
 
@@ -1020,29 +1021,29 @@ Horas de los bloques de objetivos; sábado 17/10, lunes 19/10, miércoles 21/10 
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 60 (Lunes 07/12/2026), conservados en su orden original.
 - **Reprogramación del 11/12:** desplazado dos jornadas por los feriados del martes 08 y miércoles 09/12; antes previsto para el lunes 14/12/2026.
-- **Estado:** Pendiente.
+- **Estado:** Completado el jueves 17/12, junto con el día 67 (en la sesión con Claude Code).
 - **Horas previstas:** 5 h. **Acumulado previsto:** 300/320 h.
-- [ ] Generación de diagramas de componentes y flujo de datos para el informe.
-- [ ] Contrastar los diagramas con los módulos y servicios implementados.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- [x] Generación de diagramas de componentes y flujo de datos para el informe. *(`docs/diagramas/diagramas.md`: 11 diagramas Mermaid.)*
+- [x] Contrastar los diagramas con los módulos y servicios implementados. *(Comprobación automática `docs/qa/dia-66/contrastar-diagramas.mjs` y lectura de migraciones; 2 correcciones.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** Diagramas: (1) vista general (web, almacenamiento del navegador, Supabase Auth/REST/Storage, Google Maps y redes); (2) capas del frontend; (3) árbol de componentes y rutas, públicas y del panel; (4) flujo de la carta (`menuStore`, modo local o remoto, refresco cada 60 s); (5) secuencia de un pedido con `create_order` y `request_id`; (6) secuencia de una reserva con `create_reservation`; (7) panel: login con rol, RLS, recarga cada 30 s, conflicto entre sesiones y estados de pedidos y reservas; (8) eventos y promociones (afiche a WebP, buckets, ventana de la portada); (9) modelo de datos (11 tablas). Incluye una tabla de correspondencia diagrama → archivos. Contraste: las 95 rutas citadas existen, los 85 módulos `.ts/.tsx` de `src/` aparecen citados, los 36 componentes nombrados existen y las 3 funciones RPC, 11 tablas y 3 funciones de control están en las migraciones. Correcciones al contrastar: una reserva confirmada **no** puede cancelarse (el disparador solo permite `pending → confirmed/cancelled`), y los códigos públicos son `PED-XXXXXXXX` y `RES-XXXXXXXX`. Diferencias que se dejan anotadas: `restaurant_locations` existe pero no se usa (una sola sede), Cloudinary está preparado en `imageSources.ts` pero ningún plato tiene foto, y `backend/` (ASP.NET) no está conectado. No se generaron imágenes PNG/SVG: el intento de dibujarlas con Mermaid descargado de internet fue bloqueado en la sesión; GitHub y la vista previa de VS Code los dibujan, y se pueden exportar desde mermaid.live. `npm run lint` y `npm test` 186/186 correctos.
+- **Commits / evidencia:** `docs/diagramas/diagramas.md`, `docs/qa/dia-66/contrastar-diagramas.mjs`. Cambios sin commit (sesión del 17/12 con Claude Code).
+- **Pendientes y siguiente paso:** Exportar como imagen los diagramas que se usen en el informe. Si cambia la arquitectura (por ejemplo, si se retoma el backend ASP.NET), actualizar los diagramas y repetir `contrastar-diagramas.mjs`. Siguiente: día 67 (capturas).
 
 ### Día 67 — Jueves 17/12/2026 — Documentación
 
 - **Reprogramación del 26/10:** bloque desplazado una jornada; objetivos del antiguo día 61 (Martes 08/12/2026), conservados en su orden original.
 - **Reprogramación del 11/12:** desplazado dos jornadas por los feriados del martes 08 y miércoles 09/12; antes previsto para el martes 15/12/2026.
-- **Estado:** Pendiente.
+- **Estado:** Completado el jueves 17/12 (en la sesión con Claude Code).
 - **Horas previstas:** 5 h. **Acumulado previsto:** 305/320 h.
-- [ ] Toma de capturas de pantalla de la plataforma en funcionamiento (Mobile/Desktop).
-- [ ] Capturar vistas con datos de prueba sin exponer información de clientes.
-- [ ] Documentar los cambios, resultados de las pruebas y el punto para continuar.
+- [x] Toma de capturas de pantalla de la plataforma en funcionamiento (Mobile/Desktop). *(38 capturas en `docs/capturas/`.)*
+- [x] Capturar vistas con datos de prueba sin exponer información de clientes. *(Supabase simulado con datos ficticios; nada llega al proyecto real.)*
+- [x] Documentar los cambios, resultados de las pruebas y el punto para continuar.
 - **Horas efectivas:** pendientes de registrar.
-- **Resultado y pruebas:** —
-- **Commits / evidencia:** —
-- **Pendientes y siguiente paso:** —
+- **Resultado y pruebas:** Script `docs/qa/dia-67/tomar-capturas.mjs` sobre la versión compilada (`npm run build` + `vite preview`): 19 vistas en escritorio (1440 × 900) y móvil (390 × 844, densidad 2): portada con la ventana del evento y completa, carta, carrito, pedido (formulario, resumen y recibido), reserva (formulario y enviada), eventos, promociones y las siete pantallas del panel (login, resumen, pedidos, detalle, reservas, carta, eventos, promociones). Todas las peticiones a Supabase se responden con datos ficticios (`docs/qa/dia-61/supabase-simulado.mjs` más eventos, promociones, Storage, `create_order` y `create_reservation`); 21 peticiones simuladas por tamaño, ninguna fuera de lo previsto, y 0 errores de consola. El mapa de Google se sustituye por un recuadro. El afiche del evento de prueba usaba primero una foto de comensales; se cambió por la fachada porque falta el permiso de las personas que aparecen. Se guardan en JPG (calidad 85): en PNG ocupaban 17 MB y en JPG 5,7 MB. Índice en `docs/capturas/README.md`. `npm run lint` y `npm test` 186/186 correctos.
+- **Commits / evidencia:** `docs/capturas/` (38 JPG, `README.md`, `capturas.json`), `docs/qa/dia-67/tomar-capturas.mjs`. Cambios sin commit (sesión del 17/12 con Claude Code).
+- **Pendientes y siguiente paso:** La portada (`02-portada-*`) muestra las fotos de comensales del restaurante: no usarlas fuera del informe hasta confirmar el permiso. Cuando se publique la web, se pueden repetir capturas reales del proyecto conectado con datos de prueba. Siguiente: día 68 (entorno de producción simulado), viernes 18/12.
 
 ### Día 68 — Viernes 18/12/2026 — Despliegue
 

@@ -48,7 +48,8 @@ Las cuentas de producción deben pertenecer al jefe/empresa; el desarrollador pa
 
 ### Confirmaciones y material del restaurante
 
-- [ ] Entregar el logo y las fotografías de platos/locales en calidad utilizable, e indicar cuáles tienen permiso para publicarse.
+- [x] Entregar el logo y las fotografías de platos/locales en calidad utilizable. *(15/12: logo, 3 de comensales, fachada y 5 de platos; ya publicados en la portada.)*
+- [ ] Confirmar que las personas que aparecen en las fotos de comensales autorizaron su publicación en la web.
 - [ ] Confirmar la regla para recargos de bebidas cuando coinciden fechas o promociones. La nota informativa está registrada, pero el cálculo automático sigue desactivado.
 - [ ] Confirmar la tasa de IGV solo si se necesita mostrar un desglose numérico. Ya está confirmado que los precios publicados incluyen IGV.
 - [ ] Confirmar costo, zonas/cobertura y condiciones del delivery. El formulario no suma un costo de entrega que todavía no se ha confirmado.
@@ -56,7 +57,7 @@ Las cuentas de producción deben pertenecer al jefe/empresa; el desarrollador pa
 - [x] Confirmar horarios definitivos. *(30/11: todos los días, de 11:00 a 17:00; aplicado en `/reservas` y en `reservation_policy`.)*
 - [ ] Confirmar si la última hora de inicio de reserva debe adelantarse según la duración de la visita (hoy se acepta hasta las 16:59).
 - [ ] Aclarar proveedor, cotización y acuerdos para el hosting/despliegue; la bitácora no registra contratación.
-- [ ] **Diseño (23/11):** enviar el RUC para el pie de página; confirmar teléfono y correo para la sección «Nuestro local»; entregar fotos para los espacios reservados que quedan en la portada (ambiente, plato y fachada o salón) y el logo. Las 3 del carrusel ya están (11/12).
+- [ ] **Diseño (23/11):** enviar el RUC para el pie de página y confirmar teléfono y correo para la sección «Nuestro local». *(Fotos de la portada y logo: hechos el 15/12. Google Maps muestra el teléfono (01) 525 3571; falta que el restaurante confirme si se publica.)*
 - [ ] Indicar el enlace del Libro de Reclamaciones virtual (obligatorio en Perú) para añadirlo al pie de página.
 - [ ] Sede confirmada (23/11): solo existe la de Av. El Maestro Peruano 570, Comas 15311 (la web ya está corregida). Falta corregir `docs/menu_arrecife_mamafe.md` y `docs/datos-carta.md`, que aún mencionan «Retablo».
 - [ ] Decidir plazo de conservación de pedidos/reservas, aviso de privacidad en formularios y responsable de los datos personales (ver [respaldo y operación](respaldo-y-operacion.md)). Tener en cuenta que el navegador del cliente guarda nombre, teléfono y dirección en el borrador del pedido, y nombre y teléfono en la reserva pendiente (06/12) hasta que se confirma la recepción.
@@ -66,9 +67,16 @@ Las cuentas de producción deben pertenecer al jefe/empresa; el desarrollador pa
 ### Eventos (14/12)
 
 - [x] **Usuario:** aplicar `supabase/migrations/202612140001_events.sql` en el SQL Editor del proyecto real y comprobar en **Storage** que existe el bucket `event-images`. *(Hecho el 15/12.)*
-- [x] Crear un evento de prueba desde `/admin/eventos` con un afiche real, abrir la portada en una ventana privada y verificar que sale la ventana. *(Hecho el 15/12 con el evento «CVICHE NUEVO»; queda por eliminarlo cuando termine la prueba.)*
-- [ ] **Usuario:** aplicar `supabase/migrations/202612150001_promotions.sql` en el SQL Editor del proyecto real, comprobar en **Storage** que existe el bucket `promotion-images` y crear una promoción de prueba desde `/admin/promociones`.
+- [x] Crear un evento de prueba desde `/admin/eventos` con un afiche real, abrir la portada en una ventana privada y verificar que sale la ventana. *(Hecho el 15/12 con el evento «CVICHE NUEVO».)*
+- [ ] Eliminar desde el panel el evento y la promoción de prueba antes de publicar la web.
+- [x] **Usuario:** aplicar `supabase/migrations/202612150001_promotions.sql` en el SQL Editor del proyecto real, comprobar en **Storage** que existe el bucket `promotion-images` y crear una promoción de prueba desde `/admin/promociones`. *(Hecho el 15/12.)*
 - [ ] Preguntar al restaurante si quiere afiches verticales (4:5, como Instagram) y quién los diseñará; la ventana los muestra completos en cualquier proporción.
+
+### Documentación del informe (16–17/12)
+
+- [ ] Exportar como imagen (GitHub, vista previa de VS Code o mermaid.live) los diagramas de `docs/diagramas/diagramas.md` que se usen en el informe. No se generaron PNG/SVG en la sesión del 17/12.
+- [ ] Mantener los diagramas al día si cambia la arquitectura y repetir `node docs/qa/dia-66/contrastar-diagramas.mjs`.
+- [ ] No usar fuera del informe las capturas de la portada (`docs/capturas/02-portada-*`) hasta confirmar el permiso de las personas de las fotos de comensales.
 
 ### Horas reales
 
@@ -140,7 +148,7 @@ El código ya usa Supabase cuando hay credenciales y conserva el modo local sin 
 - [ ] Revisar el carrito, formularios de pedido/reserva y panel administrativo en anchuras pequeñas, incluidos 320 px, teclado virtual y áreas seguras. Ya hubo pruebas en emulación, pero queda la validación en teléfono físico.
 - [ ] Verificar zoom real al 200 %, navegación completa por teclado y lector de pantalla en páginas públicas y administración. Las comprobaciones automatizadas no sustituyen una pasada con lector de pantalla real.
 - [ ] Probar selectores nativos de fecha/hora y todos los controles táctiles en un teléfono físico.
-- [x] Revisar el favicon: el 404 se confirmó el 23/11 (no había `public/` ni `<link rel="icon">`). `index.html` declara un icono vacío para evitar la petición; reemplazarlo por el logo cuando el restaurante lo entregue.
+- [x] Revisar el favicon. *(15/12: el logo es el icono de la pestaña y del acceso directo: `public/favicon.png` y `public/apple-touch-icon.png`.)*
 - [ ] Hacer una pasada integral de errores al recargar y con conexión interrumpida en carta, carrito, pedido, reserva y backoffice con el proyecto conectado (la lógica ya existe; ver día 53).
 
 ### Dependencias para cerrar esos pendientes
