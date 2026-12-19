@@ -11,7 +11,7 @@ test('requiere URL y clave pública, y valida una URL segura', () => {
   }), { url: 'https://demo.supabase.co', anonKey: 'public-key' })
 })
 
-test('comprueba el endpoint REST y no falla si el servicio no está configurado', async () => {
+test('comprueba el acceso público a la base de datos y no falla si no está configurado', async () => {
   const missing = await checkSupabaseConnection(null)
   assert.equal(missing.configured, false)
 
@@ -23,6 +23,6 @@ test('comprueba el endpoint REST y no falla si el servicio no está configurado'
       return new Response(null, { status: 200 })
     },
   )
-  assert.equal(requestedUrl, 'https://demo.supabase.co/rest/v1/')
+  assert.equal(requestedUrl, 'https://demo.supabase.co/rest/v1/menu_categories?select=id&limit=0')
   assert.equal(result.connected, true)
 })

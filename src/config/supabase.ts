@@ -30,7 +30,7 @@ export async function checkSupabaseConnection(
   }
 
   try {
-    const response = await fetcher(`${config.url}/rest/v1/`, {
+    const response = await fetcher(`${config.url}/rest/v1/menu_categories?select=id&limit=0`, {
       headers: { apikey: config.anonKey, Authorization: `Bearer ${config.anonKey}` },
     })
     return response.ok
