@@ -6,6 +6,7 @@ import Header from './components/Header'
 import HomePage from './pages/HomePage'
 import MenuIcon from './components/MenuIcon'
 import PageLoader from './components/PageLoader'
+import WhatsAppButton from './components/WhatsAppButton'
 import RequireAdmin from './pages/admin/RequireAdmin'
 import { preloadWhenIdle } from './lazyPage'
 import { AdminLayout, AdminLoginPage, AdminNewPasswordPage, AdminPasswordResetPage, AdminSection, AdminSignupPage, EventsPage, MenuPage, OrderPage, PromotionsPage, publicPages, ReservationPage } from './pages/lazyPages'
@@ -75,6 +76,7 @@ function PublicSite() {
         </PageLoader>
       </main>
       <Footer />
+      <WhatsAppButton />
       <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
     </div>
   )
