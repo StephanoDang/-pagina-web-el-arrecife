@@ -24,8 +24,8 @@ interface ErrorLike {
 const businessMessages: Record<string, string> = {
   invalid_customer_name: 'Revisa el nombre: debe tener entre 1 y 100 caracteres.',
   invalid_phone: 'Revisa el teléfono: debe tener entre 7 y 15 dígitos.',
-  invalid_items: 'Revisa los productos y cantidades del carrito.',
-  unavailable_items: 'Algún producto ya no está disponible o cambió. Actualiza la carta y revisa el carrito.',
+  invalid_items: 'Revisa tus platos y cantidades.',
+  unavailable_items: 'Algún plato ya no está disponible o cambió. Actualiza la carta y revisa tus platos.',
   order_total_too_large: 'El pedido supera el importe máximo permitido. Reduce las cantidades.',
   invalid_request_id: 'No se pudo identificar el envío. Vuelve a intentarlo.',
   invalid_people: 'Revisa el número de personas de la reserva.',

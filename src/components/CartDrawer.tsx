@@ -66,18 +66,18 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
         <header className="cart-drawer-header">
           <div>
             <p className="cart-eyebrow">El Arrecife de Mamafé</p>
-            <h2 id="cart-title">Tu carrito</h2>
+            <h2 id="cart-title">Tus platos</h2>
           </div>
-          <button ref={closeButtonRef} type="button" className="cart-close" aria-label="Cerrar carrito"
+          <button ref={closeButtonRef} type="button" className="cart-close" aria-label="Cerrar Tus platos"
             onClick={() => dialogRef.current?.close()}>
             <MenuIcon name="close" />
           </button>
         </header>
-        <div className="cart-drawer-body" role="region" aria-label="Productos del carrito" tabIndex={0}>
+        <div className="cart-drawer-body" role="region" aria-label="Tus platos seleccionados" tabIndex={0}>
           {items.length === 0 ? (
             <div className="cart-empty">
               <span className="cart-empty-symbol"><MenuIcon name="plate" /></span>
-              <h3>Tu carrito está vacío</h3>
+              <h3>Aún no agregaste platos</h3>
               <p>Explora la carta y encuentra tu próximo favorito.</p>
             </div>
           ) : (
@@ -111,7 +111,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
                           <MenuIcon name="plus" />
                         </button>
                       </div>
-                      <button type="button" className="cart-remove" aria-label={`Eliminar ${itemName} del carrito`}
+                      <button type="button" className="cart-remove" aria-label={`Quitar ${itemName} de Tus platos`}
                         onClick={(event) => {
                           // Mantiene el foco dentro del panel al desaparecer la línea.
                           const body = event.currentTarget.closest<HTMLElement>('.cart-drawer-body')
@@ -131,7 +131,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
           )}
         </div>
         <footer className="cart-drawer-footer">
-          <dl className="cart-summary" aria-label="Resumen del carrito">
+          <dl className="cart-summary" aria-label="Resumen de Tus platos">
             {baseInCents !== null && <div><dt>Subtotal sin IGV</dt><dd>{priceFormat.format(baseInCents / 100)}</dd></div>}
             <div><dt>IGV</dt><dd>{igvInCents === null
               ? cartTaxPolicy.mode === 'included' ? 'Incluido en los precios' : 'Pendiente de confirmar'

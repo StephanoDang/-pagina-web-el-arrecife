@@ -124,9 +124,7 @@
 }
 
 .menu-toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 3;
+  position: static;
   padding-block: 14px;
   background: var(--menu-paper);
   border-bottom: 1px solid var(--menu-line);
@@ -628,14 +626,41 @@
   stroke-width: 2;
 }
 
+.dish-add-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: dish-add-spin 0.7s linear infinite;
+}
+
+.dish-add-check {
+  font-size: 16px;
+  line-height: 1;
+}
+
+@keyframes dish-add-spin {
+  to { transform: rotate(360deg); }
+}
+
 .dish-in-cart {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   margin: 4px 0 0;
   color: #00727b;
   font-size: 13px;
   font-weight: 600;
+}
+
+.dish-in-cart-confirmation {
+  flex-basis: 100%;
+  margin-left: 21px;
+  color: #56657a;
+  font-size: 12px;
+  font-weight: 400;
 }
 
 .dish-in-cart:empty {

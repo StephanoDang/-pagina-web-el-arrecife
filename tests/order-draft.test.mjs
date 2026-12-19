@@ -30,7 +30,7 @@ test('ignora campos antiguos de delivery y exige nombre y apellido', () => {
 })
 
 test('rechaza carritos vacíos y evita resúmenes con productos o cantidades inválidos', () => {
-  assert.throws(() => createOrderDraft([], customer), /Añade productos/)
+  assert.throws(() => createOrderDraft([], customer), /Añade al menos un plato/)
   for (const item of [
     { ...items[0], quantity: 0 },
     { ...items[0], quantity: Number.MAX_SAFE_INTEGER },

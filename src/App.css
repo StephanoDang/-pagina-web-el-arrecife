@@ -33,6 +33,9 @@
 /* ---------- Cabecera (Figma 4402:800) ---------- */
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   padding-top: env(safe-area-inset-top, 0px);
   background: var(--color-midnight);
   color: var(--color-white);

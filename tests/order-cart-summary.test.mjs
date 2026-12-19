@@ -14,7 +14,11 @@ const vite = await createServer({
   server: { middlewareMode: true, hmr: false, watch: null },
   appType: 'custom',
 })
-const { default: OrderCartSummary } = await vite.ssrLoadModule('/src/pages/order/OrderCartSummary.tsx')
+const [{ default: OrderCartSummary }, { default: DishCard }, { CartContext }] = await Promise.all([
+  vite.ssrLoadModule('/src/pages/order/OrderCartSummary.tsx'),
+  vite.ssrLoadModule('/src/components/DishCard.tsx'),
+  vite.ssrLoadModule('/src/context/CartContext.ts'),
+])
 
 after(async () => vite.close())
 
@@ -37,6 +41,22 @@ test('muestra en el resumen lateral los platos, cantidades y total del carrito',
 test('enlaza a la carta cuando el carrito está vacío', () => {
   const html = render([])
 
-  assert.match(html, /Tu carrito está vacío/)
+  assert.match(html, /Aún no agregaste platos/)
   assert.match(html, /href="\/carta"/)
+})
+
+test('cada plato seleccionado muestra su cantidad y la confirmación de agregado', () => {
+  const dish = menuDishes.find((item) => item.id === 'leche-tigre')
+  const value = {
+    items: [{ dishId: dish.id, presentationId: 'unica', quantity: 3 }],
+    addItem() {},
+    setQuantity() {},
+    removeItem() {},
+    clear() {},
+  }
+  const html = renderToStaticMarkup(React.createElement(CartContext.Provider, { value },
+    React.createElement(DishCard, { dish, categoryId: 'leches', categoryName: 'Leches' })))
+
+  assert.match(html, /3 en Tus platos/)
+  assert.match(html, /Se agregó a Tus platos\./)
 })

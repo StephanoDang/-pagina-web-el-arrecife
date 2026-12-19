@@ -44,9 +44,11 @@ function Header({ onOpenCart, cartOpen }: { onOpenCart: () => void; cartOpen: bo
         </NavLink>
         <button type="button" className="cart-trigger" onClick={onOpenCart}
           aria-haspopup="dialog" aria-controls="cart-drawer" aria-expanded={cartOpen}
-          aria-label={quantity > 0 ? `Carrito, ${quantity} unidades` : 'Carrito'}>
+          aria-label={quantity > 0 ? `Tus platos, ${quantity} unidades` : 'Tus platos'}
+          title="Ver Tus platos">
           <MenuIcon name="plate" />
-          {quantity > 0 && <span className="cart-trigger-count" aria-hidden="true">{quantity}</span>}
+          <span className="cart-trigger-label">Tus platos</span>
+          {quantity > 0 && <span key={quantity} className="cart-trigger-count cart-trigger-count--pop" aria-hidden="true">{quantity}</span>}
         </button>
       </div>
     </header>

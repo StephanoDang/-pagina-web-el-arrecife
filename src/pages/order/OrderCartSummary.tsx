@@ -11,7 +11,7 @@ export default function OrderCartSummary({ items, menuDishes }: { items: readonl
     <section className="order-cart-summary" aria-labelledby="order-cart-title">
       <h2 id="order-cart-title">Platos a pedir</h2>
       {items.length === 0 ? (
-        <p>Tu carrito está vacío. <Link to="/carta">Ver la carta</Link>.</p>
+        <p>Aún no agregaste platos. <Link to="/carta">Ver la carta</Link>.</p>
       ) : (
         <>
           <ul className="order-cart-items">

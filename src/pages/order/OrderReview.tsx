@@ -23,7 +23,7 @@ export default function OrderReview({ draft, connected, onSend, submission }: Or
       <h2 id="order-summary-title">Revisa tu pedido</h2>
       <p>{connected
         ? 'Revisa tus datos y platos. Al confirmar, registraremos el pedido y abriremos WhatsApp para coordinar el pago por Yape.'
-        : 'Este borrador todavía no se ha enviado al restaurante. Al editar tus datos o el carrito, vuelve a generar el resumen.'}</p>
+        : 'Este borrador todavía no se ha enviado al restaurante. Al editar tus datos o tus platos, vuelve a generar el resumen.'}</p>
       <dl className="order-summary-details">
         <div><dt>Nombre y apellido</dt><dd>{customer.name}</dd></div>
         <div><dt>Teléfono</dt><dd>{customer.phone}</dd></div>

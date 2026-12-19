@@ -11,16 +11,16 @@ export const ORDER_DRAFT_KEY = 'el-arrecife:order-draft:v2'
 
 /** Instantánea local del pedido; no representa una orden enviada al restaurante. */
 export function createOrderDraft(items: readonly CartItem[], customer: CustomerDetails) {
-  if (items.length === 0) throw new Error('Añade productos al carrito antes de generar el resumen.')
+  if (items.length === 0) throw new Error('Añade al menos un plato antes de generar el resumen.')
   const name = customer.name.trim().replace(/\s+/g, ' ')
   if (name.split(' ').length < 2) throw new Error('Escribe tu nombre y apellido.')
   const totals = calculateCartTotals(items)
-  if (totals.totalInCents === null) throw new Error('Revisa los productos y cantidades del carrito.')
+  if (totals.totalInCents === null) throw new Error('Revisa tus platos y cantidades.')
 
   const lines = items.map((item, index) => {
     const dish = getMenuSnapshot().find((candidate) => candidate.id === item.dishId)
     const presentation = dish?.presentations.find((option) => option.id === item.presentationId)
-    if (!dish?.available || !presentation) throw new Error('Hay productos no disponibles. Revisa el carrito.')
+    if (!dish?.available || !presentation) throw new Error('Hay platos no disponibles. Revisa tus platos.')
     return {
       ...item,
       name: dish.name,
