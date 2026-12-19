@@ -20,8 +20,8 @@ export function buildCreateOrderArgs(draft: OrderDraft, requestId: string) {
     p_request_id: requestId,
     p_customer_name: draft.customer.name,
     p_phone: draft.customer.phone,
-    p_delivery_method: draft.customer.deliveryMethod,
-    p_delivery_address: draft.customer.deliveryMethod === 'delivery' ? draft.customer.address ?? null : null,
+    p_delivery_method: 'pickup',
+    p_delivery_address: null,
     p_items: draft.items.map((item) => ({ dish: item.dishId, presentation: item.presentationId, quantity: item.quantity })),
   }
 }

@@ -1,32 +1,24 @@
-.order-page { max-width: 680px; padding-block: clamp(32px, 6vw, 64px); }
+.order-page { max-width: 1080px; padding-block: clamp(32px, 6vw, 64px); }
+.order-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 64px);
+}
+.order-customer-column,
+.order-items-column { min-width: 0; }
+.order-page .order-customer-column h1 { margin-bottom: 24px; }
 .order-eyebrow { margin: 0 0 12px; color: #56657a; font-size: 0.875rem; }
-.order-page h1 { margin: 0; color: var(--site-ink); font-family: var(--font-sans); font-size: clamp(1.75rem, 4vw, 2.2rem); font-weight: 400; letter-spacing: var(--tracking-title); text-transform: uppercase; }
+.order-page h1 { margin: 0; color: var(--site-ink); font-family: var(--font-sans), sans-serif; font-size: clamp(1.75rem, 4vw, 2.2rem); font-weight: 400; letter-spacing: var(--tracking-title); text-transform: uppercase; }
 .order-intro { margin: 16px 0 32px; color: #56657a; line-height: 1.6; }
-.order-form { display: grid; gap: 24px; }
-.order-delivery-method { min-width: 0; margin: 0; padding: 0; border: 0; }
-.order-delivery-method legend { margin-bottom: 12px; color: var(--site-ink); font-weight: 600; }
-.order-delivery-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
-.order-delivery-option {
-  display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 14px;
-  border: 1px solid #5e6c7e; border-radius: 0; color: var(--site-ink);
-  cursor: pointer; touch-action: manipulation; overflow-wrap: anywhere;
-}
-.order-delivery-option:has(input:checked) { border-color: var(--site-ink); background: #e8ebf0; }
-.order-delivery-option input { flex-shrink: 0; width: 20px; height: 20px; margin: 0; accent-color: var(--site-ink); }
-.order-delivery-option input:focus-visible { outline: 3px solid var(--site-ink); outline-offset: 3px; }
-.order-delivery-method > .order-error { margin-top: 8px; }
-.order-delivery-info {
-  margin: 12px 0 0; padding: 12px 14px; border-radius: 0;
-  background: #e8ebf0; color: var(--site-ink); font-size: 0.875rem;
-  line-height: 1.6; overflow-wrap: anywhere;
-}
+.order-form { display: grid; gap: 20px; }
 .order-field { display: grid; gap: 8px; min-width: 0; }
 .order-field[hidden] { display: none; }
-.order-field label { color: var(--site-ink); font-weight: 600; }
+.order-field label { color: var(--site-ink); font-size: 0.95rem; font-weight: 600; }
 .order-field input, .order-field textarea {
-  width: 100%; min-width: 0; min-height: 48px; padding: 12px 14px;
+  width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px;
   border: 1px solid #5e6c7e; border-radius: 0; background: #fff;
-  color: var(--site-ink); font: inherit; font-size: 1rem;
+  color: var(--site-ink); font: inherit; font-size: 0.95rem;
 }
 .order-field textarea { resize: vertical; line-height: 1.5; }
 .order-field input:focus-visible, .order-field textarea:focus-visible { outline: 3px solid var(--site-ink); outline-offset: 3px; }
@@ -47,3 +39,42 @@
 .order-summary-items li { display: grid; padding-block: 16px; border-bottom: 1px solid #5e6c7e; }
 .order-send { display: grid; gap: 12px; margin-top: 24px; }
 .order-submit:disabled { cursor: progress; opacity: 0.7; }
+.order-whatsapp-link { display: inline-flex; margin-top: 16px; }
+.order-cart-summary,
+.order-items-column .order-summary {
+  margin-top: 0;
+  padding: 24px;
+  border: 1px solid #5e6c7e;
+  color: var(--site-ink);
+  background: #fff;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.order-cart-summary h2 { margin: 0 0 16px; font-size: 1.25rem; }
+.order-cart-items { list-style: none; margin: 0; padding: 0; }
+.order-cart-items li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 14px;
+  border-bottom: 1px solid #d5dae2;
+}
+.order-cart-items li > div { display: grid; gap: 3px; }
+.order-cart-items li > strong { flex: none; }
+.order-cart-items li span { color: #56657a; font-size: 0.9rem; }
+.order-cart-items li .order-cart-unavailable { color: #8b352e; }
+.order-cart-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 18px 0 0;
+  font-size: 1.1rem;
+}
+.order-cart-tax { margin: 4px 0 0; color: #56657a; font-size: 0.875rem; }
+
+@media (max-width: 760px) {
+  .order-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .order-cart-summary,
+  .order-items-column .order-summary { padding: 20px; }
+}

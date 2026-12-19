@@ -3,7 +3,7 @@ import type { AdminOrder, AdminOrderStatus } from '../../pages/admin/adminOrders
 import type { AdminReservation, AdminReservationStatus } from '../../pages/admin/adminReservations.ts'
 import { runRemote, type RemoteResult } from './remoteError.ts'
 
-const orderSelect = 'id,received_at,customer_name,phone,delivery_method,delivery_address,status,total_cents,'
+const orderSelect = 'id,received_at,customer_name,phone,status,total_cents,'
   + 'order_items(id,dish_name,presentation_name,quantity,unit_price_cents)'
 const visibleOrderStatuses: AdminOrderStatus[] = ['pending', 'preparing', 'delivered']
 
@@ -14,15 +14,12 @@ function asRows(value: unknown): Record<string, unknown>[] {
 export function mapRemoteOrders(rows: unknown): AdminOrder[] {
   return asRows(rows).flatMap((row): AdminOrder[] => {
     if (typeof row.id !== 'string' || typeof row.received_at !== 'string' || typeof row.customer_name !== 'string'
-      || (row.delivery_method !== 'delivery' && row.delivery_method !== 'pickup')
       || !visibleOrderStatuses.includes(row.status as AdminOrderStatus) || typeof row.total_cents !== 'number') return []
     return [{
       id: row.id,
       receivedAt: row.received_at,
       customerName: row.customer_name,
       customerPhone: typeof row.phone === 'string' ? row.phone : undefined,
-      deliveryMethod: row.delivery_method,
-      deliveryAddress: typeof row.delivery_address === 'string' ? row.delivery_address : undefined,
       status: row.status as AdminOrderStatus,
       totalInCents: row.total_cents,
       items: asRows(row.order_items).map((item) => ({
@@ -64,6 +61,19 @@ export async function fetchAdminReservations(client: SupabaseClient): Promise<Re
     .select('id,visit_date,visit_time,customer_name,phone,people,status')
     .order('visit_date').order('visit_time').limit(500))
   return result.ok ? { ok: true, data: mapRemoteReservations(result.data) } : result
+}
+
+export async function deletePastReservations(client: SupabaseClient, month?: string): Promise<RemoteResult<number>> {
+  if (month !== undefined && !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+    return { ok: false, error: { kind: 'validation', code: 'invalid_month', message: 'Elige un mes válido.', retryable: false } }
+  }
+
+  const result = await runRemote(() => client.rpc('delete_past_reservations', { p_month: month ? `${month}-01` : null }))
+  if (!result.ok) return result
+  if (!Number.isSafeInteger(result.data) || result.data < 0) {
+    return { ok: false, error: { kind: 'unknown', code: 'invalid_response', message: 'El servicio no confirmó cuántas reservas eliminó.', retryable: true } }
+  }
+  return result
 }
 
 /**

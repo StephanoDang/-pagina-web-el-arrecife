@@ -32,7 +32,6 @@ export default function AdminOrderManagementPage({ initialOrders = receivedOrder
     { key: 'id', header: 'Código', render: (order) => <strong>{formatAdminOrderId(order.id)}</strong> },
     { key: 'receivedAt', header: 'Recibido', render: (order) => dateFormat.format(new Date(order.receivedAt)) },
     { key: 'customer', header: 'Cliente', render: (order) => order.customerName },
-    { key: 'delivery', header: 'Entrega', render: (order) => order.deliveryMethod === 'delivery' ? 'Delivery' : 'Recojo en tienda' },
     { key: 'total', header: 'Total', render: (order) => currencyFormat.format(order.totalInCents / 100) },
     { key: 'detail', header: 'Detalle', render: (order) => <AdminButton aria-label={`Ver detalle ${formatAdminOrderId(order.id)}`} onClick={() => setSelectedOrder(order)} variant="secondary">Ver detalle</AdminButton> },
   ], [])

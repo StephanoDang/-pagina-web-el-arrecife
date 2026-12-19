@@ -3,17 +3,17 @@ import { calculateCartTotals } from './cartTotals.ts'
 import { getMenuSnapshot } from './menuStore.ts'
 
 export interface CustomerDetails {
-  deliveryMethod: 'delivery' | 'pickup'
   name: string
   phone: string
-  address: string
 }
 
-export const ORDER_DRAFT_KEY = 'el-arrecife:order-draft:v1'
+export const ORDER_DRAFT_KEY = 'el-arrecife:order-draft:v2'
 
 /** Instantánea local del pedido; no representa una orden enviada al restaurante. */
 export function createOrderDraft(items: readonly CartItem[], customer: CustomerDetails) {
   if (items.length === 0) throw new Error('Añade productos al carrito antes de generar el resumen.')
+  const name = customer.name.trim().replace(/\s+/g, ' ')
+  if (name.split(' ').length < 2) throw new Error('Escribe tu nombre y apellido.')
   const totals = calculateCartTotals(items)
   if (totals.totalInCents === null) throw new Error('Revisa los productos y cantidades del carrito.')
 
@@ -31,20 +31,17 @@ export function createOrderDraft(items: readonly CartItem[], customer: CustomerD
   })
 
   return {
-    version: 1 as const,
+    version: 2 as const,
     status: 'draft' as const,
     savedAt: new Date().toISOString(),
     currency: 'PEN' as const,
     customer: {
-      name: customer.name.trim(),
+      name,
       phone: customer.phone.trim(),
-      deliveryMethod: customer.deliveryMethod,
-      ...(customer.deliveryMethod === 'delivery' ? { address: customer.address.trim() } : {}),
     },
     items: lines,
     productsTotalInCents: totals.totalInCents,
     igvIncluded: true,
-    deliveryCostInCents: null,
   }
 }
 
@@ -58,17 +55,14 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 export function parseOrderDraft(raw: string): OrderDraft {
   const value: unknown = JSON.parse(raw)
   const invalid = () => new Error('El borrador guardado no es válido o su carta ha cambiado. Genera un nuevo resumen.')
-  if (!isRecord(value) || value.version !== 1 || value.status !== 'draft'
-    || value.currency !== 'PEN' || value.igvIncluded !== true || value.deliveryCostInCents !== null
+  if (!isRecord(value) || value.version !== 2 || value.status !== 'draft'
+    || value.currency !== 'PEN' || value.igvIncluded !== true
     || typeof value.savedAt !== 'string' || !Number.isFinite(Date.parse(value.savedAt))
     || !isRecord(value.customer) || !Array.isArray(value.items) || value.items.length === 0) throw invalid()
   const customer = value.customer
   if (typeof customer.name !== 'string' || !customer.name.trim() || customer.name.trim().length > 100
     || typeof customer.phone !== 'string' || customer.phone.length > 40
-    || !/^\+?\d{7,15}$/.test(customer.phone.replace(/[\s().-]/g, ''))
-    || (customer.deliveryMethod !== 'delivery' && customer.deliveryMethod !== 'pickup')
-    || (customer.deliveryMethod === 'delivery' && (typeof customer.address !== 'string'
-      || customer.address.trim().length < 5 || customer.address.trim().length > 200))) throw invalid()
+    || !/^\+?\d{7,15}$/.test(customer.phone.replace(/[\s().-]/g, ''))) throw invalid()
 
   const savedItems = value.items
   const ids = new Set<string>()
@@ -80,10 +74,7 @@ export function parseOrderDraft(raw: string): OrderDraft {
     ids.add(key)
     return { dishId: item.dishId, presentationId: item.presentationId, quantity: item.quantity }
   })
-  const draft = createOrderDraft(items, {
-    name: customer.name, phone: customer.phone, deliveryMethod: customer.deliveryMethod,
-    address: customer.deliveryMethod === 'delivery' ? customer.address as string : '',
-  })
+  const draft = createOrderDraft(items, { name: customer.name, phone: customer.phone })
   if (value.productsTotalInCents !== draft.productsTotalInCents
     || !draft.items.every((item, index) => {
       const saved = savedItems[index]

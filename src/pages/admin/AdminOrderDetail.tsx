@@ -17,8 +17,7 @@ export default function AdminOrderDetail({ order, onClose }: { order: AdminOrder
           <dl className="admin-order-customer">
             <div><dt>Cliente</dt><dd>{order.customerName}</dd></div>
             <div><dt>Teléfono</dt><dd>{order.customerPhone || 'No registrado'}</dd></div>
-            <div><dt>Forma de entrega</dt><dd>{order.deliveryMethod === 'delivery' ? 'Delivery' : 'Recojo en tienda'}</dd></div>
-            {order.deliveryMethod === 'delivery' && <div><dt>Dirección</dt><dd>{order.deliveryAddress || 'No registrada'}</dd></div>}
+            <div><dt>Recojo</dt><dd>En tienda</dd></div>
           </dl>
 
           <div className="admin-order-items-scroll" role="region" aria-label="Productos del pedido" tabIndex={0}>

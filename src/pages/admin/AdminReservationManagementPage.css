@@ -11,7 +11,17 @@
 .admin-reservation-filters label { display: grid; gap: 6px; color: #273a64; font-size: 12px; font-weight: 600; }
 .admin-reservation-filters select { min-width: 190px; min-height: 44px; padding: 0 34px 0 11px; border: 1px solid #d5dae2; border-radius: 0; color: #021b34; background: #fff; font: inherit; font-weight: 400; }
 .admin-reservation-filters select:focus-visible { outline: 3px solid #9fb0c4; outline-offset: 2px; }
+.admin-reservation-cleanup { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px; border: 1px solid #e7dfc5; background: #fbf8ee; }
+.admin-reservation-cleanup h3 { margin: 0; color: #021b34; font-size: 15px; }
+.admin-reservation-cleanup p { max-width: 62ch; margin: 6px 0 0; color: #6e5b2f; font-size: 12px; line-height: 1.5; }
+.admin-reservation-cleanup-actions { display: flex; align-items: flex-end; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+.admin-reservation-cleanup-actions label { display: grid; gap: 6px; color: #273a64; font-size: 12px; font-weight: 600; }
+.admin-reservation-cleanup-actions input { min-height: 40px; padding: 0 10px; border: 1px solid #d5dae2; border-radius: 0; color: #021b34; background: #fff; font: inherit; font-weight: 400; }
+.admin-reservation-cleanup-actions input:focus-visible { outline: 3px solid #9fb0c4; outline-offset: 2px; }
 
 @media (max-width: 600px) {
   .admin-reservations-heading { align-items: flex-start; flex-direction: column; }
+  .admin-reservation-cleanup { align-items: stretch; flex-direction: column; }
+  .admin-reservation-cleanup-actions { align-items: stretch; flex-direction: column; }
+  .admin-reservation-cleanup-actions input { width: 100%; }
 }

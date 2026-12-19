@@ -144,7 +144,7 @@ describe('día 55: cliente hace un pedido → el personal lo recibe y lo procesa
     { dishId: 'jalea-arrecife', presentationId: 'unica', quantity: 1 },
     { dishId: 'cebiche-pescado', presentationId: cebiche.presentations[0].id, quantity: 2 },
   ]
-  const customer = { name: 'Cliente Integración', phone: '+51 900 111 222', deliveryMethod: 'delivery', address: 'Calle Ficticia 123, Comas' }
+  const customer = { name: 'Cliente Integración', phone: '+51 900 111 222' }
 
   test('flujo completo con dos sesiones administradoras', async () => {
     // 1. Cliente: arma el pedido como en /pedidos y lo envía.
@@ -180,8 +180,8 @@ describe('día 55: cliente hace un pedido → el personal lo recibe y lo procesa
     assert.ok(orderA, 'el pedido llega al panel')
     assert.equal(listA.data.filter((order) => order.id === sent.data.orderId).length, 1, 'aparece una sola vez')
     assert.deepEqual(
-      { name: orderA.customerName, phone: orderA.customerPhone, method: orderA.deliveryMethod, address: orderA.deliveryAddress, status: orderA.status },
-      { name: 'Cliente Integración', phone: '+51 900 111 222', method: 'delivery', address: 'Calle Ficticia 123, Comas', status: 'pending' },
+      { name: orderA.customerName, phone: orderA.customerPhone, status: orderA.status },
+      { name: 'Cliente Integración', phone: '+51 900 111 222', status: 'pending' },
     )
     assert.equal(orderA.totalInCents, draft.productsTotalInCents)
     assert.deepEqual(
@@ -210,15 +210,15 @@ describe('día 55: cliente hace un pedido → el personal lo recibe y lo procesa
     assert.equal(final.data.find((order) => order.id === sent.data.orderId).status, 'delivered')
   })
 
-  test('recojo en tienda: no guarda dirección y se puede cancelar desde pendiente', async () => {
+  test('los pedidos son siempre para recojo en tienda y se pueden cancelar desde pendiente', async () => {
     const draft = createOrderDraft([{ dishId: 'leche-tigre', presentationId: 'unica', quantity: 1 }],
-      { name: 'Cliente Recojo', phone: '900000000', deliveryMethod: 'pickup', address: 'no debe guardarse' })
+      { name: 'Cliente Recojo', phone: '900000000' })
     const sent = await submitOrder(cliente(), draft, crypto.randomUUID())
     assert.equal(sent.ok, true)
     const panel = session(admin)
     const order = (await fetchAdminOrders(panel)).data.find((row) => row.id === sent.data.orderId)
-    assert.equal(order.deliveryMethod, 'pickup')
-    assert.equal(order.deliveryAddress, undefined)
+    assert.equal(Object.hasOwn(order, 'deliveryMethod'), false)
+    assert.equal(Object.hasOwn(order, 'deliveryAddress'), false)
     assert.equal((await updateRemoteOrderStatus(panel, order, 'cancelled')).ok, true)
     // Los cancelados salen de la lista del panel.
     assert.equal((await fetchAdminOrders(panel)).data.some((row) => row.id === sent.data.orderId), false)

@@ -7,9 +7,9 @@ import logo from '../assets/images/logo/logo-160.png'
 const navigation = [
   { to: '/', label: 'Inicio' },
   { to: '/carta', label: 'Carta' },
-  { to: '/pedidos', label: 'Pedidos' },
   { to: '/promociones', label: 'Promociones' },
   { to: '/eventos', label: 'Eventos' },
+  { to: '/pedidos', label: 'Pedidos' },
 ]
 
 function Header({ onOpenCart, cartOpen }: { onOpenCart: () => void; cartOpen: boolean }) {
@@ -45,7 +45,7 @@ function Header({ onOpenCart, cartOpen }: { onOpenCart: () => void; cartOpen: bo
         <button type="button" className="cart-trigger" onClick={onOpenCart}
           aria-haspopup="dialog" aria-controls="cart-drawer" aria-expanded={cartOpen}
           aria-label={quantity > 0 ? `Carrito, ${quantity} unidades` : 'Carrito'}>
-          <MenuIcon name="bag" />
+          <MenuIcon name="plate" />
           {quantity > 0 && <span className="cart-trigger-count" aria-hidden="true">{quantity}</span>}
         </button>
       </div>

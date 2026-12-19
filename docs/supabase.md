@@ -89,6 +89,8 @@ Migración `202612170001_staff_accounts.sql` (pegar entera en el SQL Editor del 
 
 Migración `202612180001_staff_delete.sql` (botón «Eliminar» de «Equipo»): función `delete_staff_member(usuario)`, solo para el gerente, nunca sobre su propia cuenta y solo con cuentas ya **rechazadas o desactivadas**. Borra el usuario de Authentication (su fila de `staff_members` se va con él); pedidos, reservas, eventos y promociones no cambian. Si la persona vuelve a registrarse con el mismo correo, queda pendiente otra vez. Verificado en `tests/staff-accounts.test.mjs` (3 pruebas más).
 
+Migración `202612190001_reservation_cleanup.sql` (ejecutar después de las anteriores): añade `delete_past_reservations(mes)`, una función RPC disponible solo para gerentes. En «Reservas entrantes» permite eliminar todas las reservas pasadas o limitar la eliminación a un mes. La base de datos toma como referencia la fecha de Lima y conserva siempre las reservas de hoy y futuras, aunque alguien intente llamar la función directamente. Verificado con PGlite en `tests/staff-accounts.test.mjs`.
+
 **Ajustes en el panel de Supabase (Authentication), necesarios para el registro:**
 
 - **Sign In / Providers → Email:** «Allow new users to sign up» activado. Dejar «Confirm email» activado (recomendado): la persona confirma su correo y además espera la aprobación del gerente.
@@ -104,15 +106,15 @@ Migración `202612180001_staff_delete.sql` (botón «Eliminar» de «Equipo»): 
 Con `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` configuradas, la web cambia de modo automáticamente:
 
 - **Carta:** se lee del servicio al abrir la página, al volver a la pestaña y cada 60 s. Mientras carga o si falla, muestra la última carta válida y un aviso con «Reintentar»; el servidor revalida precios y disponibilidad al recibir el pedido.
-- **Pedidos:** tras revisar el resumen, «Enviar pedido al restaurante» llama a `create_order`. Solo se muestra «Pedido recibido» con la respuesta del servidor (código, hora y total calculado por el servidor). Ante un corte de red se muestra que el pedido no está confirmado y se permite reintentar con el mismo `request_id`, guardado junto al borrador para que tampoco se duplique tras recargar.
+- **Pedidos:** el cliente indica nombre y apellido y teléfono; todos los pedidos son para recojo en tienda. Tras revisar los platos y el total, «Registrar pedido y abrir WhatsApp» llama a `create_order` con modalidad `pickup` y sin dirección. Si el servidor confirma el registro, se abre WhatsApp con el código, datos del cliente, platos y total para coordinar el pago por Yape. La web no procesa pagos; el cliente debe enviar el mensaje y esperar la confirmación del restaurante. Ante un corte de red se muestra que el pedido no se registró y se permite reintentar con el mismo `request_id`, guardado junto al borrador para que tampoco se duplique tras recargar.
 - **Reservas:** el formulario pide además nombre y teléfono y envía la solicitud con `create_reservation`; mismo tratamiento de errores y reintentos.
-- **Panel:** pedidos y reservas se leen del servicio, se recargan cada 30 s y al volver a la pestaña, y muestran «Reintentar» si falla la conexión. Los cambios de estado se aplican solo si el registro sigue en el estado visto (control optimista); si otra sesión lo cambió, se informa el conflicto y se recarga. La gestión de platos guarda en el servicio y la carta pública de otros dispositivos lo refleja en su siguiente actualización.
+- **Panel:** pedidos y reservas se leen del servicio, se recargan cada 30 s y al volver a la pestaña, y muestran «Reintentar» si falla la conexión. Los cambios de estado se aplican solo si el registro sigue en el estado visto (control optimista); si otra sesión lo cambió, se informa el conflicto y se recarga. El gerente puede eliminar reservas pasadas de un mes o de todos los meses; las reservas de hoy y futuras se conservan. La gestión de platos guarda en el servicio y la carta pública de otros dispositivos lo refleja en su siguiente actualización.
 
 Sin credenciales todo sigue funcionando en el modo local de demostración anterior.
 
 ### Uso desde el cliente
 
-- Pedidos: `supabase.rpc('create_order', { p_request_id, p_customer_name, p_phone, p_delivery_method, p_delivery_address, p_items })`, con `p_items = [{ dish, presentation, quantity }]` usando los códigos de la carta. Generar `p_request_id` una sola vez por envío y reutilizarlo en los reintentos. Los errores llegan como mensajes `invalid_*`, `unavailable_items` u `order_total_too_large`.
+- Pedidos: `supabase.rpc('create_order', { p_request_id, p_customer_name, p_phone, p_delivery_method: 'pickup', p_delivery_address: null, p_items })`, con `p_items = [{ dish, presentation, quantity }]` usando los códigos de la carta. Generar `p_request_id` una sola vez por envío y reutilizarlo en los reintentos. Los errores llegan como mensajes `invalid_*`, `unavailable_items` u `order_total_too_large`.
 - Reservas: `supabase.rpc('create_reservation', { p_request_id, p_customer_name, p_phone, p_visit_date, p_visit_time, p_people })`. La inserción directa ya no está permitida.
 - Implementación: `src/data/remote/` (carta, pedidos, reservas, panel y clasificación de errores).
 - Pendiente: repetir todas las comprobaciones contra un proyecto Supabase real; definir capacidad y duración de visitas con el restaurante antes de activar el control de capacidad.

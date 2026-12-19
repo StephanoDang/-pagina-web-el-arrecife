@@ -3,6 +3,7 @@ import arrowUp from '../assets/icons/arrow-up.svg'
 import instagramIcon from '../assets/icons/instagram.png'
 import facebookIcon from '../assets/icons/facebook.png'
 import locationIcon from '../assets/icons/location.svg'
+import logo from '../assets/images/logo/logo-160.png'
 import { restaurantAddress, restaurantMapsUrl, socialLinks } from '../data/restaurant'
 
 /** Contenedor de la app en index.html: «Volver arriba» salta a él. */
@@ -25,9 +26,8 @@ function Footer() {
       </a>
       <div className="footer-top">
         <div className="header-brand">
-          <Link className="wordmark" to="/">
-            <span className="wordmark-name">El Arrecife</span>{' '}
-            <span className="wordmark-description">de Mamafé</span>
+          <Link className="footer-logo" to="/">
+            <img src={logo} alt="El Arrecife de Mamafé" width="72" height="72" />
           </Link>
           <span className="header-badge">Comas</span>
         </div>

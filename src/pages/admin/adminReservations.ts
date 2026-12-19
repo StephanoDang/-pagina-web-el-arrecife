@@ -17,6 +17,23 @@ export interface AdminReservationFilters {
   status: AdminReservationStatus | 'all'
 }
 
+export function getAdminReservationCurrentMonth(now = new Date()): string {
+  const parts = new Intl.DateTimeFormat('en', {
+    timeZone: 'America/Lima',
+    year: 'numeric',
+    month: '2-digit',
+  }).formatToParts(now)
+  const year = parts.find((part) => part.type === 'year')?.value
+  const month = parts.find((part) => part.type === 'month')?.value
+  return year && month ? `${year}-${month}` : ''
+}
+
+export function formatAdminReservationMonth(month: string): string {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return month
+  return new Intl.DateTimeFormat('es-PE', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${month}-01T12:00:00.000Z`))
+}
+
 /** Filtra por el día de la semana de la fecha de visita, guardada como AAAA-MM-DD. */
 export function filterAdminReservations(
   reservations: readonly AdminReservation[],

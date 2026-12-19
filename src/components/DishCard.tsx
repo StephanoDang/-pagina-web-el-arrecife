@@ -61,7 +61,7 @@ export default function DishCard({ dish, categoryId, categoryName }: { dish: Dis
             </details>
           ) : priceRows}
           <p className="dish-in-cart" role="status">
-            {inCart > 0 && <><MenuIcon name="bag" />{inCart} en tu carrito</>}
+            {inCart > 0 && <><MenuIcon name="plate" />{inCart} en tu carrito</>}
           </p>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { supabase } from '../../config/supabaseClient'
-import { fetchAdminReservations, updateRemoteReservationStatus } from '../../data/remote/adminRemote'
+import { deletePastReservations, fetchAdminReservations, updateRemoteReservationStatus } from '../../data/remote/adminRemote'
+import { useAuth } from '../../context/AuthContext'
 import { useRemoteCollection } from './useRemoteCollection'
 import AdminSyncStatus from './components/AdminSyncStatus'
 import AdminTable, { type AdminTableColumn } from './components/AdminTable'
@@ -9,7 +10,9 @@ import AdminModal from './components/AdminModal'
 import { formatReservationCode } from '../../data/publicCodes'
 import {
   filterAdminReservations,
+  formatAdminReservationMonth,
   formatAdminReservationDate,
+  getAdminReservationCurrentMonth,
   sortAdminReservations,
   updateAdminReservationStatus,
   type AdminReservation,
@@ -30,15 +33,20 @@ const reservationStatusLabels = {
 export default function AdminReservationManagementPage({ initialReservations = incomingReservations }: { initialReservations?: AdminReservation[] } = {}) {
   const collection = useRemoteCollection(loadReservations, initialReservations)
   const { items: reservationState, setItems: setReservationState, connected, fetchNow } = collection
+  const { role } = useAuth()
   const [pendingId, setPendingId] = useState<string | null>(null)
   const [actionMessage, setActionMessage] = useState('')
   const [filters, setFilters] = useState<AdminReservationFilters>({ weekday: 'all', status: 'all' })
+  const [cleanupMonth, setCleanupMonth] = useState(getAdminReservationCurrentMonth)
+  const [pendingCleanup, setPendingCleanup] = useState<{ month?: string } | null>(null)
+  const [isCleaning, setIsCleaning] = useState(false)
   // Cancelar no se puede deshacer desde el panel: se pide confirmación, como al desactivar un plato.
   const [reservationPendingCancel, setReservationPendingCancel] = useState<AdminReservation | null>(null)
   const reservations = useMemo(
     () => sortAdminReservations(filterAdminReservations(reservationState, filters)),
     [reservationState, filters],
   )
+  const canCleanReservations = role === 'manager'
 
   async function changeStatus(reservation: AdminReservation, status: 'confirmed' | 'cancelled') {
     if (!client) {
@@ -64,6 +72,25 @@ export default function AdminReservationManagementPage({ initialReservations = i
     const reservation = reservationPendingCancel
     setReservationPendingCancel(null)
     void changeStatus(reservation, 'cancelled')
+  }
+
+  async function confirmCleanup() {
+    if (!client || !pendingCleanup || !connected || !canCleanReservations) return
+    const month = pendingCleanup.month
+    setPendingCleanup(null)
+    setIsCleaning(true)
+    setActionMessage('')
+    const result = await deletePastReservations(client, month)
+    if (result.ok) {
+      setPendingCleanup(null)
+      setActionMessage(result.data === 1
+        ? 'Se eliminó 1 reserva pasada.'
+        : `Se eliminaron ${result.data} reservas pasadas.`)
+      await fetchNow()
+    } else {
+      setActionMessage(`No se pudieron eliminar las reservas: ${result.error.message}`)
+    }
+    setIsCleaning(false)
   }
 
   // Sin memo: las acciones usan funciones que cambian en cada render.
@@ -133,6 +160,33 @@ export default function AdminReservationManagementPage({ initialReservations = i
         </label>
       </div>
 
+      {canCleanReservations && (
+        <section className="admin-reservation-cleanup" aria-labelledby="admin-reservation-cleanup-title">
+          <div>
+            <h3 id="admin-reservation-cleanup-title">Eliminar reservas pasadas</h3>
+            <p>Solo se eliminan reservas con fecha anterior a hoy en Perú. Las de hoy y las futuras se conservan.</p>
+          </div>
+          <div className="admin-reservation-cleanup-actions">
+            <label>
+              Mes
+              <input
+                aria-label="Mes de reservas pasadas que se eliminarán"
+                max={getAdminReservationCurrentMonth()}
+                onChange={(event) => setCleanupMonth(event.target.value)}
+                type="month"
+                value={cleanupMonth}
+              />
+            </label>
+            <AdminButton disabled={!connected || isCleaning || !cleanupMonth} onClick={() => setPendingCleanup({ month: cleanupMonth })} variant="danger">
+              Eliminar las pasadas del mes
+            </AdminButton>
+            <AdminButton disabled={!connected || isCleaning} onClick={() => setPendingCleanup({})} variant="danger">
+              Eliminar todas las pasadas
+            </AdminButton>
+          </div>
+        </section>
+      )}
+
       <AdminTable
         caption="Reservas recibidas"
         columns={columns}
@@ -158,6 +212,27 @@ export default function AdminReservationManagementPage({ initialReservations = i
           ¿Quieres cancelar la reserva de <strong>{reservationPendingCancel?.customerName}</strong>
           {reservationPendingCancel && <> para el {formatAdminReservationDate(reservationPendingCancel.date)} a las {reservationPendingCancel.time}</>}?
           No se puede deshacer desde el panel. Avisa a la persona por teléfono si es necesario.
+        </p>
+      </AdminModal>
+
+      <AdminModal
+        footer={(
+          <>
+            <AdminButton disabled={isCleaning} onClick={() => setPendingCleanup(null)} variant="secondary">Volver</AdminButton>
+            <AdminButton disabled={isCleaning} onClick={() => { void confirmCleanup() }} variant="danger">
+              {isCleaning ? 'Eliminando…' : 'Confirmar eliminación'}
+            </AdminButton>
+          </>
+        )}
+        onClose={() => { if (!isCleaning) setPendingCleanup(null) }}
+        open={pendingCleanup !== null}
+        title="Confirmar eliminación de reservas"
+      >
+        <p className="admin-reservation-confirmation">
+          {pendingCleanup?.month
+            ? <>Se eliminarán permanentemente las reservas anteriores a hoy de <strong>{formatAdminReservationMonth(pendingCleanup.month)}</strong>.</>
+            : 'Se eliminarán permanentemente todas las reservas anteriores a hoy.'}
+          {' '}Las reservas de hoy y las futuras no se eliminarán. Esta acción no se puede deshacer.
         </p>
       </AdminModal>
     </section>

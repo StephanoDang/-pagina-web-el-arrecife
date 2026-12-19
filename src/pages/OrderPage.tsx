@@ -1,13 +1,14 @@
 import { useState } from 'react'
-import { useForm, useWatch } from 'react-hook-form'
-import { Link } from 'react-router'
+import { useForm } from 'react-hook-form'
 import { useCart } from '../hooks/useCart'
 import { createOrderDraft, loadOrderDraft, ORDER_DRAFT_KEY } from '../data/orderDraft'
 import { supabase } from '../config/supabaseClient'
 import { useMenuDishes } from '../data/menuStore'
 import { getOrderRequestId, ORDER_SUBMISSION_KEY, submitOrder, type SubmittedOrder } from '../data/remote/orderRemote'
+import { buildOrderWhatsAppUrl } from '../data/whatsapp'
 import type { CustomerDetails, OrderDraft } from '../data/orderDraft'
 import type { CartItem } from '../types/cart'
+import OrderCartSummary from './order/OrderCartSummary'
 import OrderReceived from './order/OrderReceived'
 import OrderReview, { type OrderSubmission } from './order/OrderReview'
 import './OrderPage.css'
@@ -26,9 +27,10 @@ function removeStoredSubmission() {
 export default function OrderPage() {
   const { items, clear } = useCart()
   // Vuelve a renderizar si la carta conectada cambia precios o disponibilidad.
-  useMenuDishes()
+  const menuDishes = useMenuDishes()
   const [submission, setSubmission] = useState<OrderSubmission>({ state: 'idle' })
   const [sentOrder, setSentOrder] = useState<SubmittedOrder | null>(null)
+  const [sentWhatsAppUrl, setSentWhatsAppUrl] = useState('')
   const [recovery] = useState(() => {
     const result = loadOrderDraft()
     const matchesCart = result.draft?.items.length === items.length && result.draft.items.every((line, index) =>
@@ -42,15 +44,21 @@ export default function OrderPage() {
   const clearReview = () => { setReview(null); setSummaryError(''); setSubmission({ state: 'idle' }) }
   const sendOrder = async (draft: OrderDraft) => {
     if (!client || submission.state === 'sending') return
+    const whatsappWindow = window.open('about:blank', '_blank')
+    if (whatsappWindow) whatsappWindow.opener = null
     // El mismo borrador reutiliza su request_id: reintentar nunca duplica el pedido.
     const requestId = getOrderRequestId(draft.savedAt)
     setSubmission({ state: 'sending' })
     const result = await submitOrder(client, draft, requestId)
     if (!result.ok) {
+      whatsappWindow?.close()
       setSubmission({ state: 'failed', error: result.error })
       return
     }
     removeStoredSubmission()
+    const whatsappUrl = buildOrderWhatsAppUrl(draft, result.data)
+    if (whatsappWindow) whatsappWindow.location.href = whatsappUrl
+    setSentWhatsAppUrl(whatsappUrl)
     setSentOrder(result.data)
     setReview(null)
     setSubmission({ state: 'idle' })
@@ -73,115 +81,68 @@ export default function OrderPage() {
       setSummaryError('No se pudo guardar el borrador en este navegador. Puedes volver a intentarlo con el botón.')
     }
   }
-  const { register, handleSubmit, control, clearErrors, formState: { errors } } = useForm<CustomerDetails>({
-    defaultValues: recovery.draft ? { ...recovery.draft.customer, address: recovery.draft.customer.address ?? '' }
-      : { deliveryMethod: 'delivery', name: '', phone: '', address: '' },
+  const { register, handleSubmit, formState: { errors } } = useForm<CustomerDetails>({
+    defaultValues: recovery.draft ? recovery.draft.customer : { name: '', phone: '' },
     mode: 'onSubmit',
     reValidateMode: 'onChange',
     shouldFocusError: true,
   })
-  const deliveryMethod = useWatch({ control, name: 'deliveryMethod' })
-  const isDelivery = deliveryMethod === 'delivery'
-  const clearAddressError = () => clearErrors('address')
-
-  if (sentOrder) return <OrderReceived order={sentOrder} />
+  if (sentOrder) return <OrderReceived order={sentOrder} whatsappUrl={sentWhatsAppUrl} />
 
   return (
     <section className="order-page site-container" aria-labelledby="order-title">
-      <p className="order-eyebrow">Tu pedido</p>
-      <h1 id="order-title">Datos de contacto</h1>
-      <p className="order-intro">Nombre y teléfono son obligatorios. Para delivery, añade también tu dirección.</p>
-      <form className="order-form" noValidate
-        onChange={clearReview}
-        onSubmit={handleSubmit(generateSummary, clearReview)}>
-        <fieldset className="order-delivery-method"
-          aria-describedby={`delivery-cost-info${errors.deliveryMethod ? ' delivery-method-error' : ''}`}>
-          <legend>¿Cómo recibirás tu pedido?</legend>
-          <div className="order-delivery-options">
-            <label className="order-delivery-option">
-              <input type="radio" value="delivery"
-                aria-invalid={Boolean(errors.deliveryMethod)}
-                aria-describedby={errors.deliveryMethod ? 'delivery-method-error' : undefined}
-                {...register('deliveryMethod', {
-                  required: 'Elige cómo recibirás tu pedido.',
-                  validate: (value) => value === 'delivery' || value === 'pickup'
-                    || 'Elige delivery o recojo en tienda.',
-                  onChange: clearAddressError,
+      <div className="order-layout">
+        <div className="order-customer-column">
+          <p className="order-eyebrow">Tu pedido</p>
+          <h1 id="order-title">Recojo en tienda</h1>
+          <form className="order-form" noValidate
+            onChange={clearReview}
+            onSubmit={handleSubmit(generateSummary, clearReview)}>
+            <div className="order-field">
+              <label htmlFor="customer-name">Nombre y apellido</label>
+              <input id="customer-name" type="text" autoComplete="name" required maxLength={100}
+                aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'customer-name-error' : undefined}
+                {...register('name', {
+                  setValueAs: (value: string) => value.trim().replace(/\s+/g, ' '),
+                  required: 'Escribe tu nombre y apellido.',
+                  maxLength: { value: 100, message: 'El nombre debe tener como máximo 100 caracteres.' },
+                  validate: (value) => value.trim().split(/\s+/).length >= 2 || 'Escribe tu nombre y apellido.',
                 })} />
-              <span>Delivery</span>
-            </label>
-            <label className="order-delivery-option">
-              <input type="radio" value="pickup"
-                aria-invalid={Boolean(errors.deliveryMethod)}
-                aria-describedby={errors.deliveryMethod ? 'delivery-method-error' : undefined}
-                {...register('deliveryMethod', { onChange: clearAddressError })} />
-              <span>Recojo en tienda</span>
-            </label>
-          </div>
-          <p id="delivery-cost-info" className="order-delivery-info" role="status" aria-atomic="true">
-            {isDelivery
-              ? 'Costo de delivery: pendiente de confirmar con el restaurante. El importe de entrega aún no está calculado.'
-              : 'Recojo en tienda: retirarás el pedido en el local. Consulta las condiciones de recojo con el restaurante.'}
-          </p>
-          {errors.deliveryMethod && <p className="order-error" id="delivery-method-error" role="alert">{errors.deliveryMethod.message}</p>}
-        </fieldset>
-        <div className="order-field">
-          <label htmlFor="customer-name">Nombre</label>
-          <input id="customer-name" type="text" autoComplete="name" required maxLength={100}
-            aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'customer-name-error' : undefined}
-            {...register('name', {
-              setValueAs: (value: string) => value.trim(),
-              required: 'Escribe tu nombre.',
-              maxLength: { value: 100, message: 'El nombre debe tener como máximo 100 caracteres.' },
-            })} />
-          {errors.name && <p className="order-error" id="customer-name-error" role="alert">{errors.name.message}</p>}
+              {errors.name && <p className="order-error" id="customer-name-error" role="alert">{errors.name.message}</p>}
+            </div>
+            <div className="order-field">
+              <label htmlFor="customer-phone">Teléfono de contacto</label>
+              <input id="customer-phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={40}
+                aria-invalid={Boolean(errors.phone)}
+                aria-describedby={errors.phone ? 'customer-phone-error' : undefined}
+                {...register('phone', {
+                  setValueAs: (value: string) => value.trim(),
+                  required: 'Escribe tu teléfono.',
+                  validate: (value) => /^\+?\d{7,15}$/.test(value.replace(/[\s().-]/g, ''))
+                    || 'Escribe un teléfono de entre 7 y 15 dígitos, con el código de país si corresponde.',
+                })} />
+              {errors.phone && <p className="order-error" id="customer-phone-error" role="alert">{errors.phone.message}</p>}
+            </div>
+            <button type="submit" className="site-primary-link order-submit">{client ? 'Revisar platos y total' : 'Generar resumen del pedido'}</button>
+            <p className="order-status" role="status">
+              {currentReview?.saved ? currentReview.recovered
+                ? 'Borrador recuperado de este navegador. El pedido todavía no se ha enviado.'
+                : 'Borrador guardado en este navegador. El pedido todavía no se ha enviado.' : ''}
+            </p>
+            {summaryError && <p className="order-error" role="alert">{summaryError}</p>}
+          </form>
         </div>
-        <div className="order-field">
-          <label htmlFor="customer-phone">Teléfono</label>
-          <input id="customer-phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={40}
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={`customer-phone-hint${errors.phone ? ' customer-phone-error' : ''}`}
-            {...register('phone', {
-              setValueAs: (value: string) => value.trim(),
-              required: 'Escribe tu teléfono.',
-              validate: (value) => /^\+?\d{7,15}$/.test(value.replace(/[\s().-]/g, ''))
-                || 'Escribe un teléfono de entre 7 y 15 dígitos, con el código de país si corresponde.',
-            })} />
-          <p className="order-hint" id="customer-phone-hint">Puedes incluir el código de país, espacios, paréntesis y guiones.</p>
-          {errors.phone && <p className="order-error" id="customer-phone-error" role="alert">{errors.phone.message}</p>}
-        </div>
-        <div className="order-field" hidden={!isDelivery}>
-          <label htmlFor="customer-address">Dirección</label>
-          <textarea id="customer-address" rows={3} autoComplete="street-address" required={isDelivery} maxLength={200}
-            aria-invalid={Boolean(errors.address)}
-            aria-describedby={`customer-address-hint${errors.address ? ' customer-address-error' : ''}`}
-            {...register('address', {
-              disabled: !isDelivery,
-              setValueAs: (value: string) => value.trim(),
-              required: 'Escribe tu dirección.',
-              minLength: { value: 5, message: 'Añade una dirección de al menos 5 caracteres.' },
-              maxLength: { value: 200, message: 'La dirección debe tener como máximo 200 caracteres.' },
-            })} />
-          <p className="order-hint" id="customer-address-hint">Dirección de delivery: incluye calle, número y distrito.</p>
-          {errors.address && <p className="order-error" id="customer-address-error" role="alert">{errors.address.message}</p>}
-        </div>
-        <button type="submit" className="site-primary-link order-submit">{client ? 'Revisar resumen del pedido' : 'Generar resumen y guardar borrador'}</button>
-        <p className="order-status" role="status">
-          {currentReview?.saved ? currentReview.recovered
-            ? 'Borrador recuperado de este navegador. El pedido todavía no se ha enviado.'
-            : 'Borrador guardado en este navegador. El pedido todavía no se ha enviado.' : ''}
-        </p>
-        {summaryError && <p className="order-error" role="alert">{summaryError}</p>}
-      </form>
-      {items.length === 0 && <p className="order-intro">Tu carrito está vacío. <Link to="/carta">Ver la carta</Link>.</p>}
-      {currentReview && (
-        <OrderReview
-          connected={Boolean(client)}
-          draft={currentReview.draft}
-          onSend={() => { void sendOrder(currentReview.draft) }}
-          submission={submission}
-        />
-      )}
+        <aside className="order-items-column" aria-label="Resumen de platos">
+          {currentReview ? (
+            <OrderReview
+              connected={Boolean(client)}
+              draft={currentReview.draft}
+              onSend={() => { void sendOrder(currentReview.draft) }}
+              submission={submission}
+            />
+          ) : <OrderCartSummary items={items} menuDishes={menuDishes} />}
+        </aside>
+      </div>
     </section>
   )
 }

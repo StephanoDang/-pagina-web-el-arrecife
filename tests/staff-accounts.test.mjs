@@ -29,6 +29,7 @@ const ids = {
   managerRequest: '00000000-0000-4000-8000-0000000000a1',
   worker: '00000000-0000-4000-8000-0000000000a2',
   noName: '00000000-0000-4000-8000-0000000000a3',
+  cleanupWorker: '00000000-0000-4000-8000-0000000000a4',
 }
 
 const seed = `
@@ -64,6 +65,12 @@ const setAccess = (id, status, role = null) => db.query('select public.set_staff
 const countOrders = () => db.query('select count(*)::int as n from public.orders').then(({ rows }) => rows[0].n)
 const saveDish = (price) => db.query("select public.admin_save_dish('leche-tigre', false, 'Leche de Tigre', '', 'leches', $1)", [price])
 const priceOf = () => db.query("select price_cents from public.dish_presentations where code = 'unica'").then(({ rows }) => rows[0].price_cents)
+const deletePastReservations = (month = null) => db.query('select public.delete_past_reservations($1::date) as deleted', [month]).then(({ rows }) => rows[0].deleted)
+
+function monthOffset(date, offset) {
+  const [year, month] = date.slice(0, 7).split('-').map(Number)
+  return new Date(Date.UTC(year, month - 1 + offset, 1)).toISOString().slice(0, 7)
+}
 
 before(async () => {
   db = await PGlite.create()
@@ -176,6 +183,44 @@ describe('permisos de gerente y trabajador', () => {
       assert.equal(await countOrders(), 0)
     })
     await as(user(ids.managerRequest), () => setAccess(ids.legacyAdmin, 'approved', 'manager'))
+  })
+})
+
+describe('limpieza de reservas pasadas', () => {
+  test('solo el gerente borra reservas pasadas y el mes elegido; hoy y fechas futuras se conservan', async () => {
+    await signUp(ids.cleanupWorker, 'limpieza@example.com', { full_name: 'Luis Limpieza', requested_role: 'staff' })
+    await as(legacyAdmin, () => setAccess(ids.cleanupWorker, 'approved', 'staff'))
+
+    const { rows } = await db.query("select (now() at time zone 'America/Lima')::date::text as today")
+    const today = rows[0].today
+    const previousMonth = monthOffset(today, -1)
+    const olderMonth = monthOffset(today, -2)
+    const selectedPastDate = `${previousMonth}-10`
+    const olderPastDate = `${olderMonth}-10`
+    const futureDate = new Date(`${today}T00:00:00.000Z`)
+    futureDate.setUTCDate(futureDate.getUTCDate() + 1)
+
+    await db.query(
+      `insert into public.reservations (visit_date, visit_time, customer_name, phone, people, status)
+       values ($1, '18:00', 'Mes seleccionado', '900000001', 2, 'cancelled'),
+              ($2, '18:30', 'Mes antiguo', '900000002', 3, 'pending'),
+              ($3, '19:00', 'Fecha de hoy', '900000003', 4, 'pending'),
+              ($4, '19:30', 'Fecha futura', '900000004', 5, 'confirmed')`,
+      [selectedPastDate, olderPastDate, today, futureDate.toISOString().slice(0, 10)],
+    )
+
+    await as(anon, () => assert.rejects(deletePastReservations(), /permission denied/))
+    await as(user(ids.cleanupWorker), () => assert.rejects(deletePastReservations(), /manager_only/))
+    await as(legacyAdmin, () => assert.rejects(deletePastReservations(`${previousMonth}-02`), /invalid_month/))
+    await as(legacyAdmin, () => assert.rejects(deletePastReservations(`${monthOffset(today, 1)}-01`), /invalid_month/))
+    await as(legacyAdmin, async () => {
+      assert.equal(await deletePastReservations(`${previousMonth}-01`), 1)
+      const { rows: remainingAfterMonth } = await db.query('select customer_name from public.reservations order by customer_name')
+      assert.deepEqual(remainingAfterMonth.map((row) => row.customer_name), ['Fecha de hoy', 'Fecha futura', 'Mes antiguo'])
+      assert.equal(await deletePastReservations(), 1)
+    })
+    const { rows: finalReservations } = await db.query('select customer_name from public.reservations order by customer_name')
+    assert.deepEqual(finalReservations.map((row) => row.customer_name), ['Fecha de hoy', 'Fecha futura'])
   })
 })
 

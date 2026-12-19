@@ -15,20 +15,19 @@ interface OrderReviewProps {
   submission: OrderSubmission
 }
 
-/** Resumen de la orden antes de enviarla: datos de contacto, productos, total y estado del envío. */
+/** Resumen del pedido antes de registrarlo y coordinar el pago por WhatsApp. */
 export default function OrderReview({ draft, connected, onSend, submission }: OrderReviewProps) {
   const { customer } = draft
   return (
     <section className="order-summary" aria-labelledby="order-summary-title">
-      <h2 id="order-summary-title">Resumen de la orden</h2>
+      <h2 id="order-summary-title">Revisa tu pedido</h2>
       <p>{connected
-        ? 'Revisa los datos y envía el pedido. Al editar tus datos o el carrito, vuelve a generar el resumen.'
+        ? 'Revisa tus datos y platos. Al confirmar, registraremos el pedido y abriremos WhatsApp para coordinar el pago por Yape.'
         : 'Este borrador todavía no se ha enviado al restaurante. Al editar tus datos o el carrito, vuelve a generar el resumen.'}</p>
       <dl className="order-summary-details">
-        <div><dt>Nombre</dt><dd>{customer.name}</dd></div>
+        <div><dt>Nombre y apellido</dt><dd>{customer.name}</dd></div>
         <div><dt>Teléfono</dt><dd>{customer.phone}</dd></div>
-        <div><dt>Entrega</dt><dd>{customer.deliveryMethod === 'delivery' ? 'Delivery' : 'Recojo en tienda'}</dd></div>
-        {customer.address && <div><dt>Dirección</dt><dd>{customer.address}</dd></div>}
+        <div><dt>Recojo</dt><dd>En tienda</dd></div>
       </dl>
       <ul className="order-summary-items">
         {draft.items.map((item) => (
@@ -42,21 +41,18 @@ export default function OrderReview({ draft, connected, onSend, submission }: Or
       </ul>
       <p><strong>Total de productos: {priceFormat.format(draft.productsTotalInCents / 100)}</strong></p>
       <p>IGV incluido en los precios.</p>
-      <p>{customer.deliveryMethod === 'delivery'
-        ? 'Costo de delivery pendiente de confirmar; no incluido en el total de productos.'
-        : 'Consulta las condiciones de recojo con el restaurante.'}</p>
       {connected && (
         <div className="order-send">
           <button type="button" className="site-primary-link order-submit"
             disabled={submission.state === 'sending'} aria-describedby="order-send-status"
             onClick={onSend}>
-            {submission.state === 'sending' ? 'Enviando pedido…' : submission.state === 'failed' && submission.error.retryable ? 'Reintentar envío' : 'Enviar pedido al restaurante'}
+            {submission.state === 'sending' ? 'Registrando pedido…' : submission.state === 'failed' && submission.error.retryable ? 'Reintentar registro' : 'Registrar pedido y abrir WhatsApp'}
           </button>
           <p id="order-send-status" className={submission.state === 'failed' ? 'order-error' : 'order-status'} role={submission.state === 'failed' ? 'alert' : 'status'}>
-            {submission.state === 'sending' && 'Enviando… No cierres esta página.'}
+            {submission.state === 'sending' && 'Registrando el pedido… No cierres esta página.'}
             {submission.state === 'failed' && (submission.error.retryable
-              ? `${submission.error.message} El pedido no está confirmado. Puedes reintentar: si ya llegó, no se duplicará.`
-              : `${submission.error.message} El pedido no se envió.`)}
+              ? `${submission.error.message} Puedes reintentar: si ya se registró, no se duplicará.`
+              : `${submission.error.message} El pedido no se registró.`)}
           </p>
         </div>
       )}

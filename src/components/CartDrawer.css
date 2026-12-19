@@ -15,6 +15,12 @@
   white-space: nowrap;
 }
 
+.cart-trigger .menu-icon {
+  width: 34px;
+  height: 34px;
+  filter: brightness(0) invert(1);
+}
+
 .cart-trigger-count {
   min-width: 22px;
   padding: 2px 5px;

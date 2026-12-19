@@ -16,7 +16,7 @@ const vite = await createServer({
   appType: 'custom',
 })
 
-const [{ default: AdminTable }, { default: AdminButton }, { default: AdminModal }, { default: AdminDishManagementPage }, { default: AdminOrderManagementPage }, { default: AdminOrderDetail }, { default: AdminReservationManagementPage }] = await Promise.all([
+const [{ default: AdminTable }, { default: AdminButton }, { default: AdminModal }, { default: AdminDishManagementPage }, { default: AdminOrderManagementPage }, { default: AdminOrderDetail }, { default: AdminReservationManagementPage }, { AuthContext }] = await Promise.all([
   vite.ssrLoadModule('/src/pages/admin/components/AdminTable.tsx'),
   vite.ssrLoadModule('/src/pages/admin/components/AdminButton.tsx'),
   vite.ssrLoadModule('/src/pages/admin/components/AdminModal.tsx'),
@@ -24,6 +24,7 @@ const [{ default: AdminTable }, { default: AdminButton }, { default: AdminModal 
   vite.ssrLoadModule('/src/pages/admin/AdminOrderManagementPage.tsx'),
   vite.ssrLoadModule('/src/pages/admin/AdminOrderDetail.tsx'),
   vite.ssrLoadModule('/src/pages/admin/AdminReservationManagementPage.tsx'),
+  vite.ssrLoadModule('/src/context/AuthContext.ts'),
 ])
 
 after(async () => vite.close())
@@ -129,14 +130,15 @@ test('Pedidos presenta la tabla entrante y el estado vacío sin confundir borrad
   assert.match(html, /Pendiente/)
   assert.match(html, /En preparación/)
   assert.match(html, /Entregado/)
+  assert.doesNotMatch(html, /Delivery|Dirección/)
   assert.match(html, /No hay pedidos en este estado/)
 })
 
 test('el tablero muestra acciones para avanzar y omite acciones para pedidos entregados', () => {
   const initialOrders = [
-    { id: 'PED-101', receivedAt: '2026-11-12T15:00:00.000Z', customerName: 'Ana', deliveryMethod: 'pickup', totalInCents: 2500, status: 'pending' },
-    { id: 'PED-102', receivedAt: '2026-11-12T15:05:00.000Z', customerName: 'Luis', deliveryMethod: 'delivery', totalInCents: 3500, status: 'preparing' },
-    { id: 'PED-103', receivedAt: '2026-11-12T15:10:00.000Z', customerName: 'Sol', deliveryMethod: 'pickup', totalInCents: 4500, status: 'delivered' },
+    { id: 'PED-101', receivedAt: '2026-11-12T15:00:00.000Z', customerName: 'Ana', totalInCents: 2500, status: 'pending' },
+    { id: 'PED-102', receivedAt: '2026-11-12T15:05:00.000Z', customerName: 'Luis', totalInCents: 3500, status: 'preparing' },
+    { id: 'PED-103', receivedAt: '2026-11-12T15:10:00.000Z', customerName: 'Sol', totalInCents: 4500, status: 'delivered' },
   ]
   const html = renderToStaticMarkup(React.createElement(AdminOrderManagementPage, { initialOrders }))
   assert.match(html, /Iniciar preparación PED-101/)
@@ -144,17 +146,19 @@ test('el tablero muestra acciones para avanzar y omite acciones para pedidos ent
   assert.doesNotMatch(html, /Marcar entregado PED-103/)
 })
 
-test('el detalle del pedido presenta cliente, cantidades, importes y dirección delivery', () => {
+test('el detalle del pedido presenta cliente, recojo, cantidades e importes sin dirección', () => {
   const order = {
     id: 'PED-301', receivedAt: '2026-11-13T15:00:00.000Z', customerName: 'Ana Pérez', customerPhone: '+51999999999',
-    deliveryMethod: 'delivery', deliveryAddress: 'Av. El Mar 120, Lima', totalInCents: 9600, status: 'preparing',
+    totalInCents: 9600, status: 'preparing',
     items: [{ id: 'jalea', name: 'Jalea Arrecife', presentation: 'Personal', quantity: 2, unitPriceInCents: 4800 }],
   }
   const html = renderToStaticMarkup(React.createElement(AdminOrderDetail, { order, onClose() {} }))
   assert.match(html, /Detalle PED-301/)
   assert.match(html, /Ana Pérez/)
   assert.match(html, /\+51999999999/)
-  assert.match(html, /Av\. El Mar 120, Lima/)
+  assert.match(html, /Recojo/)
+  assert.match(html, /En tienda/)
+  assert.doesNotMatch(html, /Dirección|Delivery/)
   assert.match(html, /Jalea Arrecife/)
   assert.match(html, /Personal/)
   assert.match(html, />2</)
@@ -163,19 +167,29 @@ test('el detalle del pedido presenta cliente, cantidades, importes y dirección 
 })
 
 test('Reservas presenta estado vacío y puede mostrar fecha, hora y cantidad de personas', () => {
-  const emptyHtml = renderToStaticMarkup(React.createElement(AdminReservationManagementPage))
+  const manager = { isAuthenticated: true, isLoading: false, role: 'manager', staffName: 'Ana', userId: 'u1', signIn: async () => 'signed-in', signUp: async () => ({ ok: true, needsConfirmation: true }), requestPasswordReset: async () => 'sent', signOut: async () => {} }
+  const emptyHtml = renderToStaticMarkup(React.createElement(AuthContext.Provider, { value: manager }, React.createElement(AdminReservationManagementPage)))
   assert.match(emptyHtml, /Reservas entrantes/)
   assert.match(emptyHtml, /0 reservas mostradas/)
   assert.match(emptyHtml, /Aún no hay reservas recibidas/)
+  assert.match(emptyHtml, /Eliminar todas las pasadas/)
+  assert.match(emptyHtml, /Mes de reservas pasadas que se eliminarán/)
 
   const initialReservations = [{
     id: 'RES-201', date: '2026-11-20', time: '18:30', customerName: 'Ana Pérez', people: 6, status: 'confirmed',
   }]
-  const populatedHtml = renderToStaticMarkup(React.createElement(AdminReservationManagementPage, { initialReservations }))
+  const populatedHtml = renderToStaticMarkup(React.createElement(AuthContext.Provider, { value: manager }, React.createElement(AdminReservationManagementPage, { initialReservations })))
   assert.match(populatedHtml, /RES-201/)
   assert.match(populatedHtml, /20 de noviembre de 2026/)
   assert.match(populatedHtml, /18:30/)
   assert.match(populatedHtml, /Ana Pérez/)
   assert.match(populatedHtml, />6</)
   assert.match(populatedHtml, /Confirmada/)
+})
+
+test('Reservas oculta la limpieza histórica a los trabajadores', () => {
+  const worker = { isAuthenticated: true, isLoading: false, role: 'staff', staffName: 'Luis', userId: 'u2', signIn: async () => 'signed-in', signUp: async () => ({ ok: true, needsConfirmation: true }), requestPasswordReset: async () => 'sent', signOut: async () => {} }
+  const html = renderToStaticMarkup(React.createElement(AuthContext.Provider, { value: worker }, React.createElement(AdminReservationManagementPage)))
+  assert.doesNotMatch(html, /Eliminar todas las pasadas/)
+  assert.doesNotMatch(html, /Mes de reservas pasadas/)
 })

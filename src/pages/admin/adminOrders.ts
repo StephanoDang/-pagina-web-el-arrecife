@@ -13,11 +13,9 @@ export interface AdminOrder {
   id: string
   receivedAt: string
   customerName: string
-  deliveryMethod: 'delivery' | 'pickup'
   totalInCents: number
   status: AdminOrderStatus
   customerPhone?: string
-  deliveryAddress?: string
   items?: AdminOrderItem[]
 }
 

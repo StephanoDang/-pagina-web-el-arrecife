@@ -3,9 +3,9 @@ import test from 'node:test'
 import { calculateAdminOrderItemSubtotal, filterAdminOrders, formatAdminOrderId, groupAdminOrdersByStatus, sortAdminOrders, transitionAdminOrderStatus } from '../src/pages/admin/adminOrders.ts'
 
 const orders = [
-  { id: 'PED-102', receivedAt: '2026-11-10T16:30:00.000Z', customerName: 'Ana', deliveryMethod: 'pickup', totalInCents: 2500, status: 'pending' },
-  { id: 'PED-101', receivedAt: '2026-11-10T18:30:00.000Z', customerName: 'Luis', deliveryMethod: 'delivery', totalInCents: 3500, status: 'preparing' },
-  { id: 'PED-103', receivedAt: '2026-11-10T18:30:00.000Z', customerName: 'Sol', deliveryMethod: 'pickup', totalInCents: 4500, status: 'delivered' },
+  { id: 'PED-102', receivedAt: '2026-11-10T16:30:00.000Z', customerName: 'Ana', totalInCents: 2500, status: 'pending' },
+  { id: 'PED-101', receivedAt: '2026-11-10T18:30:00.000Z', customerName: 'Luis', totalInCents: 3500, status: 'preparing' },
+  { id: 'PED-103', receivedAt: '2026-11-10T18:30:00.000Z', customerName: 'Sol', totalInCents: 4500, status: 'delivered' },
 ]
 
 test('ordena las órdenes por fecha descendente y desempata por identificador', () => {

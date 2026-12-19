@@ -24,8 +24,6 @@ interface ErrorLike {
 const businessMessages: Record<string, string> = {
   invalid_customer_name: 'Revisa el nombre: debe tener entre 1 y 100 caracteres.',
   invalid_phone: 'Revisa el teléfono: debe tener entre 7 y 15 dígitos.',
-  invalid_delivery_method: 'Elige delivery o recojo en tienda.',
-  invalid_delivery_address: 'Revisa la dirección de delivery.',
   invalid_items: 'Revisa los productos y cantidades del carrito.',
   unavailable_items: 'Algún producto ya no está disponible o cambió. Actualiza la carta y revisa el carrito.',
   order_total_too_large: 'El pedido supera el importe máximo permitido. Reduce las cantidades.',
@@ -33,6 +31,7 @@ const businessMessages: Record<string, string> = {
   invalid_people: 'Revisa el número de personas de la reserva.',
   invalid_visit_date: 'Elige hoy o una fecha futura, según la hora de Perú.',
   invalid_visit_time: 'Elige una hora futura dentro del horario de atención.',
+  invalid_month: 'Elige un mes válido que no sea futuro.',
   capacity_exceeded: 'No quedan plazas para ese horario. Elige otra hora o fecha.',
   reservation_already_pending: 'Ya tienes una solicitud de reserva pendiente para ese día con este teléfono. El restaurante se comunicará contigo para confirmarla.',
   too_many_reservations: 'Se enviaron demasiadas solicitudes de reserva desde esta conexión. Inténtalo mañana o llama al restaurante.',

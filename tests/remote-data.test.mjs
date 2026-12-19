@@ -8,7 +8,7 @@ import { toRemoteError } from '../src/data/remote/remoteError.ts'
 import { createDishCode, fetchRemoteMenu, mapRemoteDishes, setRemoteDishAvailability } from '../src/data/remote/menuRemote.ts'
 import { buildCreateOrderArgs, getOrderRequestId, ORDER_SUBMISSION_KEY, submitOrder } from '../src/data/remote/orderRemote.ts'
 import { submitReservation } from '../src/data/remote/reservationRemote.ts'
-import { updateRemoteOrderStatus, updateRemoteReservationStatus } from '../src/data/remote/adminRemote.ts'
+import { deletePastReservations, updateRemoteOrderStatus, updateRemoteReservationStatus } from '../src/data/remote/adminRemote.ts'
 
 const networkFailure = () => { throw new TypeError('Failed to fetch') }
 
@@ -30,7 +30,7 @@ function fakeClient(response) {
   }
 }
 
-const customer = { name: 'Cliente Prueba', phone: '900000000', deliveryMethod: 'delivery', address: 'Calle Ficticia 123' }
+const customer = { name: 'Cliente Prueba', phone: '900000000' }
 const draft = createOrderDraft([{ dishId: 'leche-tigre', presentationId: 'unica', quantity: 2 }], customer)
 const requestId = '11111111-1111-4111-8111-111111111111'
 
@@ -52,7 +52,7 @@ describe('pedidos conectados', () => {
     const args = buildCreateOrderArgs(draft, requestId)
     assert.deepEqual(args, {
       p_request_id: requestId, p_customer_name: 'Cliente Prueba', p_phone: '900000000',
-      p_delivery_method: 'delivery', p_delivery_address: 'Calle Ficticia 123',
+      p_delivery_method: 'pickup', p_delivery_address: null,
       p_items: [{ dish: 'leche-tigre', presentation: 'unica', quantity: 2 }],
     })
     assert.throws(() => buildCreateOrderArgs(draft, 'no-uuid'))
@@ -147,6 +147,18 @@ describe('estados administrativos', () => {
     assert.deepEqual([stale.ok, stale.error.kind], [false, 'conflict'])
     const offline = await updateRemoteOrderStatus(fakeClient(networkFailure), { id: 'o1', status: 'pending' }, 'preparing')
     assert.deepEqual([offline.ok, offline.error.retryable], [false, true])
+  })
+
+  test('elimina reservas pasadas con alcance mensual opcional y valida la respuesta', async () => {
+    const monthly = fakeClient({ data: 3, error: null })
+    assert.deepEqual(await deletePastReservations(monthly, '2026-11'), { ok: true, data: 3 })
+    assert.deepEqual(monthly.calls, [['rpc', 'delete_past_reservations', { p_month: '2026-11-01' }]])
+
+    const all = fakeClient({ data: 0, error: null })
+    assert.deepEqual(await deletePastReservations(all), { ok: true, data: 0 })
+    assert.deepEqual(all.calls[0], ['rpc', 'delete_past_reservations', { p_month: null }])
+    assert.equal((await deletePastReservations(fakeClient({ data: null, error: null }))).ok, false)
+    assert.equal((await deletePastReservations(fakeClient({ data: 1, error: null }), '2026-13')).error.code, 'invalid_month')
   })
 })
 

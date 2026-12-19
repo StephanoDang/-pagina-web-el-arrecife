@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router'
 import MenuCategories from '../components/MenuCategories'
 import DishCard from '../components/DishCard'
 import MenuIcon from '../components/MenuIcon'
+import logo from '../assets/images/logo/logo-160.png'
 import { beverageSurchargeNotice, getDishesForCategory, menuCategories } from '../data/menu'
 import { refreshMenu, useMenuDishes, useMenuSyncState } from '../data/menuStore'
 import { filterMenu } from '../data/filterMenu'
@@ -90,8 +91,8 @@ export default function MenuPage() {
             <p className="menu-hero-description">Sabores del mar, tradición peruana y algo para cada antojo.</p>
             <div className="menu-hero-meta"><span>Cocina peruana</span><span>Comas</span></div>
           </div>
-          <div className="menu-hero-seal" aria-hidden="true">
-            <span>EL ARRECIFE</span><MenuIcon name="bowl" /><span>DEL MAR A TU MESA</span>
+          <div className="menu-hero-seal">
+            <img src={logo} alt="Logo de El Arrecife de Mamafé" width="160" height="160" />
           </div>
         </header>
 

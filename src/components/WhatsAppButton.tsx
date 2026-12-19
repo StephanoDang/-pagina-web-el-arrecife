@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import whatsappIcon from '../assets/icons/WhatsApp_icon.png'
+import { restaurantWhatsAppNumber } from '../data/whatsapp'
 import './WhatsAppButton.css'
-
-const whatsappNumber = '51986225226'
 
 export default function WhatsAppButton() {
   const [isOpen, setIsOpen] = useState(false)
@@ -24,7 +23,7 @@ export default function WhatsAppButton() {
     const text = message.trim()
     if (!text) return
 
-    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`
+    const url = `https://wa.me/${restaurantWhatsAppNumber}?text=${encodeURIComponent(text)}`
     window.open(url, '_blank', 'noopener,noreferrer')
     setMessage('')
     closeChat()

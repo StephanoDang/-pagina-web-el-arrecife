@@ -1,6 +1,8 @@
-type IconName = 'search' | 'close' | 'chevron' | 'arrow' | 'bowl' | 'filter' | 'bag' | 'plus' | 'minus' | 'trash'
+import dishesIcon from '../assets/icons/dishes_icon.png'
 
-const paths: Record<IconName, string> = {
+type IconName = 'search' | 'close' | 'chevron' | 'arrow' | 'bowl' | 'filter' | 'bag' | 'plate' | 'plus' | 'minus' | 'trash'
+
+const paths: Record<Exclude<IconName, 'plate'>, string> = {
   bag: 'M5 7h14l2 14H3L5 7ZM8 7V6a4 4 0 0 1 8 0v1',
   search: 'M21 21l-4.4-4.4M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z',
   close: 'm6 6 12 12M6 18 18 6',
@@ -14,6 +16,10 @@ const paths: Record<IconName, string> = {
 }
 
 export default function MenuIcon({ name, className = '' }: { name: IconName; className?: string }) {
+  if (name === 'plate') {
+    return <img className={`menu-icon ${className}`} src={dishesIcon} alt="" aria-hidden="true" />
+  }
+
   return (
     <svg className={`menu-icon ${className}`} viewBox="0 0 24 24" fill="none"
       stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

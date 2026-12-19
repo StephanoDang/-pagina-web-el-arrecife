@@ -76,7 +76,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
         <div className="cart-drawer-body" role="region" aria-label="Productos del carrito" tabIndex={0}>
           {items.length === 0 ? (
             <div className="cart-empty">
-              <span className="cart-empty-symbol"><MenuIcon name="bag" /></span>
+              <span className="cart-empty-symbol"><MenuIcon name="plate" /></span>
               <h3>Tu carrito está vacío</h3>
               <p>Explora la carta y encuentra tu próximo favorito.</p>
             </div>
